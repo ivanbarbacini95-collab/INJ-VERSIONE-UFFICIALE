@@ -12,7 +12,7 @@
  let pending=0,dimension='',observer=null;
  const eligible=()=>{
   const gate=$('entryGate');
-  return root.dataset.injPage==='index' &&
+  return !(innerWidth>=760&&innerWidth>innerHeight*1.08) && root.dataset.injPage==='index' &&
    root.dataset.injHomeTab==='home' && root.dataset.injViewMode!=='light' &&
    document.body.classList.contains('entry-gate-open') &&
    !document.body.classList.contains('boot-loading') &&
