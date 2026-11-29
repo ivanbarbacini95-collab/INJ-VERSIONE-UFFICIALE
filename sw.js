@@ -1,7 +1,7 @@
 /* INJ Node PWA | Cross-platform lean cache (2026-11-06)
    One cache entry per asset path: query-string build aliases no longer
    occupy multiple CacheStorage slots. Auth/API requests are never cached. */
-const CACHE_NAME = 'inj-node-v20261129-official-desktop-refined';
+const CACHE_NAME = 'inj-node-v20261129-official-home-horizontal';
 const BOOT_ASSETS = [
   './index.html',
   './my-reward-20261101.js?v=20261126-reward-fit1',
@@ -25,7 +25,7 @@ const BOOT_ASSETS = [
   './manifest.webmanifest?v=20261102litepro1',
   './style.css?v=16.01.44',
   './inj-home-overrides-20261106.css?v=20261118-no-purple-caps-b',
-  './home-fixed-20261110.js?v=foreground-20261122a',
+  './home-fixed-20261110.js?v=desktop-horizontal-20261129',
   './home-fixed-20261110.css?v=home-fixed-all-20261116',
   './my-reward-portrait-20261110.js?v=reward-fit1',
   './my-reward-portrait-20261110.css?v=portrait-desktop1',
