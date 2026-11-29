@@ -31,6 +31,9 @@
   background-size:1px 55%!important;background-position:left center!important;
   background-repeat:no-repeat!important;background-attachment:scroll!important;
  }
+ html[data-inj-tablet-home="active"][data-inj-page="index"][data-inj-home-tab="home"]:not([data-inj-view-mode="light"]) body.entry-gate-open #entryGate .entry-gate-shell:not(.first-access) > .entry-actions.entry-flat-v44 > :is(#entryLiveButton,#entryTreasuryButton) {
+  background-image:none!important;
+ }
 }
 </style>
 <script>try{document.documentElement.dataset.injPrivacy=localStorage.getItem('inj_monitor_privacy')==='1'?'on':'off'}catch(_){document.documentElement.dataset.injPrivacy='off'}</script>
@@ -1031,7 +1034,7 @@ function set(el,property,value){
 }
 function clear(){
  if(!active)return;
- active=false;delete root.dataset.injDesktopHome;
+ active=false;delete root.dataset.injDesktopHome;delete root.dataset.injTabletHome;
  for(const [el,props] of saved)for(const [key,prev] of props){
   // Don't undo a navigation script's own newer visibility change.
   if(el.style.getPropertyValue(key)!==prev.applied||el.style.getPropertyPriority(key)!=='important')continue;
@@ -1048,12 +1051,16 @@ function sync(){
  // Layout viewport, not physical screen orientation or device pixel ratio.
  const w=innerWidth||root.clientWidth,h=innerHeight||root.clientHeight;
  const wide=w>=760&&w>h*1.08;
+ // iPadOS can report a desktop Mac user agent; touch points distinguish it from a Mac.
+ const ipad=/iPad/i.test(navigator.userAgent)||( /Mac/i.test(navigator.platform||navigator.userAgent) && navigator.maxTouchPoints>1 );
+ const tablet=wide&&ipad;
  const home=(root.dataset.injHomeTab||'home')==='home'&&root.dataset.injViewMode!=='light'&&root.dataset.injModeTransition!=='leaving';
  const foreground=root.dataset.injPage==='index'&&gate?.classList.contains('visible')&&gate.getAttribute('aria-hidden')!=='true'&&document.body.classList.contains('entry-gate-open')&&!shell?.classList.contains('first-access');
  if(!wide||!home||!foreground||!shell){clear();return;}
  const overview=$('entryOverview'),chart=$('entryInsights'),stage=$('entrySparkStage'),metrics=$('entryDesktopMetrics'),actions=shell.querySelector(':scope > .entry-actions.entry-flat-v44');
  if(!overview||!chart||!stage||!metrics||!actions){clear();return;}
  active=true;root.dataset.injDesktopHome='active';
+ if(tablet)root.dataset.injTabletHome='active';else delete root.dataset.injTabletHome;
  // Pin geometry at the element level: legacy consolidated rules and theme
  // styles may otherwise reset the grid. All original inline values are restored
  // outside Home Pro landscape. No node cloning or click/data replacement.
@@ -1065,10 +1072,10 @@ function sync(){
  const compact=usableHeight<550;
  const gateHeight=Math.max(0,Math.floor(dockTop-top));
  apply(gate,{'height':gateHeight+'px','max-height':gateHeight+'px','min-height':'0','overflow-y':'auto','overflow-x':'hidden','align-items':'start','justify-items':'stretch','padding':'0','box-sizing':'border-box','bottom':'auto'});
- apply(shell,{'--inj-desktop-dock-clearance':dockSpace+'px','display':'grid','grid-template-columns':'minmax(0,1fr)','grid-template-areas':'"title" "wallet" "overview" "price" "metrics" "actions"','grid-template-rows':'max-content max-content max-content minmax(115px,1fr) max-content '+(compact?'48px':'58px'),'grid-auto-rows':'0','width':'100%','max-width':'none','height':usableHeight+'px','min-height':'min-content','max-height':'none','box-sizing':'border-box','padding':'clamp(5px,.8dvh,12px) clamp(14px,1.6vw,32px) 0','margin':'0','gap':compact?'5px':'8px','align-content':'stretch','align-items':'stretch','justify-items':'stretch','overflow':'visible'});
+ apply(shell,{'--inj-desktop-dock-clearance':dockSpace+'px','display':'grid','grid-template-columns':tablet?'minmax(0,1fr) minmax(150px,24%)':'minmax(0,1fr)','grid-template-areas':tablet?'"title title" "wallet wallet" "overview actions" "price actions" "metrics metrics"':'"title" "wallet" "overview" "price" "metrics" "actions"','grid-template-rows':tablet?'max-content max-content max-content minmax(150px,1fr) max-content':'max-content max-content max-content minmax(115px,1fr) max-content '+(compact?'48px':'58px'),'grid-auto-rows':'0','width':'100%','max-width':'none','height':usableHeight+'px','min-height':'min-content','max-height':'none','box-sizing':'border-box','padding':'clamp(5px,.8dvh,12px) clamp(14px,1.6vw,32px) 0','margin':'0','gap':compact?'5px':'8px','align-content':'stretch','align-items':'stretch','justify-items':'stretch','overflow':'visible'});
  for(const [el,area] of [[shell.querySelector(':scope > .entry-home-top'),'title'],[shell.querySelector(':scope > .entry-wallet-section'),'wallet'],[overview,'overview'],[chart,'price'],[metrics,'metrics'],[actions,'actions']])apply(el,{'grid-area':area,'width':'100%','max-width':'none','min-width':'0','margin':'0','box-sizing':'border-box'});
  for(const el of [chart,actions])apply(el,{'height':'100%','min-height':'0','max-height':'none','align-self':'stretch','position':'relative','inset':'auto'});
- apply(overview,{'display':'flex','flex-direction':'column','position':'relative','inset':'auto','height':'auto','min-height':'max-content','max-height':'none','overflow':'visible','padding':compact?'6px 12px':'8px 16px','gap':'4px','align-self':'stretch','justify-content':'flex-start','align-items':'stretch'});
+ apply(overview,{'display':'flex','flex-direction':'column','position':'relative','inset':'auto','height':'auto','min-height':'max-content','max-height':'none','overflow':'visible','padding':tablet?'6px 12px':compact?'6px 12px':'8px 16px','gap':'4px','align-self':'stretch','justify-content':'flex-start','align-items':'stretch'});
  apply(overview.querySelector('.entry-overview-head'),{'position':'relative','inset':'auto','height':'auto','min-height':'max-content','max-height':'none','flex':'0 0 auto','margin':'0','overflow':'visible'});
  apply(overview.querySelector('.entry-overview-main'),{'display':'grid','position':'relative','inset':'auto','grid-template-columns':'minmax(0,1fr) minmax(0,1fr)','width':'100%','height':'auto','min-height':'max-content','max-height':'none','align-items':'end','flex':'0 0 auto','margin':'0','overflow':'visible'});
  for(const el of [overview.querySelector('.entry-market-mini'),overview.querySelector('.entry-overview-worth')])apply(el,{'display':'flex','position':'relative','inset':'auto','flex-direction':'column','justify-content':'flex-start','height':'auto','min-height':'max-content','max-height':'none','overflow':'visible','gap':'2px'});
@@ -1076,11 +1083,11 @@ function sync(){
  apply(chart.querySelector('.entry-price-chart'),{'display':'flex','flex-direction':'column','flex':'1 1 0%','height':'0','min-height':'0','max-height':'none','width':'100%'});
  apply(stage,{'flex':'1 1 0%','height':'0','min-height':'0','max-height':'none','width':'100%','aspect-ratio':'auto'});
  apply(stage.querySelector('svg'),{'height':'100%','width':'100%','max-height':'none'});
- apply(actions,{'display':'grid','grid-template-columns':'repeat(3,minmax(0,1fr))','grid-template-rows':'minmax(0,1fr)','grid-auto-flow':'row','grid-auto-rows':'0','gap':'clamp(6px,1dvh,14px)','padding':'0','background':'none','border':'0','box-shadow':'none','align-content':'stretch','align-items':'stretch','justify-items':'stretch'});
+ apply(actions,{'display':'grid','grid-template-columns':tablet?'minmax(0,1fr)':'repeat(3,minmax(0,1fr))','grid-template-rows':tablet?'repeat(3,minmax(0,1fr))':'minmax(0,1fr)','grid-auto-flow':'row','grid-auto-rows':'0','gap':'clamp(6px,1dvh,14px)','padding':'0','background':'none','border':'0','box-shadow':'none','align-content':'stretch','align-items':'stretch','justify-items':'stretch'});
  ['entryDashboardButton','entryLiveButton','entryTreasuryButton'].forEach((id,i)=>{
   const b=$(id);
   if(!b)return;
-  apply(b,{'display':'flex','position':'relative','inset':'auto','grid-column':String(i+1),'grid-row':'1','flex-flow':'row nowrap','align-items':'center','justify-content':'center','width':'100%','height':'100%','min-height':'0','max-height':'none','margin':'0','gap':'clamp(8px,1.1vw,18px)','padding':'4px 8px','border-radius':'14px','border':'1px solid color-mix(in srgb,var(--text,#fff) 14%,var(--line,#374354))','background':'color-mix(in srgb,var(--surface,#121829) 94%,var(--surface-strong,#20233c) 6%)'});
+  apply(b,{'display':'flex','position':'relative','inset':'auto','grid-column':tablet?'1':String(i+1),'grid-row':tablet?String(i+1):'1','flex-flow':'row nowrap','align-items':'center','justify-content':'center','width':'100%','height':'100%','min-height':'0','max-height':'none','margin':'0','gap':'clamp(8px,1.1vw,18px)','padding':'4px 8px','border-radius':'14px','border':'1px solid color-mix(in srgb,var(--text,#fff) 14%,var(--line,#374354))','background':'color-mix(in srgb,var(--surface,#121829) 94%,var(--surface-strong,#20233c) 6%)'});
   apply(b.querySelector('.entry-action-icon'),{'display':'grid','place-items':'center','position':'static','inset':'auto','transform':'none','width':compact?'26px':'32px','height':compact?'26px':'32px','min-width':'0','max-width':'none','margin':'0','flex':'0 0 auto','order':'0'});
   const title=b.querySelector('.inj-home-tile-title');
   apply(title?.parentElement,{'display':'flex','position':'static','inset':'auto','transform':'none','flex':'0 1 auto','width':'auto','max-width':'none','min-width':'0','height':'auto','align-items':'center','justify-content':'center','text-align':'center','margin':'0','padding':'0','order':'1'});
@@ -1094,8 +1101,8 @@ function sync(){
   apply(el.querySelector('strong'),{'font-size':compact?'14px':'clamp(16px,1.45vw,23px)','line-height':'1.1','margin':'0'});
   apply(el.querySelector('small'),{'font-size':'clamp(10px,.8vw,12px)','line-height':'1.1','margin':'0'});
  }
- apply($('entryMarketPrice'),{'display':'block','position':'relative','inset':'auto','height':'auto','min-height':'max-content','max-height':'none','overflow':'visible','font-size':compact?'clamp(30px,4.5vw,44px)':'clamp(36px,4.6vw,64px)','line-height':'1.12','margin':'0'});
- apply($('entryWalletWorth'),{'display':'block','position':'relative','inset':'auto','height':'auto','min-height':'max-content','max-height':'none','overflow':'visible','font-size':'clamp(22px,min(3vw,4.4dvh),42px)','line-height':'1.15','margin':'0'});
+ apply($('entryMarketPrice'),{'display':'block','position':'relative','inset':'auto','height':'auto','min-height':'max-content','max-height':'none','overflow':'visible','font-size':tablet?'clamp(26px,min(3.7vw,5.5dvh),45px)':compact?'clamp(30px,4.5vw,44px)':'clamp(36px,4.6vw,64px)','line-height':'1.12','margin':'0'});
+ apply($('entryWalletWorth'),{'display':'block','position':'relative','inset':'auto','height':'auto','min-height':'max-content','max-height':'none','overflow':'visible','font-size':tablet?'clamp(18px,min(2.7vw,3.8dvh),32px)':'clamp(22px,min(3vw,4.4dvh),42px)','line-height':'1.15','margin':'0'});
 }
 function init(){
  const gate=$('entryGate'),shell=gate?.querySelector(':scope > .entry-gate-shell');
