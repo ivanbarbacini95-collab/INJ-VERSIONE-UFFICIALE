@@ -5,6 +5,10 @@ const PREFIX='inj_node_visualize_wealth_price_';
 const SCENARIO='inj_node_visualize_wealth_scenario_v2';
 let previousCurrency='';
 let waitingForRate=false;
+// Circulating supply, not total on-chain supply or wallet balances.
+const SUPPLY_KEY='inj_node_potential_circulating_supply_v1';
+const SUPPLY_TTL=10*60000, SUPPLY_MAX_AGE=24*60*60000;
+let supply=null, supplyLoading=false, supplyNextAt=0;
 const dict={
 it:{
  title:'Valore Potenziale',eyebrow:'SIMULATORE',
@@ -86,6 +90,60 @@ function money(n){
   style:'currency',currency,minimumFractionDigits:2,maximumFractionDigits:2
  }).format(n);
 }
+function validSupply(value,at){
+ return Number.isFinite(value)&&value>0&&Number.isFinite(at)&&at>0&&at<=Date.now()+60000&&Date.now()-at<=SUPPLY_MAX_AGE;
+}
+function adoptSupply(value,at){
+ if(validSupply(value,at)&&(!supply||at>=supply.at)){supply={value,at};return true}
+ return false;
+}
+function readSupplyCache(){
+ try{const c=JSON.parse(read(SUPPLY_KEY)||'null');adoptSupply(c?.value,c?.at)}catch(_){}
+ try{
+  const c=JSON.parse(read('inj_node_intel_market_snapshot_v1')||'null');
+  const coin=c?.data?.coins?.['injective-protocol'];
+  // Provider timestamp avoids treating an old coin as fresh when another coin is updated.
+  const providerAt=Date.parse(coin?.last_updated||'');
+  adoptSupply(coin?.circulating_supply,Number.isFinite(providerAt)?Math.min(providerAt,c?.at):NaN);
+ }catch(_){}
+}
+async function refreshSupply(){
+ readSupplyCache();
+ if(document.hidden||supplyLoading||Date.now()<supplyNextAt||supply&&Date.now()-supply.at<SUPPLY_TTL)return;
+ supplyLoading=true;
+ const ctl=new AbortController();
+ const timer=setTimeout(()=>ctl.abort(),8000);
+ try{
+  const response=await fetch('https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=injective-protocol&sparkline=false',{cache:'no-store',signal:ctl.signal});
+  if(!response.ok)throw Error('CoinGecko HTTP '+response.status);
+  const rows=await response.json();
+  const coin=Array.isArray(rows)?rows.find(row=>row.id==='injective-protocol'):null;
+  const value=coin?.circulating_supply;
+  const providerAt=Date.parse(coin?.last_updated||'');
+  const at=Number.isFinite(providerAt)?Math.min(providerAt,Date.now()):Date.now();
+  if(!validSupply(value,at))throw Error('Invalid circulating supply');
+  adoptSupply(value,at);
+  try{localStorage.setItem(SUPPLY_KEY,JSON.stringify(supply))}catch(_){}
+  supplyNextAt=Date.now()+SUPPLY_TTL;
+ }catch(_){supplyNextAt=Date.now()+60000}
+ finally{clearTimeout(timer);supplyLoading=false;renderMarketCap(parsePrice($('wealthPrice').value),curr())}
+}
+function renderMarketCap(price,unit){
+ const label=$('wealthMarketCapLabel'),amount=$('wealthMarketCap'),detail=$('wealthMarketCapDetail');
+ if(!label||!amount||!detail)return;
+ const en=lang()==='en',locale=en?'en-US':'it-IT';
+ label.textContent=en?'POTENTIAL MARKET CAP':'MARKET CAP POTENZIALE';
+ readSupplyCache();
+ const ready=supply&&validSupply(supply.value,supply.at);
+ const cap=ready&&Number.isFinite(price)?price*supply.value:NaN;
+ amount.textContent=Number.isFinite(cap)?new Intl.NumberFormat(locale,{style:'currency',currency:unit,notation:'compact',maximumFractionDigits:2}).format(cap):'—';
+ amount.title=Number.isFinite(cap)?new Intl.NumberFormat(locale,{style:'currency',currency:unit,maximumFractionDigits:2}).format(cap):'';
+ if(ready){
+  const stamp=new Date(supply.at).toLocaleString(locale,{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
+  const stale=Date.now()-supply.at>=SUPPLY_TTL;
+  detail.textContent=(en?'Current circulating supply: ':'Supply circolante attuale: ')+new Intl.NumberFormat(locale,{maximumFractionDigits:0}).format(supply.value)+' INJ · CoinGecko · '+(stale?(en?'Cached ':'Salvata '):'')+stamp;
+ }else detail.textContent=en?'Waiting for circulating supply · CoinGecko':'In attesa della supply circolante · CoinGecko';
+}
 function getRows(){
  let wallets=[],summaries={};
  try{wallets=JSON.parse(read('inj_monitor_wallets_v1')||'[]');summaries=JSON.parse(read('inj_monitor_summaries_v1')||'{}')}catch(_){}
@@ -148,6 +206,8 @@ function render(){
  }
  $('wealthPriceLabel').textContent=t.price+' · '+unit;
  const price=parsePrice($('wealthPrice').value);
+ renderMarketCap(price,unit);
+ refreshSupply();
  const all=getRows(),wallet=all.rows.find(r=>r.address===all.selected);
  const complete=ready(wallet);
  const total=complete?wallet.total:NaN;
@@ -180,7 +240,7 @@ $('visualizeWealthBack').addEventListener('click',()=>{
 });
 window.addEventListener('storage',(event)=>{
  if(!event.key||['inj_monitor_currency','inj_monitor_eur_rate',
-    'inj_monitor_privacy','inj_node_language_v1',
+    'inj_monitor_privacy','inj_node_language_v1',SUPPLY_KEY,'inj_node_intel_market_snapshot_v1',
     'inj_monitor_wallets_v1','inj_monitor_summaries_v1',
     'inj_monitor_address','inj_node_comparison_selected_wallet_v1'].includes(event.key))render();
 });
