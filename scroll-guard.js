@@ -144,6 +144,8 @@
       });
     }
     window.addEventListener('pageshow', foregroundRefresh, { passive:true });
+    window.addEventListener('focus', foregroundRefresh, { passive:true });
+    document.addEventListener('resume', foregroundRefresh, { passive:true });
     window.addEventListener('popstate', refresh, { passive:true });
     document.addEventListener('visibilitychange', foregroundRefresh, {passive:true});
     // WebKit may miss a transition repaint. Repair after a gesture only if
@@ -156,6 +158,7 @@
   }
   window.INJ_SCROLL_GUARD = {
     refresh,
+    refreshNow: foregroundRefresh,
     status() {
       const body = document.body;
       const doc = document.scrollingElement || root;
