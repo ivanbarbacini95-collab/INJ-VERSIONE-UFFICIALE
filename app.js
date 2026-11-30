@@ -8534,14 +8534,19 @@ function registerPwa() {
     } else {
       refreshWorker();
     }
-    // A resumed Android PWA can live for days without another navigation.
-    // Update its worker when it returns to foreground; no forced reload/data loss.
-    window.addEventListener('pageshow', () => {
-      if (/Android/i.test(navigator.userAgent || '') && document.visibilityState === 'visible')
-        navigator.serviceWorker.getRegistration()
-          .then(registration => registration?.update())
-          .catch(() => {});
-    }, { passive: true });
+    // Installed PWAs may stay mounted for days, on iOS as well as Android.
+    // Check at most once per minute, without forcing a reload or losing data.
+    let lastWorkerCheck = Date.now();
+    const updateWorkerOnResume = () => {
+      if (document.hidden || Date.now() - lastWorkerCheck < 60000) return;
+      lastWorkerCheck = Date.now();
+      navigator.serviceWorker.getRegistration()
+        .then(registration => registration?.update())
+        .catch(() => {});
+    };
+    window.addEventListener('pageshow', updateWorkerOnResume, { passive: true });
+    window.addEventListener('focus', updateWorkerOnResume, { passive: true });
+    document.addEventListener('visibilitychange', updateWorkerOnResume, { passive: true });
   }
   updateInstallUi();
 }
