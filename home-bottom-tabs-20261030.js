@@ -271,7 +271,7 @@ html[data-inj-page="index"] body #entryGate
    if(visible){
     if(nav.getAttribute('popover')!=='manual')nav.setAttribute('popover','manual');
     if(!nav.matches(':popover-open')){
-     try{nav.showPopover()}catch(_){/* Retry after the Home becomes renderable. */}
+     try{nav.showPopover()}catch(_){nav.removeAttribute('popover'); /* Keep the ordinary fixed dock interactive on WebKit. */}
     }
    }else{
     if(nav.matches(':popover-open')){
@@ -376,6 +376,9 @@ html[data-inj-page="index"] body #entryGate
   syncTopLayer();
  };
  window.addEventListener('pageshow',resumeDock,{passive:true});
+ window.addEventListener('focus',resumeDock,{passive:true});
+ document.addEventListener('resume',resumeDock,{passive:true});
+ window.addEventListener('injnode:section:closed',resumeDock,{passive:true});
  document.addEventListener('visibilitychange',resumeDock,{passive:true});
  const modeDockObserver=new MutationObserver(scheduleDockRefresh);
  modeDockObserver.observe(root,{attributes:true,attributeFilter:['data-inj-view-mode','data-inj-mode-transition']});
