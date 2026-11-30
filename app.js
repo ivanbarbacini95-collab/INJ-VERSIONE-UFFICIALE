@@ -4071,6 +4071,67 @@ function delegationRows(data) {
   })).filter((row) => row.operator && row.amount > 0);
 }
 
+// Production rate: use only completed on-chain reward snapshots, never animated rewards.
+const productionHistory = new Map();
+const PRODUCTION_DAY = 86400000;
+function productionRecord(address) {
+  if (productionHistory.has(address)) return productionHistory.get(address);
+  let row = { anchor: null, intervals: [] };
+  try {
+    const saved = JSON.parse(localStorage.getItem('inj_production_v1:'+address) || 'null');
+    if (saved && Array.isArray(saved.intervals)) row = saved;
+  } catch (_) {}
+  productionHistory.set(address,row);
+  return row;
+}
+function productionFingerprint(rows) {
+  return rows.map(v=>v.operator+':'+Number(v.amount).toFixed(8)).sort().join('|');
+}
+function advanceProductionRecord(row, next) {
+  const prior = row.anchor;
+  const elapsed = prior ? next.at-prior.at : 0;
+  if (prior && elapsed <= 0) return false;
+  const continuous = prior && next.key===prior.key &&
+    Math.abs(next.available-prior.available)<1e-8 && next.reward>=prior.reward;
+  if (continuous && elapsed<60000) return false;
+  if (continuous && next.key && elapsed<=600000) {
+    row.intervals.push({ start:prior.at, end:next.at, gain:next.reward-prior.reward, key:next.key });
+  }
+  row.anchor=next;
+  row.intervals=row.intervals.filter(i=>i.end>next.at-PRODUCTION_DAY).slice(-1500);
+  return true;
+}
+function recordProductionSnapshot(address, snapshot, rows) {
+  try {
+    if (!validAddress(address) || !Number.isFinite(snapshot.rewards) || snapshot.rewards<0) return;
+    const row=productionRecord(address);
+    const next={ at:snapshot.updated, reward:snapshot.rewards, available:snapshot.available, key:productionFingerprint(rows) };
+    if (advanceProductionRecord(row,next)) {
+      try { localStorage.setItem('inj_production_v1:'+address,JSON.stringify(row)); } catch (_) {}
+    }
+  } catch (_) { /* Measurement must not interrupt wallet refresh. */ }
+}
+function summarizeProduction(row, now) {
+  let covered=0, gain=0, rateCovered=0, rateGain=0, last=0;
+  const key=row.anchor?.key;
+  for (const i of row.intervals) {
+    if (!Number.isFinite(i.start)||!Number.isFinite(i.end)||!Number.isFinite(i.gain)||
+        i.start<now-PRODUCTION_DAY||i.end>now||i.end<=i.start||i.gain<0) continue;
+    covered+=i.end-i.start; gain+=i.gain;
+    if (key && i.key===key) {
+      rateCovered+=i.end-i.start; rateGain+=i.gain; last=Math.max(last,i.end);
+    }
+  }
+  const daily=rateCovered>=900000 && now-last<=600000 &&
+    row.anchor && now-row.anchor.at<=600000 ? rateGain*PRODUCTION_DAY/rateCovered : null;
+  return { covered, gain, rateCovered, daily };
+}
+function observedProduction(address) {
+  if (!validAddress(address)) return {covered:0,gain:0,rateCovered:0,daily:null};
+  const row=productionRecord(address);
+  return summarizeProduction(row,Date.now());
+}
+
 function rewardTotal(data) {
   return (data?.total || [])
     .filter((coin) => coin?.denom === 'inj')
@@ -4107,7 +4168,9 @@ async function readWalletBalanceSnapshot(address) {
       const nativeUsdc=findNativeUsdc(bank.balances||[]);
       const staked=validatorRows.reduce((sum,item)=>sum+item.amount,0);
       const reward=rewardTotal(rewards);
-      return {summary:{available,nativeUsdc,staked,rewards:reward,total:available+staked+reward,updated:Date.now()},validatorRows};
+      const summary={available,nativeUsdc,staked,rewards:reward,total:available+staked+reward,updated:Date.now()};
+      recordProductionSnapshot(address,summary,validatorRows);
+      return {summary,validatorRows};
     } catch(error) {
       lastError=error;
       homeLcdCooldown.set(base,Date.now()+15000);
@@ -7509,15 +7572,18 @@ function renderRewardTracker() {
   const simulationActive = simulationPrice > 0;
   const stakingBase = state.staked;
   const valuationPrice = simulationActive ? simulationPrice : state.price;
-  const active = stakingBase > 0 && state.personalApr > 0;
-  const daily = active ? stakingBase * (state.personalApr / 100) / 365 : 0;
+  const observed = observedProduction(state.address);
+  const measured = stakingBase > 0 && observed.daily !== null && Number.isFinite(observed.daily);
+  const active = stakingBase > 0 && (measured || state.personalApr > 0);
+  const daily = measured ? observed.daily : active ? stakingBase * (state.personalApr / 100) / 365 : 0;
+  const rateApr = stakingBase > 0 ? daily * 365 / stakingBase * 100 : 0;
   const hourly = daily / 24;
   const weekly = daily * 7;
   const monthly = daily * 30;
   const yearly = daily * 365;
 
   $('yieldCard')?.classList.toggle('simulation-active', simulationActive);
-  if ($('rewardModePill')) $('rewardModePill').textContent = simulationActive ? 'SIMULAZIONE' : 'LIVE';
+  if ($('rewardModePill')) $('rewardModePill').textContent = simulationActive ? 'SIMULAZIONE' : measured ? 'OSSERVATO' : 'STIMA APR';
 
   setRewardEstimateValue('hourlyEstimate', hourly, active, 4);
   setPulseOnlyValue('hourlyUsd', active && valuationPrice > 0 ? money(hourly * valuationPrice, 4) : '—', active && valuationPrice > 0 ? hourly * valuationPrice : NaN, { flash: false });
@@ -7578,11 +7644,11 @@ function renderRewardTracker() {
 
   const milestones = [0.01, 0.05, 0.1, 0.5, 1, 2, 5, 10, 25, 50, 100];
   const milestone = milestones.find((value) => value > daily + 1e-9) || Math.ceil(daily / 100) * 100 + 100;
-  const required = active ? milestone * 365 / (state.personalApr / 100) : 0;
+  const required = rateApr > 0 ? milestone * 365 / (rateApr / 100) : 0;
   const missing = Math.max(0, required - stakingBase);
   if ($('rewardMilestoneHeading')) $('rewardMilestoneHeading').textContent = 'Prossimo livello';
   setPulseOnlyValue('rewardMilestoneLabel', active ? `${milestone.toLocaleString('it-IT')} INJ / giorno` : '—', active ? milestone : NaN, { flash: false });
-  setPulseOnlyValue('rewardMilestoneMissing', active ? `${formatInj(missing, 4)} di staking mancanti` : '—', active ? missing : NaN, { flash: false });
+  setPulseOnlyValue('rewardMilestoneMissing', rateApr > 0 ? `${formatInj(missing, 4)} di staking mancanti` : '—', rateApr > 0 ? missing : NaN, { flash: false });
   $('rewardMilestoneBar').style.width = active ? `${Math.min(100, (daily / milestone) * 100)}%` : '0%';
   renderRewardClaimLadder(daily);
 
@@ -7594,6 +7660,23 @@ function renderRewardTracker() {
     $('aprMethod').textContent = 'L’APR personale apparirà quando l’indirizzo avrà una delegazione attiva.';
   } else {
     $('aprMethod').textContent = 'La stima usa solo gli INJ effettivamente delegati dall’indirizzo, con commissioni e stato di ciascun validator.';
+  }
+  if ($('aprMethod')) {
+    if (measured) {
+      const hours=(observed.rateCovered/3600000).toLocaleString('it-IT',{maximumFractionDigits:2});
+      $('aprMethod').textContent = `Ritmo calcolato sui reward on-chain osservati per ${hours} h con delegazioni invariate. Le cifre orarie, giornaliere e di lungo periodo sono proiezioni del ritmo misurato; non totali storici.${simulationActive?' Prezzo simulato.':''}`;
+    } else {
+      $('aprMethod').textContent += ' · Ritmo stimato da APR: in raccolta di campioni on-chain.';
+    }
+    let note=$('rewardObserved24h');
+    if (!note) {
+      note=document.createElement('p'); note.id='rewardObserved24h'; note.className='method-note';
+      $('aprMethod').before(note);
+    }
+    note.replaceChildren(document.createTextNode('Ultime 24h · incremento osservato: '));
+    const amount=document.createElement('strong'); amount.className='private';
+    amount.textContent=observed.covered>0?formatInj(observed.gain,6):'—';
+    note.append(amount,document.createTextNode(' · copertura '+Math.min(100,observed.covered/864000).toLocaleString('it-IT',{maximumFractionDigits:1})+'%. Claim, variazioni di saldo e intervalli non verificati esclusi.'));
   }
 }
 
