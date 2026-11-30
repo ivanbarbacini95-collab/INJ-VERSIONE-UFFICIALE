@@ -1,7 +1,7 @@
 /* INJ Node PWA | Cross-platform lean cache (2026-11-06)
    One cache entry per asset path: query-string build aliases no longer
    occupy multiple CacheStorage slots. Auth/API requests are never cached. */
-const CACHE_NAME = 'inj-node-v20261129-official-home-horizontal';
+const CACHE_NAME = 'inj-node-v20261130-resume-stability1';
 const BOOT_ASSETS = [
   './index.html',
   './my-reward-20261101.js?v=20261126-reward-fit1',
@@ -30,10 +30,10 @@ const BOOT_ASSETS = [
   './my-reward-portrait-20261110.js?v=reward-fit1',
   './my-reward-portrait-20261110.css?v=portrait-desktop1',
   './staking-apr-source.js?v=20261109-shared2',
-  './app.js?v=foreground-20261122a',
+  './app.js?v=20261130-resume-stability1',
   './navigation.js?v=foreground-20261122a',
-  './scroll-guard.js?v=foreground-20261122a',
-  './home-bottom-tabs-20261030.js?v=20261127-staking-official4',
+  './scroll-guard.js?v=20261130-resume-stability1',
+  './home-bottom-tabs-20261030.js?v=20261130-resume-stability1',
   './validators-launcher.js?v=20261111e',
   './validators.html?v=20261113-signature11',
   './validators.css?v=20261111e',
@@ -119,7 +119,8 @@ self.addEventListener('fetch', event => {
       const sharedTheme = /\/inj-light-financial-contrast-20261120\.css$/.test(url.pathname);
       const multiChart = /\/multi-chart\.(?:html|css|js)$/.test(url.pathname);
       const transactionAsset = /\/(?:all-transactions(?:-movements)?\.(?:html|js)|home-bottom-tabs-20261030\.js)$/i.test(url.pathname);
-      const response = await fetch(request, navigation || transactionAsset ? { cache: 'no-store' } : sharedTheme || multiChart ? { cache: 'no-cache' } : undefined);
+      const bootScript = /\/(?:app|navigation|scroll-guard|home-bottom-tabs-20261030)\.js$/i.test(url.pathname);
+      const response = await fetch(request, navigation || transactionAsset || bootScript ? { cache: 'no-store' } : sharedTheme || multiChart ? { cache: 'no-cache' } : undefined);
       schedulePut(event, url, response);
       return response;
     } catch (_) {
