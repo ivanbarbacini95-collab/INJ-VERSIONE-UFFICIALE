@@ -4074,6 +4074,8 @@ function delegationRows(data) {
 // Production rate: use only completed on-chain reward snapshots, never animated rewards.
 const productionHistory = new Map();
 const PRODUCTION_DAY = 86400000;
+const PRODUCTION_HOUR = 3600000;
+const PRODUCTION_MAX_GAP = 600000;
 function productionRecord(address) {
   if (productionHistory.has(address)) return productionHistory.get(address);
   let row = { anchor: null, intervals: [] };
@@ -4091,21 +4093,27 @@ function advanceProductionRecord(row, next) {
   const prior = row.anchor;
   const elapsed = prior ? next.at-prior.at : 0;
   if (prior && elapsed <= 0) return false;
-  const continuous = prior && next.key===prior.key &&
-    Math.abs(next.available-prior.available)<1e-8 && next.reward>=prior.reward;
+  const samePosition = prior && next.key===prior.key &&
+    Math.abs(next.available-prior.available)<1e-8;
+  const sameSource = prior && next.source && next.source===prior.source;
+  // A lagging LCD may briefly report an older reward total. Do not start a
+  // second accumulation from that lower value while the prior sample is fresh.
+  if (samePosition && sameSource && next.reward<prior.reward &&
+      elapsed<=PRODUCTION_MAX_GAP) return false;
+  const continuous = samePosition && sameSource && next.reward>=prior.reward;
   if (continuous && elapsed<60000) return false;
-  if (continuous && next.key && elapsed<=600000) {
+  if (continuous && next.key && elapsed<=PRODUCTION_MAX_GAP) {
     row.intervals.push({ start:prior.at, end:next.at, gain:next.reward-prior.reward, key:next.key });
   }
   row.anchor=next;
   row.intervals=row.intervals.filter(i=>i.end>next.at-PRODUCTION_DAY).slice(-1500);
   return true;
 }
-function recordProductionSnapshot(address, snapshot, rows) {
+function recordProductionSnapshot(address, snapshot, rows, source, sampledAt) {
   try {
     if (!validAddress(address) || !Number.isFinite(snapshot.rewards) || snapshot.rewards<0) return;
     const row=productionRecord(address);
-    const next={ at:snapshot.updated, reward:snapshot.rewards, available:snapshot.available, key:productionFingerprint(rows) };
+    const next={ at:sampledAt, reward:snapshot.rewards, available:snapshot.available, key:productionFingerprint(rows), source };
     if (advanceProductionRecord(row,next)) {
       try { localStorage.setItem('inj_production_v1:'+address,JSON.stringify(row)); } catch (_) {}
     }
@@ -4116,15 +4124,29 @@ function summarizeProduction(row, now) {
   const key=row.anchor?.key;
   for (const i of row.intervals) {
     if (!Number.isFinite(i.start)||!Number.isFinite(i.end)||!Number.isFinite(i.gain)||
-        i.start<now-PRODUCTION_DAY||i.end>now||i.end<=i.start||i.gain<0) continue;
+        i.start<now-PRODUCTION_DAY||i.end>now||i.end<=i.start||
+        i.end-i.start>PRODUCTION_MAX_GAP||i.gain<0) continue;
     covered+=i.end-i.start; gain+=i.gain;
     if (key && i.key===key) {
       rateCovered+=i.end-i.start; rateGain+=i.gain; last=Math.max(last,i.end);
     }
   }
-  const daily=rateCovered>=900000 && now-last<=600000 &&
-    row.anchor && now-row.anchor.at<=600000 ? rateGain*PRODUCTION_DAY/rateCovered : null;
+  const daily=rateCovered>=30*60000 && now-last<=PRODUCTION_MAX_GAP &&
+    row.anchor && now-row.anchor.at<=PRODUCTION_MAX_GAP ? rateGain*PRODUCTION_DAY/rateCovered : null;
   return { covered, gain, rateCovered, daily };
+}
+// Blend the observed time-weighted rate with the independent APR estimate.
+ // A three-hour prior prevents short observations from dominating the estimate;
+ // its weight vanishes as the verified window approaches a full day.
+function calibratedProduction(observed, aprDaily) {
+  const hasApr=Number.isFinite(aprDaily)&&aprDaily>0;
+  const hasObserved=Number.isFinite(observed.daily)&&observed.daily>=0;
+  if (!hasObserved) return {daily:hasApr?aprDaily:0,weight:0,active:hasApr};
+  if (!hasApr) return {daily:observed.daily,weight:1,active:true};
+  const covered=Math.min(PRODUCTION_DAY,Math.max(0,observed.rateCovered));
+  const prior=3*PRODUCTION_HOUR*(1-covered/PRODUCTION_DAY);
+  const weight=covered/(covered+prior);
+  return {daily:observed.daily*weight+aprDaily*(1-weight),weight,active:true};
 }
 function observedProduction(address) {
   if (!validAddress(address)) return {covered:0,gain:0,rateCovered:0,daily:null};
@@ -4149,10 +4171,15 @@ async function readWalletBalanceSnapshot(address) {
   for (const [index,base] of candidates.entries()) {
     try {
       const timeout = index===candidates.length-1?6500:4500;
+      const rewardRequestAt=Date.now();
+      let rewardSampleAt=rewardRequestAt;
       const [bank, delegations, rewards] = await Promise.all([
         fetchJson(base+`/cosmos/bank/v1beta1/balances/${address}`,timeout),
         fetchJson(base+`/cosmos/staking/v1beta1/delegations/${address}`,timeout),
-        fetchJson(base+`/cosmos/distribution/v1beta1/delegators/${address}/rewards`,timeout)
+        fetchJson(base+`/cosmos/distribution/v1beta1/delegators/${address}/rewards`,timeout).then(data=>{
+          rewardSampleAt=(rewardRequestAt+Date.now())/2;
+          return data;
+        })
       ]);
       const validList=(obj,key)=>obj!=null&&Object.prototype.hasOwnProperty.call(obj,key)&&
         (obj[key]===null||Array.isArray(obj[key]));
@@ -4169,7 +4196,7 @@ async function readWalletBalanceSnapshot(address) {
       const staked=validatorRows.reduce((sum,item)=>sum+item.amount,0);
       const reward=rewardTotal(rewards);
       const summary={available,nativeUsdc,staked,rewards:reward,total:available+staked+reward,updated:Date.now()};
-      recordProductionSnapshot(address,summary,validatorRows);
+      recordProductionSnapshot(address,summary,validatorRows,base,rewardSampleAt);
       return {summary,validatorRows};
     } catch(error) {
       lastError=error;
@@ -7573,9 +7600,11 @@ function renderRewardTracker() {
   const stakingBase = state.staked;
   const valuationPrice = simulationActive ? simulationPrice : state.price;
   const observed = observedProduction(state.address);
-  const measured = stakingBase > 0 && observed.daily !== null && Number.isFinite(observed.daily);
-  const active = stakingBase > 0 && (measured || state.personalApr > 0);
-  const daily = measured ? observed.daily : active ? stakingBase * (state.personalApr / 100) / 365 : 0;
+  const aprDaily=stakingBase>0 && state.personalApr>0 ? stakingBase*state.personalApr/100/365 : NaN;
+  const calibrated=calibratedProduction(observed,aprDaily);
+  const measured=stakingBase>0 && calibrated.weight>0;
+  const active=stakingBase>0 && calibrated.active;
+  const daily=active?calibrated.daily:0;
   const rateApr = stakingBase > 0 ? daily * 365 / stakingBase * 100 : 0;
   const hourly = daily / 24;
   const weekly = daily * 7;
@@ -7583,7 +7612,7 @@ function renderRewardTracker() {
   const yearly = daily * 365;
 
   $('yieldCard')?.classList.toggle('simulation-active', simulationActive);
-  if ($('rewardModePill')) $('rewardModePill').textContent = simulationActive ? 'SIMULAZIONE' : measured ? 'OSSERVATO' : 'STIMA APR';
+  if ($('rewardModePill')) $('rewardModePill').textContent = simulationActive ? 'SIMULAZIONE' : measured ? (calibrated.weight<0.999?'STIMA CALIBRATA':'RITMO OSSERVATO') : 'STIMA APR';
 
   setRewardEstimateValue('hourlyEstimate', hourly, active, 4);
   setPulseOnlyValue('hourlyUsd', active && valuationPrice > 0 ? money(hourly * valuationPrice, 4) : '—', active && valuationPrice > 0 ? hourly * valuationPrice : NaN, { flash: false });
@@ -7664,9 +7693,10 @@ function renderRewardTracker() {
   if ($('aprMethod')) {
     if (measured) {
       const hours=(observed.rateCovered/3600000).toLocaleString('it-IT',{maximumFractionDigits:2});
-      $('aprMethod').textContent = `Ritmo calcolato sui reward on-chain osservati per ${hours} h con delegazioni invariate. Le cifre orarie, giornaliere e di lungo periodo sono proiezioni del ritmo misurato; non totali storici.${simulationActive?' Prezzo simulato.':''}`;
+      const weight=Math.round(calibrated.weight*100);
+      $('aprMethod').textContent = `Proiezione calibrata su ${hours} h di reward on-chain con delegazioni invariate (${weight}% peso osservato${weight<100?', resto da APR netto':''}). Non è un totale storico né una rendita garantita.${simulationActive?' Prezzo simulato.':''}`;
     } else {
-      $('aprMethod').textContent += ' · Ritmo stimato da APR: in raccolta di campioni on-chain.';
+      $('aprMethod').textContent += ' · Stima APR provvisoria: servono almeno 30 minuti di campioni on-chain validi.';
     }
     let note=$('rewardObserved24h');
     if (!note) {
