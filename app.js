@@ -2476,9 +2476,12 @@ function renderFocusAmbient() {
   renderSystemStatus();
 }
 
+let entryGateTransitionRevision = 0;
 function showEntryGate({ modeReturn = false } = {}) {
   const gate = $('entryGate');
   if (!gate) return;
+  ++entryGateTransitionRevision;
+  gate.classList.remove('leaving', 'dashboard-underlay');
   document.body.classList.remove('dashboard-scroll-ready');
   document.body.style.removeProperty('--inj-dashboard-leading-space');
   state.currentView = 'home';
@@ -2503,8 +2506,10 @@ function closeEntryGate({ revealDashboard = true } = {}) {
   if (!revealDashboard) document.body.classList.add('entry-live-launch');
   syncHomeCommandCenter();
   gate.classList.add('leaving');
+  const revision = ++entryGateTransitionRevision;
 
   window.setTimeout(() => {
+    if (revision !== entryGateTransitionRevision) return;
     // An iOS PWA may resume after Scroll Guard has already released an
     // abandoned Home fade, or the user may have returned Home meanwhile.
     // Never hide the newly opened page or reset Dashboard scroll in that case.
@@ -6196,6 +6201,7 @@ function returnDashboardToEntryGate() {
   const gate = $('entryGate');
   if (!gate) return;
 
+  ++entryGateTransitionRevision; // Invalidate every pending Dashboard fade.
   // v15.99.2 — Instant Dashboard -> Home handoff.
   // The Home DOM is already alive behind Dashboard: reveal that painted surface
   // first, then refresh its data after the navigation frame. This removes the
@@ -6284,7 +6290,10 @@ function goHome(source = 'internal') {
   }
 
   // If Home is already visible, a duplicate/synthetic close event is ignored.
-  if ($('entryGate')?.classList.contains('visible') && document.body.classList.contains('entry-gate-open')) return;
+  if (state.currentView === 'home' && $('entryGate')?.classList.contains('visible') &&
+      $('entryGate')?.getAttribute('aria-hidden') === 'false' &&
+      !$('entryGate')?.classList.contains('leaving') &&
+      document.body.classList.contains('entry-gate-open')) return;
 
   returnDashboardToEntryGate();
 }
@@ -8641,7 +8650,7 @@ function bindMobileFastTap() {
     if (!button || !document.documentElement.contains(button)) return;
     // Navigation uses ONE native click. The old synthetic pointerup click
     // could be followed by an iOS click retargeted to ETF or Market.
-    if (button.matches('#entryGate .entry-actions .entry-action, #injPrimaryBottomNav .inj-bottom-tab, #injMarketTabPanel .inj-market-tab-link, #injMarketHomeLink')) return;
+    if (button.matches('#dashboardHomeButton, #entryGate .entry-actions .entry-action, #injPrimaryBottomNav .inj-bottom-tab, #injMarketTabPanel .inj-market-tab-link, #injMarketHomeLink')) return;
     mobileFastTap.pointerId = event.pointerId;
     mobileFastTap.button = button;
     mobileFastTap.startX = event.clientX;
@@ -9277,6 +9286,7 @@ document.addEventListener('visibilitychange', () => {
 // Freeze only transient realtime work while Home is in browser history; keep all
 // wallet/UI state in memory so history.back() can reveal Home immediately.
 window.addEventListener('pagehide', () => {
+  foregroundHidden = true;
   try { state.socket?.close(); } catch (_) {}
   if (state.marketMotionFrame) cancelAnimationFrame(state.marketMotionFrame);
   state.marketMotionFrame = 0;
@@ -9284,12 +9294,13 @@ window.addEventListener('pagehide', () => {
 });
 // Resume input independently of market/network tasks. A suspended WebKit
 // timeout can leave a CSS hit-test lock even after its wall-clock expiry.
-function recoverForegroundInput() {
+function recoverForegroundInput(reentered = false) {
   const body = document.body;
   const gate = $('entryGate');
   if (!body || !gate) return;
   Object.assign(mobileFastTap, { pointerId:null, button:null, moved:false, lastButton:null, lastAt:0 });
   state.entryLaunchIntent = new WeakMap();
+  state.dashboardHomeIntentAt = 0;
   const expired = Date.now() >= Number(state.modeExitLockUntil || 0);
   if (expired) {
     state.modeExitLockUntil = 0;
@@ -9322,12 +9333,37 @@ function recoverForegroundInput() {
   for (const [id, openClass] of modes) {
     const overlay = $(id);
     if (overlay?.classList.contains('mode-parked')) {
+      overlay.classList.remove('is-closing', 'mode-active');
       overlay.hidden = true;
       overlay.setAttribute('aria-hidden','true');
       body.classList.remove(openClass);
     }
   }
-  if (state.currentView === 'dashboard') healDashboardScrollState({force:false});
+  // Recover the intended surface synchronously, not in an animation frame that
+  // WebKit can suspend. Preserve actual modals, access lock and embedded views.
+  const otherSurface = document.querySelector('dialog[open], .inj-content-frame, #injMarketPortal:not([hidden]), #injMarketEventsOverlay:not([hidden]), #injFreedomOverlay:not([hidden]), #converterView.open, #performanceTimelineView.open') || $('headerMenu')?.classList.contains('open');
+  const immersive = isFocusDisplayActive() || isPulseViewActive() || isLiveChartsActive();
+  if (reentered && !otherSurface && !immersive && !body.classList.contains('boot-loading')) {
+    if (state.currentView === 'home') {
+      ++entryGateTransitionRevision;
+      gate.classList.remove('leaving', 'dashboard-underlay', 'immersive-underlay', 'mode-return', 'return-front', 'return-crossfade', 'return-crossfade-visible');
+      gate.classList.add('visible');
+      gate.setAttribute('aria-hidden', 'false');
+      body.classList.add('entry-gate-open');
+      body.classList.remove('dashboard-scroll-ready', 'dashboard-entering', 'dashboard-home-return', 'dashboard-home-fade', 'dashboard-home-instant-return', 'mode-returning', 'entry-live-launch');
+      if (expired) {
+        state.modeExitLockUntil = 0;
+        body.classList.remove('mode-exit-lock');
+      }
+    } else if (state.currentView === 'dashboard') {
+      ++entryGateTransitionRevision;
+      gate.classList.remove('visible', 'leaving', 'dashboard-underlay', 'immersive-underlay');
+      gate.setAttribute('aria-hidden', 'true');
+      body.classList.remove('entry-gate-open', 'dashboard-entering');
+      healDashboardScrollState({force:true});
+    }
+  } else if (state.currentView === 'dashboard') healDashboardScrollState({force:false});
+  window.INJ_SCROLL_GUARD?.refreshNow?.();
   window.INJ_SCROLL_GUARD?.refresh();
 }
 let foregroundTimer = 0, foregroundForce = false, foregroundHidden = document.hidden;
@@ -9336,9 +9372,10 @@ function scheduleForegroundRecovery(force = false) {
   if (document.hidden) return;
   const now = Date.now();
   if (foregroundHidden || force || now-lastForegroundRecoveryAt>1500) {
+    const reentered = foregroundHidden || force;
     foregroundHidden = false;
     lastForegroundRecoveryAt = now;
-    recoverForegroundInput();
+    recoverForegroundInput(reentered);
   }
   foregroundForce = foregroundForce || force;
   if (foregroundTimer) return;
