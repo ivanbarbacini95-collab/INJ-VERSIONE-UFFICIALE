@@ -58,6 +58,15 @@ html[data-theme="classic-white"],html[data-theme="arctic"]{--cp-positive:#087e52
 .cp-chart-detail{font-size:11px;color:var(--muted);margin:4px 5px;line-height:1.35}
 .cp-chart-stage circle[role="button"]{cursor:pointer;outline:none}
 .cp-chart-stage circle[role="button"]:focus-visible{stroke:var(--fg);stroke-width:2}
+.cp-chart-stage .chart{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:crosshair;-webkit-tap-highlight-color:transparent}
+.cp-chart-stage .chart:focus-visible{outline:1px solid var(--accent);outline-offset:3px;border-radius:6px}
+.cp-chart-detail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 12px;min-height:77px;padding:10px 5px 4px;margin:0;border-top:1px solid var(--border);font-variant-numeric:tabular-nums}
+.cp-chart-detail .cp-inspect-date{grid-column:1/-1;color:var(--muted);font-size:11px}
+.cp-inspect-value{min-width:0;display:grid;gap:3px}
+.cp-inspect-value span{font-size:10px;color:var(--muted)}
+.cp-inspect-value strong{font-size:clamp(12px,2.1vw,17px);font-weight:650;color:var(--fg);overflow-wrap:anywhere}
+.cp-inspect-value.cp-increment strong{color:var(--cp-positive,var(--up))}
+.cp-inspect-note{grid-column:1/-1;color:var(--muted);font-size:10px;line-height:1.35}
 </style></head><body><main>
 <header class="top"><button id="back" aria-label="Tools">←</button><div><div class="eyebrow">INJ NODE / TOOLS</div><h1>Compound Power</h1></div><button id="refresh" aria-label="Refresh">↻</button></header>
 <section class="panel"><label for="wallet" class="caption" data-it="Wallet selezionato" data-en="Selected wallet">Wallet selezionato</label><select id="wallet" data-inj-privacy-mask="input"></select><p class="caption" id="liveStatus">—</p></section>
@@ -79,7 +88,7 @@ html[data-theme="classic-white"],html[data-theme="arctic"]{--cp-positive:#087e52
 </section>
 <section class="panel cp-projections"><h2 class="section-title" data-it="Produzione aggiuntiva stimata" data-en="Estimated additional production">Produzione aggiuntiva stimata</h2>
 <div class="cp-extra"><div class="cp-mini"><span data-it="Compound 24h · incremento/g" data-en="24h compound · gain/day">Compound 24h · incremento/g</span><strong id="dailyCompound" data-inj-privacy-mask="value">—</strong></div><div class="cp-mini"><span data-it="Extra 30 giorni" data-en="Extra 30 days">Extra 30 giorni</span><strong id="month" data-inj-privacy-mask="value">—</strong></div><div class="cp-mini"><span data-it="Extra 365 giorni" data-en="Extra 365 days">Extra 365 giorni</span><strong id="year" data-inj-privacy-mask="value">—</strong></div></div><p class="note" data-it="Stesso ritmo produttivo della Dashboard. Stima prima delle fee; il saldo liquido può includere acquisti." data-en="Same production rate as Dashboard. Before fees; liquid INJ may include purchases.">Stesso ritmo produttivo della Dashboard. Stima prima delle fee; il saldo liquido può includere acquisti.</p></section>
-<section class="panel"><h2 class="section-title" data-it="Compound History · potenza cumulativa" data-en="Compound History · cumulative power">Compound History · potenza cumulativa</h2><div class="grid"><div class="metric"><span data-it="Ultimo compound associato" data-en="Last matched compound">Ultimo compound associato</span><strong id="last" data-inj-privacy-mask="value">—</strong></div><div class="metric"><span data-it="Ultimo power gain / giorno" data-en="Last power gain / day">Ultimo power gain / giorno</span><strong id="lastGain" data-inj-privacy-mask="value">—</strong></div><div class="metric"><span data-it="Reward reinvestiti associati" data-en="Matched reinvested rewards">Reward reinvestiti associati</span><strong id="sum" data-inj-privacy-mask="value">—</strong></div><div class="metric"><span data-it="Potenza cumulativa / giorno" data-en="Cumulative power / day">Potenza cumulativa / giorno</span><strong id="cumulative" data-inj-privacy-mask="value">—</strong></div></div><div class="cp-chart-block"><div class="cp-chart-head"><strong id="chartTitle">Power Growth</strong><span id="chartUnit">INJ / day</span></div><div class="cp-chart-stage" data-inj-privacy-mask="region"><svg id="chart" class="chart" viewBox="0 0 360 190" role="img" aria-labelledby="chartTitle"></svg><p id="chartState" class="cp-chart-state" role="status">—</p></div><p id="chartDetail" class="cp-chart-detail" data-inj-privacy-mask="region" hidden></p></div><p class="history-note"><span data-it="Stima al Net APR attuale" data-en="Estimated at current net APR">Stima al Net APR attuale</span><button type="button" id="historyInfo" aria-label="Info" aria-expanded="false">i</button></p><p id="historyExplanation" class="note" hidden data-it="Claim e deleghe associati; le transazioni separate sono stime. Non è l’APR storico." data-en="Matched claims and delegations; separate transactions are estimates. Not historical APR.">Claim e deleghe associati; le transazioni separate sono stime. Non è l’APR storico.</p><p id="historyStatus" class="caption" role="status">—</p><p id="historyRange" class="caption">—</p><div id="history"></div><p id="empty" class="caption">—</p><button id="more" data-it="Carica storico precedente" data-en="Load older history">Carica storico precedente</button></section>
+<section class="panel"><h2 class="section-title" data-it="Compound History · potenza cumulativa" data-en="Compound History · cumulative power">Compound History · potenza cumulativa</h2><div class="grid"><div class="metric"><span data-it="Ultimo compound associato" data-en="Last matched compound">Ultimo compound associato</span><strong id="last" data-inj-privacy-mask="value">—</strong></div><div class="metric"><span data-it="Ultimo power gain / giorno" data-en="Last power gain / day">Ultimo power gain / giorno</span><strong id="lastGain" data-inj-privacy-mask="value">—</strong></div><div class="metric"><span data-it="Reward reinvestiti associati" data-en="Matched reinvested rewards">Reward reinvestiti associati</span><strong id="sum" data-inj-privacy-mask="value">—</strong></div><div class="metric"><span data-it="Potenza cumulativa / giorno" data-en="Cumulative power / day">Potenza cumulativa / giorno</span><strong id="cumulative" data-inj-privacy-mask="value">—</strong></div></div><div class="cp-chart-block"><div class="cp-chart-head"><strong id="chartTitle">Power Growth</strong><span id="chartUnit">INJ / day</span></div><div class="cp-chart-stage" data-inj-privacy-mask="region"><svg id="chart" class="chart" viewBox="0 0 360 190" role="group" tabindex="0" aria-labelledby="chartTitle" aria-describedby="chartDetail"></svg><p id="chartState" class="cp-chart-state" role="status">—</p></div><div id="chartDetail" class="cp-chart-detail" data-inj-privacy-mask="region" hidden></div></div><p class="history-note"><span data-it="Stima al Net APR attuale" data-en="Estimated at current net APR">Stima al Net APR attuale</span><button type="button" id="historyInfo" aria-label="Info" aria-expanded="false">i</button></p><p id="historyExplanation" class="note" hidden data-it="Claim e deleghe associati; le transazioni separate sono stime. Non è l’APR storico." data-en="Matched claims and delegations; separate transactions are estimates. Not historical APR.">Claim e deleghe associati; le transazioni separate sono stime. Non è l’APR storico.</p><p id="historyStatus" class="caption" role="status">—</p><p id="historyRange" class="caption">—</p><div id="history"></div><p id="empty" class="caption">—</p><button id="more" data-it="Carica storico precedente" data-en="Load older history">Carica storico precedente</button></section>
 <p class="note" data-it="Sola lettura · nessuna firma richiesta" data-en="Read only · no signature required">Sola lettura · nessuna firma richiesta</p></main>
 <script src="./staking-apr-source.js?v=20261124-netapr2"></script><script>
 (function(){
@@ -496,9 +505,16 @@ function chartSeries(rows,r,observed,current,at){
   let sum=0;const points=rows.map(x=>{sum+=units(x.amount);return {time:x.time,y:sum*scale,increment:units(x.amount)*scale,inferred:x.method!=='same'}});
   return {mode:hasRate?'compound':'reinvested',points,unit:hasRate?'INJ/day':'INJ'};
  }
- if(observed.length)return {mode:'observed',points:observed,unit:'INJ/day'};
+ if(observed.length)return {mode:'observed',points:observed.map((p,i)=>({...p,increment:i?p.y-observed[i-1].y:null})),unit:'INJ/day'};
  if(Number.isFinite(current)&&current>=0&&Number.isFinite(at)&&at>0)return {mode:'current',points:[{time:at,y:current}],unit:'INJ/day'};
  return {mode:'empty',points:[],unit:'INJ/day'};
+}
+let cpCursor={wallet:'',mode:'',time:null,active:false,pointer:null,clientX:null};
+function nearestChartIndex(points,x){
+ if(!points.length||!Number.isFinite(x))return -1;
+ let lo=0,hi=points.length-1;
+ while(lo<hi){const mid=Math.floor((lo+hi)/2);if(points[mid].x<x)lo=mid+1;else hi=mid}
+ return lo>0&&Math.abs(points[lo-1].x-x)<=Math.abs(points[lo].x-x)?lo-1:lo;
 }
 function drawPowerChart(rows,r){
  const production=productionForWallet(rate?.staked,rate?.apr),now=Date.now();
@@ -506,14 +522,18 @@ function drawPowerChart(rows,r){
  const {mode,points}=series,chart=$('chart'),state=$('chartState'),detail=$('chartDetail');
  const titles={compound:tr('Power Growth · compound','Power Growth · compound'),reinvested:tr('INJ reinvestiti · cumulativo','Reinvested INJ · cumulative'),observed:tr('Produzione osservata · 24h','Observed production · 24h'),current:tr('Produzione attuale · stima','Current production · estimate'),empty:'Power Growth'};
  t('chartTitle',titles[mode]);t('chartUnit',series.unit==='INJ'?'INJ':tr('INJ/giorno','INJ/day'));
- const signature=JSON.stringify([wallet,mode,points.map(p=>[p.time,p.y,p.inferred]),points.length?null:[busy,headBusy]]);
- if(chart.dataset.signature===signature)return;chart.dataset.signature=signature;chart.replaceChildren();detail.hidden=true;
+ const signature=JSON.stringify([wallet,mode,points.map(p=>[p.time,p.y,p.increment,p.inferred]),points.length?null:[busy,headBusy]]);
+ if(chart.dataset.signature===signature)return;chart.dataset.signature=signature;
+ if(cpCursor.wallet!==wallet||cpCursor.mode!==mode)cpCursor={wallet,mode,time:null,active:false,pointer:null,clientX:null};
+ chart.replaceChildren();detail.hidden=true;
+ chart.onpointerdown=chart.onpointermove=chart.onpointerup=chart.onpointercancel=chart.onpointerleave=chart.onlostpointercapture=chart.onkeydown=null;
  const ns='http://www.w3.org/2000/svg',make=(tag,attrs,text)=>{const node=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))node.setAttribute(k,String(v));if(text!=null)node.textContent=text;chart.append(node);return node};
  const L=62,R=349,T=15,B=148,W=R-L,H=B-T;
  state.hidden=points.length>0;
  t('chartState',wallet?(busy||headBusy?tr('Recupero dati on-chain…','Retrieving on-chain data…'):tr('In attesa di dati verificabili','Waiting for verifiable data')):tr('Seleziona un wallet','Select a wallet'));
  for(let i=0;i<5;i++){const y=B-i*H/4;make('line',{x1:L,x2:R,y1:y,y2:y,stroke:'currentColor',opacity:'.13','stroke-dasharray':i?'3 4':'none'})}
- if(!points.length)return;
+ if(!points.length){chart.tabIndex=-1;return}
+ chart.tabIndex=0;
  const ys=points.map(p=>p.y),hi=Math.max(...ys),lo=Math.min(...ys);
  const cumulative=mode==='compound'||mode==='reinvested';
  const pad=Math.max((hi-lo)*.12,hi*.015,1e-10);
@@ -534,12 +554,77 @@ function drawPowerChart(rows,r){
  const label=n=>shortDate(first)===shortDate(last)?timeLabel(n):shortDate(n);
  if(points.length===1)make('text',{x:(L+R)/2,y:169,'text-anchor':'middle',fill:'currentColor','font-size':10},label(first));
  else{make('text',{x:L,y:169,fill:'currentColor','font-size':10},label(first));make('text',{x:R,y:169,'text-anchor':'end',fill:'currentColor','font-size':10},label(last))}
- const show=p=>{detail.hidden=false;detail.textContent=new Date(p.time).toLocaleString(en?'en-GB':'it-IT',{dateStyle:'short',timeStyle:'short'})+' · '+fmt(p.y,cumulative?8:6)+' '+series.unit+(p.inferred?' · '+tr('Stimato','Inferred'):'')};
- for(const q of xy.slice(-5)){
-  const dot=make('circle',{cx:q.x,cy:q.y,r:4.2,fill:q.p.inferred?'var(--raised)':'var(--accent)',stroke:'var(--accent)','stroke-width':1.6,tabindex:0,role:'button','aria-label':fmt(q.p.y,8)+' '+series.unit});
-  dot.addEventListener('click',()=>show(q.p));dot.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(q.p)}});
+ // Visible crosshair and marker follow the nearest recorded sample, not an
+ // interpolated or invented compound. The SVG stays mounted during refresh.
+ for(const q of xy.slice(-5))make('circle',{cx:q.x,cy:q.y,r:3.4,fill:q.p.inferred?'var(--raised)':'var(--accent)',stroke:'var(--accent)','stroke-width':1.4,'pointer-events':'none'});
+ const vertical=make('line',{x1:L,x2:L,y1:T,y2:B,stroke:'var(--fg)',opacity:'.48','stroke-dasharray':'4 4','pointer-events':'none'});
+ const horizontal=make('line',{x1:L,x2:R,y1:B,y2:B,stroke:'var(--fg)',opacity:'.25','stroke-dasharray':'4 4','pointer-events':'none'});
+ const halo=make('circle',{cx:L,cy:B,r:8,fill:'var(--accent)',opacity:'.16','pointer-events':'none'});
+ const marker=make('circle',{cx:L,cy:B,r:4.7,fill:'var(--accent)',stroke:'var(--panel)','stroke-width':1.7,'pointer-events':'none'});
+ let selected=xy.length-1;
+ const unit=series.unit==='INJ'?'INJ':tr('INJ/giorno','INJ/day');
+ const deltaText=n=>Number.isFinite(n)?(n>=0?'+':'−')+fmt(Math.abs(n),8)+' '+unit:'—';
+ const addValue=(label,value,extra=false)=>{
+  const box=document.createElement('div'),caption=document.createElement('span'),strong=document.createElement('strong');
+  box.className='cp-inspect-value'+(extra?' cp-increment':'');caption.textContent=label;strong.textContent=value;box.append(caption,strong);detail.append(box);
+ };
+ const select=(index,active=true)=>{
+  if(index<0||index>=xy.length)return;
+  selected=index;const q=xy[index],p=q.p;cpCursor.time=p.time;cpCursor.active=active;
+  for(const [el,attrs] of [[vertical,{x1:q.x,x2:q.x}],[horizontal,{y1:q.y,y2:q.y}],[halo,{cx:q.x,cy:q.y}],[marker,{cx:q.x,cy:q.y}]]){
+   for(const [key,val] of Object.entries(attrs))el.setAttribute(key,String(val));el.setAttribute('visibility',active?'visible':'hidden');
+  }
+  detail.hidden=false;detail.replaceChildren();
+  const date=document.createElement('div');date.className='cp-inspect-date';date.textContent=new Date(p.time).toLocaleString(en?'en-GB':'it-IT',{dateStyle:'medium',timeStyle:'short'});detail.append(date);
+  if(cumulative){
+   addValue(mode==='compound'?tr('Incremento cumulativo','Cumulative gain'):tr('Totale reinvestito','Total reinvested'),fmt(p.y,mode==='compound'?8:4)+' '+unit);
+   addValue(mode==='compound'?tr('Incremento del compound','Compound gain'):tr('Singolo reinvestimento','Individual reinvestment'),deltaText(p.increment),true);
+  }else{
+   addValue(tr('Produzione giornaliera','Daily production'),fmt(p.y,8)+' '+unit);
+   addValue(tr('Variazione dal punto precedente','Change from previous point'),deltaText(p.increment),true);
+  }
+  if(mode==='observed'||mode==='current'||p.inferred){
+   const note=document.createElement('div');note.className='cp-inspect-note';
+   note.textContent=mode==='observed'?tr('Produzione osservata, non storico compound','Observed production, not compound history'):mode==='current'?tr('Stima attuale, storico in recupero','Current estimate, history pending'):tr('Associazione stimata · APR attuale','Inferred match · current APR');
+   detail.append(note);
+  }
+ };
+ const fromClient=clientX=>{
+  const bounds=chart.getBoundingClientRect();if(!(bounds.width>0))return -1;
+  let x=(clientX-bounds.left)/bounds.width*360;
+  try{const m=chart.getScreenCTM();if(m){const p=chart.createSVGPoint();p.x=clientX;p.y=bounds.top;const q=p.matrixTransform(m.inverse());x=q.x}}catch(_){}
+  return nearestChartIndex(xy,x);
+ };
+ const move=e=>{
+  if(document.documentElement.dataset.injPrivacy==='on')return;
+  if(e.pointerType==='touch'&&cpCursor.pointer!==e.pointerId)return;
+  cpCursor.clientX=e.clientX;const i=fromClient(e.clientX);if(i>=0&&(i!==selected||!cpCursor.active))select(i,true);
+ };
+ chart.onpointerdown=e=>{
+  if(document.documentElement.dataset.injPrivacy==='on'||e.isPrimary===false||e.button>0)return;
+  cpCursor.pointer=e.pointerId;cpCursor.clientX=e.clientX;
+  try{chart.setPointerCapture(e.pointerId)}catch(_){}
+  move(e);
+ };
+ chart.onpointermove=move;
+ chart.onpointerup=e=>{if(cpCursor.pointer===e.pointerId){move(e);cpCursor.pointer=null;cpCursor.clientX=null;try{if(chart.hasPointerCapture(e.pointerId))chart.releasePointerCapture(e.pointerId)}catch(_){}}};
+ chart.onpointercancel=e=>{if(cpCursor.pointer===e.pointerId){cpCursor.pointer=null;cpCursor.clientX=null}};
+ chart.onlostpointercapture=e=>{if(cpCursor.pointer===e.pointerId){cpCursor.pointer=null;cpCursor.clientX=null}};
+ chart.onpointerleave=e=>{if(e.pointerType==='mouse'&&cpCursor.pointer===null){cpCursor.clientX=null;select(xy.length-1,false)}};
+ chart.onkeydown=e=>{
+  if(document.documentElement.dataset.injPrivacy==='on')return;
+  let i=selected;if(e.key==='ArrowLeft')i=Math.max(0,i-1);else if(e.key==='ArrowRight')i=Math.min(xy.length-1,i+1);else if(e.key==='Home')i=0;else if(e.key==='End')i=xy.length-1;else return;
+  e.preventDefault();select(i,true);
+ };
+ // Keep the inspected timestamp stable during live refreshes. If the finger
+ // is still on the plot, use its latest horizontal position.
+ let restore=xy.length-1;
+ if(cpCursor.active&&cpCursor.time!==null){
+  restore=xy.reduce((best,q,i)=>Math.abs(q.p.time-cpCursor.time)<Math.abs(xy[best].p.time-cpCursor.time)?i:best,0);
+  if(cpCursor.pointer!==null&&cpCursor.clientX!==null){const next=fromClient(cpCursor.clientX);if(next>=0)restore=next}
  }
- if(mode==='observed'||mode==='current'){detail.hidden=false;detail.textContent=tr('Storico compound in recupero · dati di produzione, non reinvestimenti.','Compound history pending · production data, not reinvestments.')}
+ select(restore,cpCursor.active);
+
 }
 // Fast path: query only staking messages; the full account scan continues.
 async function quickHistory(addr,run,signal){
