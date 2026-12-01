@@ -12,9 +12,9 @@ html[data-theme="carbon-gold"]{--bg:#0a0c0e;--panel:#15171c;--raised:#1b1e22;--b
 </style></head><body><main>
 <header class="top"><button id="back" aria-label="Tools">←</button><div><div class="eyebrow">INJ NODE / TOOLS</div><h1>Compound Power</h1></div><button id="refresh" aria-label="Refresh">↻</button></header>
 <section class="panel"><label for="wallet" class="caption" data-it="Wallet selezionato" data-en="Selected wallet">Wallet selezionato</label><select id="wallet" data-inj-privacy-mask="input"></select><p class="caption" id="liveStatus">—</p></section>
-<section class="panel hero"><div class="eyebrow" data-it="POWER GAIN · PROSSIMO COMPOUND" data-en="POWER GAIN · NEXT COMPOUND">POWER GAIN · PROSSIMO COMPOUND</div><strong id="gain" data-inj-privacy-mask="value">—</strong><p class="caption" data-it="INJ al giorno in più reinvestendo tutti i reward maturati" data-en="Extra INJ per day if all accrued rewards are reinvested">INJ al giorno in più reinvestendo tutti i reward maturati</p><div id="pct" data-inj-privacy-mask="value">—</div></section>
-<section class="panel"><h2 class="section-title" data-it="Potenza produttiva" data-en="Production power">Potenza produttiva</h2><div class="grid"><div class="metric"><span data-it="INJ in staking" data-en="Staked INJ">INJ in staking</span><strong id="staked" data-inj-privacy-mask="value">—</strong></div><div class="metric"><span data-it="Net APR" data-en="Net APR">Net APR</span><strong id="apr" data-inj-privacy-mask="value">—</strong></div><div class="metric"><span data-it="Reward maturati" data-en="Accrued rewards">Reward maturati</span><strong id="reward" data-inj-privacy-mask="value">—</strong></div><div class="metric"><span data-it="Prima · INJ/giorno" data-en="Before · INJ/day">Prima · INJ/giorno</span><strong id="daily" data-inj-privacy-mask="value">—</strong></div><div class="metric"><span data-it="Dopo · INJ/giorno" data-en="After · INJ/day">Dopo · INJ/giorno</span><strong id="after" data-inj-privacy-mask="value">—</strong></div><div class="metric"><span data-it="Compound 24h · incremento/g" data-en="24h compound · gain/day">Compound 24h · incremento/g</span><strong id="dailyCompound" data-inj-privacy-mask="value">—</strong></div><div class="metric"><span data-it="Extra 30 giorni" data-en="Extra 30 days">Extra 30 giorni</span><strong id="month" data-inj-privacy-mask="value">—</strong></div><div class="metric"><span data-it="Extra 365 giorni" data-en="Extra 365 days">Extra 365 giorni</span><strong id="year" data-inj-privacy-mask="value">—</strong></div></div><p class="note" data-it="Stima a APR netto costante, senza fee né ulteriori compound; la simulazione 24h usa la produzione giornaliera stimata." data-en="Estimate at constant net APR, excluding fees and further compounds; the 24h simulation uses estimated daily production.">Stima a APR netto costante, senza fee né ulteriori compound; la simulazione 24h usa la produzione giornaliera stimata.</p></section>
-<section class="panel"><h2 class="section-title" data-it="Compound History · potenza cumulativa" data-en="Compound History · cumulative power">Compound History · potenza cumulativa</h2><div class="grid"><div class="metric"><span data-it="Ultimo compound associato" data-en="Last matched compound">Ultimo compound associato</span><strong id="last" data-inj-privacy-mask="value">—</strong></div><div class="metric"><span data-it="Ultimo power gain / giorno" data-en="Last power gain / day">Ultimo power gain / giorno</span><strong id="lastGain" data-inj-privacy-mask="value">—</strong></div><div class="metric"><span data-it="Reward reinvestiti associati" data-en="Matched reinvested rewards">Reward reinvestiti associati</span><strong id="sum" data-inj-privacy-mask="value">—</strong></div><div class="metric"><span data-it="Potenza cumulativa / giorno" data-en="Cumulative power / day">Potenza cumulativa / giorno</span><strong id="cumulative" data-inj-privacy-mask="value">—</strong></div></div><svg id="chart" class="chart" viewBox="0 0 360 176" role="img" aria-label="Cumulative estimated daily gain" data-inj-privacy-mask="graphic"></svg><p class="note" data-it="Incremento teorico al Net APR attuale dei compound rilevati, non una serie storica di APR o capitale ancora delegato. Claim + delega nella stessa transazione e corrispondenze stimate entro 30 minuti; non si può dimostrare la provenienza dei fondi. Versamenti non associati esclusi." data-en="Theoretical gain at current net APR for matched compounds, not historical APR or retained stake. Claim + delegate in one transaction and inferred matches within 30 minutes; funding provenance cannot be proven. Unmatched deposits excluded.">Incremento teorico al Net APR attuale dei compound rilevati, non una serie storica di APR o capitale ancora delegato. Claim + delega nella stessa transazione e corrispondenze stimate entro 30 minuti; non si può dimostrare la provenienza dei fondi. Versamenti non associati esclusi.</p><p id="historyStatus" class="caption" role="status">—</p><div id="history"></div><p id="empty" class="caption">—</p><button id="more" data-it="Analizza altre transazioni" data-en="Scan more transactions">Analizza altre transazioni</button></section>
+<section class="panel hero"><div class="eyebrow" data-it="POWER GAIN · PROSSIMO COMPOUND" data-en="POWER GAIN · NEXT COMPOUND">POWER GAIN · PROSSIMO COMPOUND</div><strong id="gain" data-inj-privacy-mask="value">—</strong><p class="caption" data-it="INJ al giorno in più reinvestendo disponibili + reward maturati" data-en="Extra INJ per day by staking liquid INJ + accrued rewards">INJ al giorno in più reinvestendo disponibili + reward maturati</p><div id="pct" data-inj-privacy-mask="value">—</div></section>
+<section class="panel"><h2 class="section-title" data-it="Potenza produttiva" data-en="Production power">Potenza produttiva</h2><div class="grid"><div class="metric"><span data-it="INJ in staking" data-en="Staked INJ">INJ in staking</span><strong id="staked" data-inj-privacy-mask="value">—</strong></div><div class="metric"><span data-it="Net APR" data-en="Net APR">Net APR</span><strong id="apr" data-inj-privacy-mask="value">—</strong></div><div class="metric"><span data-it="Reward maturati" data-en="Accrued rewards">Reward maturati</span><strong id="reward" data-inj-privacy-mask="value">—</strong></div><div class="metric"><span data-it="INJ disponibili" data-en="Available INJ">INJ disponibili</span><strong id="available" data-inj-privacy-mask="value">—</strong></div><div class="metric"><span data-it="Totale reinvestibile" data-en="Total to reinvest">Totale reinvestibile</span><strong id="reinvestable" data-inj-privacy-mask="value">—</strong></div><div class="metric"><span data-it="Prima · INJ/giorno" data-en="Before · INJ/day">Prima · INJ/giorno</span><strong id="daily" data-inj-privacy-mask="value">—</strong></div><div class="metric"><span data-it="Dopo · INJ/giorno" data-en="After · INJ/day">Dopo · INJ/giorno</span><strong id="after" data-inj-privacy-mask="value">—</strong></div><div class="metric"><span data-it="Compound 24h · incremento/g" data-en="24h compound · gain/day">Compound 24h · incremento/g</span><strong id="dailyCompound" data-inj-privacy-mask="value">—</strong></div><div class="metric"><span data-it="Extra 30 giorni" data-en="Extra 30 days">Extra 30 giorni</span><strong id="month" data-inj-privacy-mask="value">—</strong></div><div class="metric"><span data-it="Extra 365 giorni" data-en="Extra 365 days">Extra 365 giorni</span><strong id="year" data-inj-privacy-mask="value">—</strong></div></div><p class="note" data-it="Saldo liquido + reward non riscossi: il saldo può includere anche acquisti o depositi. Incremento stimato al Net APR attuale, prima delle fee. La simulazione 24h è separata e non viene sommata al totale." data-en="Liquid balance + unclaimed rewards: balance may also include purchases or deposits. Estimated gain at current net APR, before fees. The 24h simulation is separate and not added to the total.">Saldo liquido + reward non riscossi: il saldo può includere anche acquisti o depositi. Incremento stimato al Net APR attuale, prima delle fee. La simulazione 24h è separata e non viene sommata al totale.</p></section>
+<section class="panel"><h2 class="section-title" data-it="Compound History · potenza cumulativa" data-en="Compound History · cumulative power">Compound History · potenza cumulativa</h2><div class="grid"><div class="metric"><span data-it="Ultimo compound associato" data-en="Last matched compound">Ultimo compound associato</span><strong id="last" data-inj-privacy-mask="value">—</strong></div><div class="metric"><span data-it="Ultimo power gain / giorno" data-en="Last power gain / day">Ultimo power gain / giorno</span><strong id="lastGain" data-inj-privacy-mask="value">—</strong></div><div class="metric"><span data-it="Reward reinvestiti associati" data-en="Matched reinvested rewards">Reward reinvestiti associati</span><strong id="sum" data-inj-privacy-mask="value">—</strong></div><div class="metric"><span data-it="Potenza cumulativa / giorno" data-en="Cumulative power / day">Potenza cumulativa / giorno</span><strong id="cumulative" data-inj-privacy-mask="value">—</strong></div></div><svg id="chart" class="chart" viewBox="0 0 360 176" role="img" aria-label="Cumulative estimated daily gain" data-inj-privacy-mask="graphic"></svg><p class="note" data-it="Incremento teorico al Net APR attuale dei compound rilevati, non una serie storica di APR o capitale ancora delegato. Claim + delega nella stessa transazione e corrispondenze stimate entro 30 minuti; non si può dimostrare la provenienza dei fondi. Versamenti non associati esclusi." data-en="Theoretical gain at current net APR for matched compounds, not historical APR or retained stake. Claim + delegate in one transaction and inferred matches within 30 minutes; funding provenance cannot be proven. Unmatched deposits excluded.">Incremento teorico al Net APR attuale dei compound rilevati, non una serie storica di APR o capitale ancora delegato. Claim + delega nella stessa transazione e corrispondenze stimate entro 30 minuti; non si può dimostrare la provenienza dei fondi. Versamenti non associati esclusi.</p><p id="historyStatus" class="caption" role="status">—</p><p id="historyRange" class="caption">—</p><div id="history"></div><p id="empty" class="caption">—</p><button id="more" data-it="Carica storico precedente" data-en="Load older history">Carica storico precedente</button></section>
 <p class="note" data-it="Sola lettura · nessuna firma richiesta" data-en="Read only · no signature required">Sola lettura · nessuna firma richiesta</p></main>
 <script src="./staking-apr-source.js?v=20261124-netapr2"></script><script>
 (function(){
@@ -26,7 +26,17 @@ const signed=(n,d=8)=>Number.isFinite(n)?'+'+fmt(n,d):'—';
 const addressPattern=/^inj1[0-9a-z]{38,60}$/i;
 const bases=['https://sentry.lcd.injective.network','https://lcd.injective.network','https://1rpc.io/inj-lcd'];
 const explorer='https://sentry.exchange.grpc-web.injective.network/api/explorer/v1/accountTxs/';
-let wallet='', revision=0, rate=null, reward=null, page=0, more=true, busy=false, ledger=[], seen=new Set(), errors=0, scanned=0, controller=null, liveController=null, liveBusy=false;
+let wallet='', revision=0, rate=null, reward=null, available=null, page=0, more=true, busy=false, ledger=[], seen=new Set(), errors=0, scanned=0, controller=null, liveController=null, liveBusy=false;
+const AUTO_PAGES=10, CACHE_LIMIT=1500, CACHE_KEY='inj_compound_verified_v2';
+let verified=new Map(), autoUntil=AUTO_PAGES, historyError=false, historyTimer=0, oldest=Infinity, latest=-Infinity;
+function loadVerified(addr){
+ try{const data=JSON.parse(localStorage.getItem(CACHE_KEY+':'+addr)||'[]');
+ return new Map((Array.isArray(data)?data:[]).slice(0,CACHE_LIMIT).filter(x=>Array.isArray(x)&&/^[A-F0-9]{64}$/.test(x[0])&&x[1]&&x[1].kind==='stake').map(([hash,x])=>[hash,{...x,claimed:BigInt(x.claimed),delegated:BigInt(x.delegated),fee:BigInt(x.fee)}]));}catch(_){return new Map()}
+}
+function saveVerified(addr){
+ try{const rows=Array.from(verified.entries()).sort((a,b)=>b[1].time-a[1].time).slice(0,CACHE_LIMIT);
+ localStorage.setItem(CACHE_KEY+':'+addr,JSON.stringify(rows.map(([hash,x])=>[hash,{...x,claimed:String(x.claimed),delegated:String(x.delegated),fee:String(x.fee)}])));}catch(_){}
+}
 const t=(id,value)=>{$(id).textContent=value};
 function read(key){try{return localStorage.getItem(key)}catch(_){return null}}
 function setupWallets(preferred){
@@ -50,23 +60,27 @@ function value(n){return Number.isFinite(n)?fmt(n)+' INJ':'—'}
 function renderLive(){
  const apr=rate?.apr!=null&&Number.isFinite(Number(rate.apr))?Number(rate.apr):NaN;
  const staked=rate&&Number.isFinite(rate.staked)?rate.staked:NaN,r=apr/100/365,daily=staked*r;
- const gain=reward*r,after=daily+gain;
+ const total=reward!==null&&available!==null?reward+available:NaN;
+ const gain=total*r,after=daily+gain;
  t('staked',value(staked));t('apr',Number.isFinite(apr)?fmt(apr,3)+'%':'—');
- t('daily',Number.isFinite(daily)?fmt(daily,8)+' INJ':'—');t('reward',value(reward===null?NaN:reward));
- t('after',reward===null?'—':Number.isFinite(after)?fmt(after,8)+' INJ':'—');
- t('gain',reward===null?'—':signed(gain)+' INJ');t('pct',reward!==null&&staked>0?signed(reward/staked*100,5)+'%':'—');
- t('month',reward===null?'—':signed(gain*30,6)+' INJ');t('year',reward===null?'—':signed(gain*365,6)+' INJ');
+ t('daily',Number.isFinite(daily)?fmt(daily,8)+' INJ':'—');t('reward',value(reward===null?NaN:reward));t('available',value(available===null?NaN:available));t('reinvestable',value(total));
+ t('after',Number.isFinite(after)?fmt(after,8)+' INJ':'—');
+ t('gain',Number.isFinite(gain)?signed(gain)+' INJ':'—');t('pct',Number.isFinite(total)&&staked>0&&Number.isFinite(r)&&r>0?signed(total/staked*100,5)+'%':'—');
+ t('month',Number.isFinite(gain)?signed(gain*30,6)+' INJ':'—');t('year',Number.isFinite(gain)?signed(gain*365,6)+' INJ':'—');
  t('dailyCompound',Number.isFinite(daily)?signed(daily*r)+' INJ':'—');
- t('liveStatus',rate?((rate.stale?tr('APR in cache','Cached APR'):tr('APR personale','Personal APR'))+' · '+(reward===null?tr('Reward non disponibili','Rewards unavailable'):tr('Reward on-chain','On-chain rewards'))):tr('APR non disponibile','APR unavailable'));
+ t('liveStatus',rate?((rate.stale?tr('APR in cache','Cached APR'):tr('APR personale','Personal APR'))+' · '+(reward===null||available===null?tr('Saldi incompleti','Incomplete balances'):tr('Saldi on-chain','On-chain balances'))):tr('APR non disponibile','APR unavailable'));
  renderHistory();
 }
 async function live(force=false){
  if(!wallet||liveBusy)return;liveBusy=true;const run=revision,addr=wallet;liveController?.abort();const c=new AbortController();liveController=c;
- const results=await Promise.allSettled([window.INJ_STAKING_APR.wallet(addr,force),lcd('/cosmos/distribution/v1beta1/delegators/'+addr+'/rewards',c.signal,d=>Array.isArray(d?.total))]);
+ const results=await Promise.allSettled([window.INJ_STAKING_APR.wallet(addr,force),lcd('/cosmos/distribution/v1beta1/delegators/'+addr+'/rewards',c.signal,d=>Array.isArray(d?.total)),lcd('/cosmos/bank/v1beta1/balances/'+addr+'/by_denom?denom=inj',c.signal,d=>d?.balance?.denom==='inj'&&/^\d+$/.test(String(d.balance.amount)))]);
  if(run!==revision)return;liveBusy=false;
  rate=results[0].status==='fulfilled'?results[0].value:null;
  reward=results[1].status==='fulfilled'?results[1].value.total.filter(x=>x.denom==='inj').reduce((n,x)=>n+Number(x.amount)/1e18,0):null;
- if(reward!==null&&(!Number.isFinite(reward)||reward<0))reward=null;renderLive();
+ if(reward!==null&&(!Number.isFinite(reward)||reward<0))reward=null;
+ available=results[2].status==='fulfilled'?Number(results[2].value.balance.amount)/1e18:null;
+ if(available!==null&&(!Number.isFinite(available)||available<0))available=null;
+ renderLive();
 }
 function decodeMaybeBase64(value){
  if(typeof value!=='string'||!value||!(/^[a-zA-Z0-9+/]+={0,2}$/.test(value))||value.length%4!==0)return value;
@@ -256,7 +270,8 @@ async function full(row,addr,ordinal,signal){
  if(!candidate(row))return {kind:'barrier',ordinal};
  const hash=String(row.hash||row.tx_hash||row.txHash||'').replace(/^0x/i,'').toUpperCase();
  if(!/^[A-F0-9]{64}$/.test(hash))return {kind:'unknown',ordinal};
- try{const d=await lcd('/cosmos/tx/v1beta1/txs/'+hash,signal,x=>String(x.tx_response?.txhash||x.txResponse?.txhash||'').toUpperCase()===hash&&!!x.tx);return inspect(d,addr,ordinal)||{kind:'unknown',ordinal}}
+ const cached=verified.get(hash);if(cached)return {...cached,ordinal};
+ try{const d=await lcd('/cosmos/tx/v1beta1/txs/'+hash,signal,x=>String(x.tx_response?.txhash||x.txResponse?.txhash||'').toUpperCase()===hash&&!!x.tx);const entry=inspect(d,addr,ordinal)||{kind:'unknown',ordinal};return entry}
  catch(_){return {kind:'unknown',ordinal}}
 }
 function matched(entries){
@@ -281,13 +296,15 @@ function matched(entries){
 function renderHistory(){
  const rows=matched(ledger),apr=rate?.apr!=null?Number(rate.apr):NaN,r=apr/100/365;
  const sum=rows.reduce((n,x)=>n+units(x.amount),0),last=rows[rows.length-1];
- const ready=scanned>0&&!busy;
+ const ready=scanned>0&&!busy&&!historyError&&!errors;
  t('last',last?value(units(last.amount)):'—');t('lastGain',last?signed(units(last.amount)*r)+' INJ':'—');
  t('sum',rows.length?value(sum):ready?'0 INJ':'—');t('cumulative',rows.length?signed(sum*r)+' INJ':ready&&Number.isFinite(r)?signed(0)+' INJ':'—');
- t('historyStatus',(busy?tr('Ricerca on-chain…','Scanning on-chain…'):tr('Transazioni analizzate','Transactions scanned')+': '+scanned)+(errors?' · '+errors+' '+tr('non verificabili','unverified'):'')+(more?' · '+tr('storico parziale','partial history'):''));
+ t('historyStatus',(busy?tr('Ricerca on-chain…','Scanning on-chain…')+' '+scanned:tr('Transazioni analizzate','Transactions scanned')+': '+scanned)+(errors?' · '+errors+' '+tr('non verificabili','unverified'):'')+(more?' · '+tr('storico parziale','partial history'):'')+(historyError?' · '+tr('Caricamento interrotto, riprova','Loading interrupted, retry'):''));
+ const dateLabel=n=>new Date(n).toLocaleDateString(en?'en-GB':'it-IT');
+ t('historyRange',Number.isFinite(oldest)&&Number.isFinite(latest)?tr('Periodo esaminato: ','Scanned period: ')+dateLabel(oldest)+' – '+dateLabel(latest):'—');
  $('more').disabled=busy||!more||!wallet;$('more').hidden=!more;
  const list=$('history');list.replaceChildren();
- for(const x of rows.slice().reverse()){
+ for(const x of rows.slice(-100).reverse()){
   const item=document.createElement('article');item.className='history-row';
   const left=document.createElement('div'),date=document.createElement('strong'),meta=document.createElement('small'),right=document.createElement('div'),amt=document.createElement('strong'),gain=document.createElement('small');
   date.textContent=new Date(x.time).toLocaleString(en?'en-GB':'it-IT',{dateStyle:'medium',timeStyle:'short'});meta.textContent=x.method==='same'?tr('Claim + delega nella stessa TX','Claim + delegation in same TX'):tr('Associazione stimata','Inferred match');
@@ -302,29 +319,39 @@ function renderHistory(){
  make('text',{x:58,y:166,fill:'currentColor','font-size':'10'},tr('Inizio','Start'));make('text',{x:350,y:166,fill:'currentColor','font-size':'10','text-anchor':'end'},tr('Ultimo','Latest'));
 }
 async function history(){
- if(busy||!more||!wallet)return;busy=true;const run=revision,addr=wallet;const c=new AbortController();controller=c;renderHistory();
+ if(busy||!more||!wallet)return;busy=true;historyError=false;const run=revision,addr=wallet;const c=new AbortController();controller=c;renderHistory();
  try{
-  // 30 transactions per page. More pages are loaded explicitly.
+  // 30 transactions per page; bounded progressive backfill, with explicit continuation.
   const data=await request(explorer+encodeURIComponent(addr)+'?limit=30&skip='+(page*30),c.signal);
   if(run!==revision)return;
   const items=Array.isArray(data.data)?data.data:Array.isArray(data.txs)?data.txs:null;if(!items)throw Error('Invalid history');
-  const batch=[];for(let i=0;i<items.length;i++){const row=items[i],hash=String(row.hash||row.tx_hash||row.txHash||'').toUpperCase();if(hash&&seen.has(hash))continue;if(hash)seen.add(hash);batch.push({row,ordinal:page*30+i})}
+  const batch=[];for(let i=0;i<items.length;i++){const row=items[i],hash=String(row.hash||row.tx_hash||row.txHash||'').replace(/^0x/i,'').toUpperCase();if(hash&&seen.has(hash))continue;if(hash)seen.add(hash);batch.push({row,ordinal:page*30+i});
+ const raw=row.block_timestamp||row.blockTimestamp||row.timestamp||row.time||row.created_at;
+ const stamp=typeof raw==='string'?Date.parse(raw):NaN;if(Number.isFinite(stamp)){oldest=Math.min(oldest,stamp);latest=Math.max(latest,stamp)}
+ }
   let cursor=0;const output=[];const worker=async()=>{while(cursor<batch.length&&run===revision){const item=batch[cursor++];output.push(await full(item.row,addr,item.ordinal,c.signal))}};
   await Promise.all([worker(),worker(),worker()]);if(run!==revision)return;
+  for(const x of output){if(x.kind==='stake'){verified.set(x.hash,x);oldest=Math.min(oldest,x.time);latest=Math.max(latest,x.time)}}saveVerified(addr);
   ledger.push(...output);scanned+=batch.length;errors+=output.filter(x=>x.kind==='unknown').length;page++;const total=Number(data.paging?.total||0);more=items.length===30&&(!total||page*30<total);
- }catch(_){if(run===revision){t('historyStatus',tr('Storico non disponibile. Riprova.','History unavailable. Retry.'));}}
- finally{if(run===revision){busy=false;renderHistory();if(!scanned)t('historyStatus',tr('Storico non disponibile o vuoto.','History unavailable or empty.'))}}
+ }catch(_){if(run===revision)historyError=true;}
+ finally{if(run===revision){busy=false;renderHistory();scheduleHistory()}}
+}
+function scheduleHistory(){
+ clearTimeout(historyTimer);if(!wallet||busy||!more||historyError||document.hidden||page>=autoUntil)return;
+ const run=revision;historyTimer=setTimeout(()=>{if(run===revision&&!document.hidden)void history()},250);
+}
+function continueHistory(){autoUntil=Math.max(autoUntil,page+AUTO_PAGES);void history()
 }
 function switchWallet(addr){
- revision++;controller?.abort();liveController?.abort();wallet=addr;rate=null;reward=null;page=0;more=true;busy=false;liveBusy=false;ledger=[];seen=new Set();errors=0;scanned=0;renderLive();if(addr){void live(true);void history()}
+ revision++;clearTimeout(historyTimer);controller?.abort();liveController?.abort();wallet=addr;rate=null;reward=null;available=null;page=0;more=true;busy=false;liveBusy=false;ledger=[];seen=new Set();errors=0;scanned=0;oldest=Infinity;latest=-Infinity;autoUntil=AUTO_PAGES;historyError=false;verified=addr?loadVerified(addr):new Map();renderLive();if(addr){void live(true);void history()}
 }
 function back(){try{sessionStorage.setItem('inj_node_return_tools','1')}catch(_){}if(window.parent!==window){window.parent.postMessage({type:'injnode:section:tools'},location.origin);return}location.replace('./index.html?tab=tools')}
 for(const el of document.querySelectorAll('[data-it][data-en]'))el.textContent=en?el.dataset.en:el.dataset.it;
-$('back').onclick=back;$('wallet').onchange=e=>switchWallet(e.target.value);$('more').onclick=history;$('refresh').onclick=()=>switchWallet(wallet);
+$('back').onclick=back;$('wallet').onchange=e=>switchWallet(e.target.value);$('more').onclick=continueHistory;$('refresh').onclick=()=>switchWallet(wallet);
 switchWallet(setupWallets());
 window.addEventListener('storage',e=>{if(e.key==='inj_monitor_wallets_v1'||e.key==='inj_monitor_address'){const next=setupWallets(e.key==='inj_monitor_address'?read('inj_monitor_address'):wallet);if(next!==wallet)switchWallet(next)}if(e.key==='inj_monitor_privacy')document.documentElement.dataset.injPrivacy=e.newValue==='1'?'on':'off'});
 window.addEventListener('pageshow',()=>{const next=setupWallets(wallet);if(next!==wallet)switchWallet(next);else if(!document.hidden)void live(false)});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)void live(false)});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){void live(false);scheduleHistory()}});
 setInterval(()=>{if(!document.hidden&&navigator.onLine)void live(false)},60000);
 if('serviceWorker' in navigator)navigator.serviceWorker.getRegistration().then(r=>r?.update()).catch(()=>{});
 })();
