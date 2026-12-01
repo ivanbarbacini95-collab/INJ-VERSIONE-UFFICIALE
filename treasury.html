@@ -159,7 +159,7 @@
     overflow-wrap:anywhere;
   }
   html[data-inj-page="treasury"] .treasury-allocation-metrics
-  .treasury-metric > :is(#treasuryRewardsWorth,#treasuryAvailableWorth,#treasuryStakedWorth) {
+  .treasury-metric > :is(#treasuryRewardsWorth,#treasuryAvailableWorth,#treasuryStakedWorth,#treasuryAllocationTotalWorth) {
     display:block;
     width:100%;
     min-width:0;
@@ -226,7 +226,7 @@
       text-align:center;
     }
     html[data-inj-page="treasury"] .treasury-allocation-metrics
-    .treasury-metric > :is(#treasuryRewardsWorth,#treasuryAvailableWorth,#treasuryStakedWorth) {
+    .treasury-metric > :is(#treasuryRewardsWorth,#treasuryAvailableWorth,#treasuryStakedWorth,#treasuryAllocationTotalWorth) {
       font-size:clamp(.8rem,3.1vw,1.02rem)!important;
     }
     html[data-inj-page="treasury"] .treasury-allocation-row > small {
@@ -281,7 +281,7 @@
     font-variant-numeric:tabular-nums lining-nums;
   }
   html[data-inj-page="treasury"] .treasury-allocation-metrics
-  .treasury-metric > :is(#treasuryRewardsWorth,#treasuryAvailableWorth,#treasuryStakedWorth) {
+  .treasury-metric > :is(#treasuryRewardsWorth,#treasuryAvailableWorth,#treasuryStakedWorth,#treasuryAllocationTotalWorth) {
     font-size:clamp(1.02rem,1.35vw,1.36rem)!important;
     line-height:1.3!important;
     font-weight:700!important;
@@ -307,7 +307,7 @@
       font-size:clamp(1.04rem,3.5vw,1.25rem)!important;
     }
     html[data-inj-page="treasury"] .treasury-allocation-metrics
-    .treasury-metric > :is(#treasuryRewardsWorth,#treasuryAvailableWorth,#treasuryStakedWorth) {
+    .treasury-metric > :is(#treasuryRewardsWorth,#treasuryAvailableWorth,#treasuryStakedWorth,#treasuryAllocationTotalWorth) {
       font-size:clamp(.94rem,3.1vw,1.12rem)!important;
     }
   }
@@ -433,7 +433,7 @@ html[data-inj-page="treasury"] .treasury-allocation-metrics > .treasury-metric.t
 }
 html[data-inj-page="treasury"] .treasury-allocation-metrics > .treasury-metric.treasury-metric-total > strong {
   grid-column:2;grid-row:1;align-self:end!important;
-  justify-self:end!important;text-align:right!important;
+  justify-self:stretch!important;text-align:right!important;
   font-size:clamp(.95rem,2.5vw,1.7rem)!important;
   line-height:1.15!important;white-space:normal!important;
   overflow-wrap:anywhere!important;overflow:visible!important;
@@ -442,7 +442,18 @@ html[data-inj-page="treasury"] .treasury-allocation-metrics > .treasury-metric.t
 html[data-inj-page="treasury"] .treasury-allocation-metrics > .treasury-metric.treasury-metric-total > #treasuryAllocationTotalWorth {
   grid-column:2;grid-row:2;align-self:start!important;
   justify-self:stretch!important;text-align:right!important;
-  line-height:1.35!important;margin:0!important;
+  margin:0!important;
+}
+html[data-inj-page="treasury"] .treasury-allocation-metrics > .treasury-metric.treasury-metric-total > :is(#treasuryAllocationTotal,#treasuryAllocationTotalWorth) {
+  box-sizing:border-box!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  padding-inline-end:clamp(12px,2.6vw,32px)!important;
+  padding-right:clamp(12px,2.6vw,32px)!important;
+  justify-self:stretch!important;
+  text-align:right!important;
+  font-variant-numeric:tabular-nums lining-nums!important;
 }
 @media (max-width:380px) {
   html[data-inj-page="treasury"] .treasury-allocation-metrics > .treasury-metric.treasury-metric-total {padding-inline:12px!important;padding-left:12px!important;padding-right:12px!important;column-gap:8px!important}
