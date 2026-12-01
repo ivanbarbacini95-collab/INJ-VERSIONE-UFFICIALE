@@ -41,7 +41,7 @@
   if(!card){card=document.createElement('a');card.id='entryCompoundPowerButton';}
   if(card.parentElement!==actions)document.getElementById('entryAllTransactionsButton').after(card);
   card.className='entry-action entry-action-compound-power';
-  card.href='./compound-power.html?v=20261201-compound-power4';
+  card.href='./compound-power.html?v=20261201-compound-power5';
   card.setAttribute('aria-label','Compound Power');
   card.style.setProperty('text-decoration','none','important');
   card.innerHTML='<span><strong class="inj-home-tile-title">Compound Power</strong><small class="inj-tile-description" data-it="Potenza dei reward reinvestiti" data-en="Reinvested reward power">Potenza dei reward reinvestiti</small></span><span aria-hidden="true" data-premium-artwork="luxury-b" class="inj-tile-scene inj-precision-icon inj-luxury-icon inj-tools-art"><svg viewBox="0 0 120 68" xmlns="http://www.w3.org/2000/svg" focusable="false"><rect class="pi-panel" x="16" y="10" width="88" height="48" rx="8"/><path class="pi-hair" d="M27 48h66M27 48V19"/><path class="pi-strong" d="M32 43l15-7 12 1 16-12 15-8m-11 0h11v11"/><circle class="pi-led" cx="47" cy="36" r="2.5"/><circle class="pi-led" cx="75" cy="25" r="2.5"/></svg></span><svg aria-hidden="true" class="entry-action-arrow" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>';
