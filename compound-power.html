@@ -82,7 +82,7 @@ const bases=['https://sentry.lcd.injective.network','https://lcd.injective.netwo
 const explorer='https://sentry.exchange.grpc-web.injective.network/api/explorer/v1/accountTxs/';
 let wallet='', revision=0, rate=null, reward=null, available=null, page=0, more=true, busy=false, ledger=[], seen=new Set(), errors=0, scanned=0, controller=null, liveController=null, liveBusy=false;
 const AUTO_PAGES=10, MAX_AUTO_PAGES=40, CACHE_LIMIT=1500, CACHE_KEY='inj_compound_verified_v3', MATCH_KEY='inj_compound_matches_v3';
-let verified=new Map(), priorMatches=new Map(), autoUntil=AUTO_PAGES, historyError=false, historyTimer=0, oldest=Infinity, latest=-Infinity, offset=0, headBusy=false, headController=null, updatedAt=0;
+let verified=new Map(), priorMatches=new Map(), autoUntil=AUTO_PAGES, historyError=false, historyTimer=0, oldest=Infinity, latest=-Infinity, offset=0, headBusy=false, headController=null, updatedAt=0, headAttempt=0, liveUpdatedAt=0;
 function loadVerified(addr){
  try{const data=JSON.parse(localStorage.getItem(CACHE_KEY+':'+addr)||'[]');
  return new Map((Array.isArray(data)?data:[]).slice(0,CACHE_LIMIT).filter(x=>Array.isArray(x)&&/^[A-F0-9]{64}$/.test(x[0])&&x[1]&&x[1].kind==='stake').map(([hash,x])=>[hash,{...x,claimed:BigInt(x.claimed),delegated:BigInt(x.delegated),fee:BigInt(x.fee)}]));}catch(_){return new Map()}
@@ -185,7 +185,7 @@ function renderLive(){
  t('gain',Number.isFinite(gain)?signed(gain):'—');t('pct',Number.isFinite(total)&&staked>0&&Number.isFinite(r)&&r>0?signed(total/staked*100,5)+'%':'—');
  t('month',Number.isFinite(gain)?signed(gain*30,6)+' INJ':'—');t('year',Number.isFinite(gain)?signed(gain*365,6)+' INJ':'—');
  t('dailyCompound',Number.isFinite(daily)?signed(daily*r)+' INJ':'—');
- t('liveStatus',rate?((rate.stale?tr('APR in cache','Cached APR'):tr('APR personale','Personal APR'))+' · '+(reward===null||available===null?tr('Saldi incompleti','Incomplete balances'):tr('Saldi on-chain','On-chain balances'))):tr('APR non disponibile','APR unavailable'));
+ t('liveStatus',Number.isFinite(daily)?((production.weight>0?tr('Ritmo Dashboard','Dashboard rate'):tr('Stima APR','APR estimate'))+' · '+(reward===null||available===null?tr('Saldi incompleti','Incomplete balances'):tr('Saldi on-chain','On-chain balances')+(liveUpdatedAt?' · '+new Date(liveUpdatedAt).toLocaleTimeString(en?'en-GB':'it-IT',{hour:'2-digit',minute:'2-digit',second:'2-digit'}):''))):tr('Produzione non disponibile','Production unavailable'));
  renderHistory();
 }
 async function live(force=false){
@@ -197,6 +197,7 @@ async function live(force=false){
  if(reward!==null&&(!Number.isFinite(reward)||reward<0))reward=null;
  available=results[2].status==='fulfilled'?results[2].value:null;
  if(available!==null&&(!Number.isFinite(available)||available<0))available=null;
+ if(reward!==null&&available!==null)liveUpdatedAt=Date.now();
  renderLive();
 }
 function decodeMaybeBase64(value){
@@ -424,16 +425,17 @@ async function full(row,addr,ordinal,signal){
  try{return await Promise.any(jobs.map(job=>job()))}catch(_){return {kind:'unknown',ordinal}}
 }
 function matched(entries){
- const ordered=entries.slice().sort((a,b)=>b.ordinal-a.ordinal),out=[];let pending=null;
+ const ordered=entries.slice().sort((a,b)=>b.ordinal-a.ordinal),out=[];let pending=null,previousOrdinal=null;
  for(const x of ordered){
+  if(previousOrdinal!==null&&previousOrdinal-x.ordinal!==1)pending=null;
+  previousOrdinal=x.ordinal;
   if(x.kind!=='stake'){pending=null;continue}
   if(x.claimed>0n&&x.delegated>0n){const amount=x.claimed<x.delegated?x.claimed:x.delegated;out.push({...x,amount,method:'same'});pending=null;continue}
   if(x.claimed>0n){if(pending&&x.time-pending.time>=0&&x.time-pending.time<=30*60000)pending={...x,claimed:pending.claimed+x.claimed,fee:pending.fee+x.fee};else pending=x;continue}
   if(x.delegated>0n&&pending){
-   const elapsed=x.time-pending.time,delta=x.delegated-pending.claimed;
-   // Separate transactions are only an inference: close in time, nearly equal amounts,
-   // no intervening unrelated transaction; allow the observed native fee and tiny rounding.
-   const allowance=x.fee+pending.fee+100000000000000n;
+   const elapsed=x.time-pending.time;
+   // Adjacent claim and delegation within 30 minutes: cap attribution at the claimed rewards.
+   // Extra liquid funds may be included in the delegation; provenance remains inferred.
    if(elapsed>=0&&elapsed<=30*60000&&x.delegated>0n){
     out.push({...x,amount:x.delegated<pending.claimed?x.delegated:pending.claimed,method:'linked'});
    }
@@ -443,7 +445,7 @@ function matched(entries){
  return out;
 }
 function renderHistory(){
- const rows=allMatches(),apr=rate?.apr!=null?Number(rate.apr):NaN,r=apr/100/365;
+ const rows=allMatches(),apr=productionForWallet(rate?.staked,rate?.apr).apr,r=Number.isFinite(apr)?apr/100/365:NaN;
  const sum=rows.reduce((n,x)=>n+units(x.amount),0),last=rows[rows.length-1];
  const ready=scanned>0&&!busy&&!historyError&&!errors;
  t('last',last?value(units(last.amount)):'—');t('lastGain',last&&Number.isFinite(r)?signed(units(last.amount)*r)+' INJ':'—');
@@ -477,7 +479,7 @@ async function history(){
   if(run!==revision)return;
   const items=Array.isArray(data.data)?data.data:Array.isArray(data.txs)?data.txs:null;if(!items)throw Error('Invalid history');
   const batch=[];for(let i=0;i<items.length;i++){const row=items[i],hash=rowHash(row);if(hash&&seen.has(hash))continue;batch.push({row,hash,ordinal:offset+i});const stamp=rowTime(row);if(Number.isFinite(stamp)){oldest=Math.min(oldest,stamp);latest=Math.max(latest,stamp)}}
-  let cursor=0;const output=[];const worker=async()=>{while(cursor<batch.length&&run===revision){const item=batch[cursor++];const x=await full(item.row,addr,item.ordinal,c.signal);if(run!==revision)return;if(item.hash)seen.add(item.hash);if(x.kind==='stake'){verified.set(x.hash,x);oldest=Math.min(oldest,x.time);latest=Math.max(latest,x.time)}output.push(x);ledger.push(x);scanned++;if(x.kind==='unknown')errors++;if(output.length%3===0){saveMatches();renderHistory()}}};
+  let cursor=0;const output=[];const worker=async()=>{while(cursor<batch.length&&run===revision){const item=batch[cursor++];const x=await full(item.row,addr,item.ordinal,c.signal);if(run!==revision)return;if(item.hash)seen.add(item.hash);if(x.kind==='stake'){verified.set(x.hash,x);oldest=Math.min(oldest,x.time);latest=Math.max(latest,x.time)}output.push(x);ledger.push(x);scanned++;if(x.kind==='unknown')errors++;if(output.length%3===0)renderHistory()}};
   await Promise.all([worker(),worker(),worker()]);if(run!==revision)return;
   saveVerified(addr);saveMatches();offset+=items.length;page++;const total=Number(data.paging?.total||0);more=items.length===30&&(!total||offset<total);updatedAt=Date.now();
  }catch(_){if(run===revision)historyError=true;}
@@ -486,11 +488,11 @@ async function history(){
 function scheduleHistory(){
  clearTimeout(historyTimer);if(!wallet||busy||headBusy||!more||historyError||document.hidden)return;
  const target=allMatches().length<5?Math.max(autoUntil,MAX_AUTO_PAGES):autoUntil;
- if(page>=target)return;const run=revision;historyTimer=setTimeout(()=>{if(run===revision&&!document.hidden)void history()},250);
+ if(page>=target)return;const run=revision;historyTimer=setTimeout(()=>{if(run!==revision||document.hidden)return;if(scanned&&Date.now()-headAttempt>=15000)void refreshHead();else void history()},250);
 }
 async function refreshHead(){
  if(!wallet||busy||headBusy||!scanned||document.hidden)return;
- headBusy=true;const run=revision,addr=wallet,c=new AbortController();headController=c;
+ headBusy=true;headAttempt=Date.now();const run=revision,addr=wallet,c=new AbortController();headController=c;
  try{
   const data=await request(explorer+encodeURIComponent(addr)+'?limit=30&skip=0',c.signal);
   if(run!==revision)return;
@@ -510,7 +512,7 @@ async function refreshHead(){
 }
 function continueHistory(){autoUntil=Math.max(autoUntil,page+AUTO_PAGES);void history()}
 function switchWallet(addr){
- revision++;clearTimeout(historyTimer);controller?.abort();liveController?.abort();headController?.abort();wallet=addr;rate=null;reward=null;available=null;page=0;offset=0;more=true;busy=false;headBusy=false;liveBusy=false;ledger=[];seen=new Set();errors=0;scanned=0;oldest=Infinity;latest=-Infinity;autoUntil=AUTO_PAGES;historyError=false;updatedAt=0;verified=addr?loadVerified(addr):new Map();priorMatches=addr?readMatches(addr):new Map();renderLive();if(addr){void live(true);void history()}
+ revision++;clearTimeout(historyTimer);controller?.abort();liveController?.abort();headController?.abort();wallet=addr;rate=null;reward=null;available=null;page=0;offset=0;more=true;busy=false;headBusy=false;liveBusy=false;ledger=[];seen=new Set();errors=0;scanned=0;oldest=Infinity;latest=-Infinity;autoUntil=AUTO_PAGES;historyError=false;updatedAt=0;headAttempt=Date.now();liveUpdatedAt=0;verified=addr?loadVerified(addr):new Map();priorMatches=addr?readMatches(addr):new Map();renderLive();if(addr){void live(true);void history()}
 }
 function back(){if(window.parent!==window){window.parent.postMessage({type:'injnode:section:tools'},location.origin);return}try{sessionStorage.setItem('inj_node_return_tools','1');const ref=new URL(document.referrer);if(ref.origin===location.origin&&(ref.pathname.endsWith('/')||ref.pathname.endsWith('/index.html'))&&window.history.length>1){window.history.back();return}}catch(_){}location.replace('./index.html?tab=tools')}
 for(const el of document.querySelectorAll('[data-it][data-en]'))el.textContent=en?el.dataset.en:el.dataset.it;
