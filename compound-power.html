@@ -82,7 +82,7 @@ const bases=['https://sentry.lcd.injective.network','https://lcd.injective.netwo
 const explorer='https://sentry.exchange.grpc-web.injective.network/api/explorer/v1/accountTxs/';
 let wallet='', revision=0, rate=null, reward=null, available=null, page=0, more=true, busy=false, ledger=[], seen=new Set(), errors=0, scanned=0, controller=null, liveController=null, liveBusy=false;
 const AUTO_PAGES=10, MAX_AUTO_PAGES=40, CACHE_LIMIT=1500, CACHE_KEY='inj_compound_verified_v3', MATCH_KEY='inj_compound_matches_v3';
-let verified=new Map(), priorMatches=new Map(), autoUntil=AUTO_PAGES, historyError=false, historyTimer=0, oldest=Infinity, latest=-Infinity, offset=0, headBusy=false, headController=null, updatedAt=0, headAttempt=0, liveUpdatedAt=0;
+let verified=new Map(), priorMatches=new Map(), autoUntil=AUTO_PAGES, historyError=false, historyTimer=0, oldest=Infinity, latest=-Infinity, offset=0, headBusy=false, headController=null, quickController=null, updatedAt=0, headAttempt=0, liveUpdatedAt=0;
 function loadVerified(addr){
  try{const data=JSON.parse(localStorage.getItem(CACHE_KEY+':'+addr)||'[]');
  return new Map((Array.isArray(data)?data:[]).slice(0,CACHE_LIMIT).filter(x=>Array.isArray(x)&&/^[A-F0-9]{64}$/.test(x[0])&&x[1]&&x[1].kind==='stake').map(([hash,x])=>[hash,{...x,claimed:BigInt(x.claimed),delegated:BigInt(x.delegated),fee:BigInt(x.fee)}]));}catch(_){return new Map()}
@@ -472,6 +472,40 @@ function renderHistory(){
  const labelDate=x=>new Date(x.time).toLocaleDateString(en?'en-GB':'it-IT',{day:'2-digit',month:'2-digit'});
  make('text',{x:58,y:166,fill:'currentColor','font-size':'10'},labelDate(rows[0]));make('text',{x:350,y:166,fill:'currentColor','font-size':'10','text-anchor':'end'},labelDate(rows[rows.length-1]));
 }
+// Fast path: query only staking messages; the full account scan continues.
+async function quickHistory(addr,run,signal){
+ const query=async(action)=>{
+  const expr="message.sender='"+addr+"' AND message.action='/cosmos."+action+"'";
+  return lcd('/cosmos/tx/v1beta1/txs?query='+encodeURIComponent(expr)+'&order_by=2&limit=30',signal,d=>Array.isArray(d?.tx_responses));
+ };
+ try{
+  const results=await Promise.allSettled([query('staking.v1beta1.MsgDelegate'),query('distribution.v1beta1.MsgWithdrawDelegatorReward')]);
+  if(run!==revision||signal?.aborted)return;
+  const byHash=new Map();
+  for(const result of results){if(result.status!=='fulfilled')continue;const d=result.value;
+   for(let i=0;i<d.tx_responses.length;i++){const response=d.tx_responses[i],tx=d.txs?.[i]||response.tx;
+    const hash=String(response.txhash||'').replace(/^0x/i,'').toUpperCase();
+    if(!tx||!/^[A-F0-9]{64}$/.test(hash))continue;
+    try{const x=inspect({tx,tx_response:response},addr,0);if(x?.kind==='stake')byHash.set(hash,x)}catch(_){}
+   }
+  }
+  const entries=Array.from(byHash.values()).sort((a,b)=>a.time-b.time);
+  let pending=null;
+  for(const x of entries){
+   if(x.claimed>0n&&x.delegated>0n){const amount=x.claimed<x.delegated?x.claimed:x.delegated;if(!priorMatches.has(x.hash))priorMatches.set(x.hash,{...x,amount,method:'same'});pending=null;continue}
+   if(x.claimed>0n){pending=x;continue}
+   if(x.delegated>0n&&pending){
+    const elapsed=x.time-pending.time,delta=x.delegated-pending.claimed;
+    const allowance=x.fee+pending.fee+100000000000000n;
+    // The filtered index cannot rule out other transfers: use close amount/time only.
+    if(elapsed>0&&elapsed<=30*60000&&delta<=100000000000000n&&delta>=-allowance&&!priorMatches.has(x.hash)){
+     priorMatches.set(x.hash,{...x,amount:x.delegated<pending.claimed?x.delegated:pending.claimed,method:'filtered'});
+    }pending=null;
+   }
+  }
+  if(run!==revision)return;saveMatches();renderHistory();
+ }catch(_){}
+}
 async function history(){
  if(busy||headBusy||!more||!wallet)return;busy=true;historyError=false;const run=revision,addr=wallet;const c=new AbortController();controller=c;renderHistory();
  try{
@@ -512,7 +546,7 @@ async function refreshHead(){
 }
 function continueHistory(){autoUntil=Math.max(autoUntil,page+AUTO_PAGES);void history()}
 function switchWallet(addr){
- revision++;clearTimeout(historyTimer);controller?.abort();liveController?.abort();headController?.abort();wallet=addr;rate=null;reward=null;available=null;page=0;offset=0;more=true;busy=false;headBusy=false;liveBusy=false;ledger=[];seen=new Set();errors=0;scanned=0;oldest=Infinity;latest=-Infinity;autoUntil=AUTO_PAGES;historyError=false;updatedAt=0;headAttempt=Date.now();liveUpdatedAt=0;verified=addr?loadVerified(addr):new Map();priorMatches=addr?readMatches(addr):new Map();renderLive();if(addr){void live(true);void history()}
+ revision++;clearTimeout(historyTimer);controller?.abort();liveController?.abort();headController?.abort();quickController?.abort();wallet=addr;rate=null;reward=null;available=null;page=0;offset=0;more=true;busy=false;headBusy=false;liveBusy=false;ledger=[];seen=new Set();errors=0;scanned=0;oldest=Infinity;latest=-Infinity;autoUntil=AUTO_PAGES;historyError=false;updatedAt=0;headAttempt=Date.now();liveUpdatedAt=0;verified=addr?loadVerified(addr):new Map();priorMatches=addr?readMatches(addr):new Map();renderLive();if(addr){quickController=new AbortController();void live(true);void quickHistory(addr,revision,quickController.signal);void history()}
 }
 function back(){if(window.parent!==window){window.parent.postMessage({type:'injnode:section:tools'},location.origin);return}try{sessionStorage.setItem('inj_node_return_tools','1');const ref=new URL(document.referrer);if(ref.origin===location.origin&&(ref.pathname.endsWith('/')||ref.pathname.endsWith('/index.html'))&&window.history.length>1){window.history.back();return}}catch(_){}location.replace('./index.html?tab=tools')}
 for(const el of document.querySelectorAll('[data-it][data-en]'))el.textContent=en?el.dataset.en:el.dataset.it;
