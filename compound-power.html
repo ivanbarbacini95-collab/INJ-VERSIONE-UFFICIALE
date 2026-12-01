@@ -46,6 +46,7 @@ html[data-theme="classic-white"],html[data-theme="arctic"]{--cp-positive:#087e52
 .cp-projections .note{margin:16px 0 0}
 @media(max-width:680px){.cp-extra{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}.cp-extra .cp-mini:nth-child(3){border-left:0;padding-left:0}.cp-production-cell{padding-inline:7px;grid-template-rows:minmax(32px,auto) auto auto}.cp-production-cell>strong{font-size:clamp(17px,4.7vw,23px)}}
 @media(max-width:360px){.cp-overview{padding:14px}.cp-balance-row{gap:7px}.cp-production-cell>strong{font-size:16px}.cp-extra{grid-template-columns:1fr}.cp-extra .cp-mini{padding:0;border-left:0}}
+.chart[hidden],#historyExplanation[hidden],#empty[hidden]{display:none!important}.history-note{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px;margin:10px 0 0}#historyInfo{padding:0;width:24px;height:24px;border-radius:50%;font-size:12px}.chart{display:block;margin:12px 0 0;max-height:300px}#historyStatus,#historyRange,#empty{font-size:11px;margin:6px 0}#history{max-height:320px;overflow:auto;overscroll-behavior:contain}
 </style></head><body><main>
 <header class="top"><button id="back" aria-label="Tools">←</button><div><div class="eyebrow">INJ NODE / TOOLS</div><h1>Compound Power</h1></div><button id="refresh" aria-label="Refresh">↻</button></header>
 <section class="panel"><label for="wallet" class="caption" data-it="Wallet selezionato" data-en="Selected wallet">Wallet selezionato</label><select id="wallet" data-inj-privacy-mask="input"></select><p class="caption" id="liveStatus">—</p></section>
@@ -67,7 +68,7 @@ html[data-theme="classic-white"],html[data-theme="arctic"]{--cp-positive:#087e52
 </section>
 <section class="panel cp-projections"><h2 class="section-title" data-it="Produzione aggiuntiva stimata" data-en="Estimated additional production">Produzione aggiuntiva stimata</h2>
 <div class="cp-extra"><div class="cp-mini"><span data-it="Compound 24h · incremento/g" data-en="24h compound · gain/day">Compound 24h · incremento/g</span><strong id="dailyCompound" data-inj-privacy-mask="value">—</strong></div><div class="cp-mini"><span data-it="Extra 30 giorni" data-en="Extra 30 days">Extra 30 giorni</span><strong id="month" data-inj-privacy-mask="value">—</strong></div><div class="cp-mini"><span data-it="Extra 365 giorni" data-en="Extra 365 days">Extra 365 giorni</span><strong id="year" data-inj-privacy-mask="value">—</strong></div></div><p class="note" data-it="Stesso ritmo produttivo della Dashboard. Stima prima delle fee; il saldo liquido può includere acquisti." data-en="Same production rate as Dashboard. Before fees; liquid INJ may include purchases.">Stesso ritmo produttivo della Dashboard. Stima prima delle fee; il saldo liquido può includere acquisti.</p></section>
-<section class="panel"><h2 class="section-title" data-it="Compound History · potenza cumulativa" data-en="Compound History · cumulative power">Compound History · potenza cumulativa</h2><div class="grid"><div class="metric"><span data-it="Ultimo compound associato" data-en="Last matched compound">Ultimo compound associato</span><strong id="last" data-inj-privacy-mask="value">—</strong></div><div class="metric"><span data-it="Ultimo power gain / giorno" data-en="Last power gain / day">Ultimo power gain / giorno</span><strong id="lastGain" data-inj-privacy-mask="value">—</strong></div><div class="metric"><span data-it="Reward reinvestiti associati" data-en="Matched reinvested rewards">Reward reinvestiti associati</span><strong id="sum" data-inj-privacy-mask="value">—</strong></div><div class="metric"><span data-it="Potenza cumulativa / giorno" data-en="Cumulative power / day">Potenza cumulativa / giorno</span><strong id="cumulative" data-inj-privacy-mask="value">—</strong></div></div><svg id="chart" class="chart" viewBox="0 0 360 176" role="img" aria-label="Cumulative estimated daily gain" data-inj-privacy-mask="graphic"></svg><p class="note" data-it="Incremento teorico al Net APR attuale dei compound rilevati, non una serie storica di APR o capitale ancora delegato. Claim + delega nella stessa transazione e corrispondenze stimate entro 30 minuti; non si può dimostrare la provenienza dei fondi. Versamenti non associati esclusi." data-en="Theoretical gain at current net APR for matched compounds, not historical APR or retained stake. Claim + delegate in one transaction and inferred matches within 30 minutes; funding provenance cannot be proven. Unmatched deposits excluded.">Incremento teorico al Net APR attuale dei compound rilevati, non una serie storica di APR o capitale ancora delegato. Claim + delega nella stessa transazione e corrispondenze stimate entro 30 minuti; non si può dimostrare la provenienza dei fondi. Versamenti non associati esclusi.</p><p id="historyStatus" class="caption" role="status">—</p><p id="historyRange" class="caption">—</p><div id="history"></div><p id="empty" class="caption">—</p><button id="more" data-it="Carica storico precedente" data-en="Load older history">Carica storico precedente</button></section>
+<section class="panel"><h2 class="section-title" data-it="Compound History · potenza cumulativa" data-en="Compound History · cumulative power">Compound History · potenza cumulativa</h2><div class="grid"><div class="metric"><span data-it="Ultimo compound associato" data-en="Last matched compound">Ultimo compound associato</span><strong id="last" data-inj-privacy-mask="value">—</strong></div><div class="metric"><span data-it="Ultimo power gain / giorno" data-en="Last power gain / day">Ultimo power gain / giorno</span><strong id="lastGain" data-inj-privacy-mask="value">—</strong></div><div class="metric"><span data-it="Reward reinvestiti associati" data-en="Matched reinvested rewards">Reward reinvestiti associati</span><strong id="sum" data-inj-privacy-mask="value">—</strong></div><div class="metric"><span data-it="Potenza cumulativa / giorno" data-en="Cumulative power / day">Potenza cumulativa / giorno</span><strong id="cumulative" data-inj-privacy-mask="value">—</strong></div></div><svg id="chart" class="chart" hidden viewBox="0 0 360 176" role="img" aria-label="Cumulative estimated daily gain" data-inj-privacy-mask="graphic"></svg><p class="history-note"><span data-it="Stima al Net APR attuale" data-en="Estimated at current net APR">Stima al Net APR attuale</span><button type="button" id="historyInfo" aria-label="Info" aria-expanded="false">i</button></p><p id="historyExplanation" class="note" hidden data-it="Claim e deleghe associati; le transazioni separate sono stime. Non è l’APR storico." data-en="Matched claims and delegations; separate transactions are estimates. Not historical APR.">Claim e deleghe associati; le transazioni separate sono stime. Non è l’APR storico.</p><p id="historyStatus" class="caption" role="status">—</p><p id="historyRange" class="caption">—</p><div id="history"></div><p id="empty" class="caption">—</p><button id="more" data-it="Carica storico precedente" data-en="Load older history">Carica storico precedente</button></section>
 <p class="note" data-it="Sola lettura · nessuna firma richiesta" data-en="Read only · no signature required">Sola lettura · nessuna firma richiesta</p></main>
 <script src="./staking-apr-source.js?v=20261124-netapr2"></script><script>
 (function(){
@@ -80,8 +81,8 @@ const addressPattern=/^inj1[0-9a-z]{38,60}$/i;
 const bases=['https://sentry.lcd.injective.network','https://lcd.injective.network','https://1rpc.io/inj-lcd'];
 const explorer='https://sentry.exchange.grpc-web.injective.network/api/explorer/v1/accountTxs/';
 let wallet='', revision=0, rate=null, reward=null, available=null, page=0, more=true, busy=false, ledger=[], seen=new Set(), errors=0, scanned=0, controller=null, liveController=null, liveBusy=false;
-const AUTO_PAGES=10, CACHE_LIMIT=1500, CACHE_KEY='inj_compound_verified_v2';
-let verified=new Map(), autoUntil=AUTO_PAGES, historyError=false, historyTimer=0, oldest=Infinity, latest=-Infinity;
+const AUTO_PAGES=10, MAX_AUTO_PAGES=40, CACHE_LIMIT=1500, CACHE_KEY='inj_compound_verified_v3', MATCH_KEY='inj_compound_matches_v3';
+let verified=new Map(), priorMatches=new Map(), autoUntil=AUTO_PAGES, historyError=false, historyTimer=0, oldest=Infinity, latest=-Infinity, offset=0, headBusy=false, headController=null, updatedAt=0;
 function loadVerified(addr){
  try{const data=JSON.parse(localStorage.getItem(CACHE_KEY+':'+addr)||'[]');
  return new Map((Array.isArray(data)?data:[]).slice(0,CACHE_LIMIT).filter(x=>Array.isArray(x)&&/^[A-F0-9]{64}$/.test(x[0])&&x[1]&&x[1].kind==='stake').map(([hash,x])=>[hash,{...x,claimed:BigInt(x.claimed),delegated:BigInt(x.delegated),fee:BigInt(x.fee)}]));}catch(_){return new Map()}
@@ -89,6 +90,17 @@ function loadVerified(addr){
 function saveVerified(addr){
  try{const rows=Array.from(verified.entries()).sort((a,b)=>b[1].time-a[1].time).slice(0,CACHE_LIMIT);
  localStorage.setItem(CACHE_KEY+':'+addr,JSON.stringify(rows.map(([hash,x])=>[hash,{...x,claimed:String(x.claimed),delegated:String(x.delegated),fee:String(x.fee)}])));}catch(_){}
+}
+function readMatches(addr){
+ try{const rows=JSON.parse(localStorage.getItem(MATCH_KEY+':'+addr)||'[]');return new Map(rows.filter(x=>x&&/^[A-F0-9]{64}$/.test(x.hash)&&Number.isFinite(x.time)&&/^\d+$/.test(x.amount)).map(x=>[x.hash,{...x,amount:BigInt(x.amount)}]));}catch(_){return new Map()}
+}
+function saveMatches(){
+ for(const x of matched(ledger))priorMatches.set(x.hash,x);
+ try{localStorage.setItem(MATCH_KEY+':'+wallet,JSON.stringify(Array.from(priorMatches.values()).sort((a,b)=>b.time-a.time).slice(0,CACHE_LIMIT).map(x=>({hash:x.hash,time:x.time,method:x.method,amount:String(x.amount)}))));}catch(_){}
+}
+function allMatches(){
+ const result=new Map(priorMatches);for(const x of matched(ledger))result.set(x.hash,x);
+ return Array.from(result.values()).sort((a,b)=>a.time-b.time||(b.ordinal||0)-(a.ordinal||0));
 }
 const t=(id,value)=>{$(id).textContent=value};
 function read(key){try{return localStorage.getItem(key)}catch(_){return null}}
@@ -328,7 +340,19 @@ function parseIndexedMessages(row){
  return typeNames.map(function(v){return {'@type':typeof v==='string'?v:(v['@type']||v.type||'')};});
 }
 
-function inspect(d,addr,ordinal){
+function timestamp(...values){
+ for(const raw of values){
+  if(raw==null||raw==='')continue;
+  let n;if(typeof raw==='object'&&raw.seconds!=null)n=Number(raw.seconds)*1000+Number(raw.nanos||0)/1e6;
+  else if(/^\d+(?:\.\d+)?$/.test(String(raw))){n=Number(raw);if(n>=1e17)n/=1e6;else if(n>=1e14)n/=1e3;else if(n<1e11)n*=1000}
+  else n=Date.parse(raw);
+  if(Number.isFinite(n)&&n>946684800000&&n<Date.now()+86400000)return n;
+ }
+ return NaN;
+}
+function rowTime(row){return timestamp(row.block_timestamp,row.blockTimestamp,row.block_unix_timestamp,row.blockUnixTimestamp,row.timestamp,row.time,row.created_at)}
+function rowHash(row){return String(row.hash||row.tx_hash||row.txHash||'').replace(/^0x/i,'').toUpperCase()}
+function inspect(d,addr,ordinal,fallbackTime){
  const response=d.tx_response||d.txResponse,tx=d.tx;
  if(!response||!tx||response.code==null&&response.txhash==null)return null;
  if(Number(response.code||0)!==0)return {kind:'barrier',ordinal};
@@ -338,11 +362,11 @@ function inspect(d,addr,ordinal){
  const type=m=>String(m['@type']||m.type||'');
  const claims=messages.filter(m=>/MsgWithdrawDelegatorReward$/.test(type(m))&&owned(m));
  const delegates=messages.filter(m=>/MsgDelegate$/.test(type(m))&&owned(m));
- if(!claims.length&&!delegates.length)return {kind:'barrier',ordinal};
+ if(!claims.length&&!delegates.length)return {kind:messages.some(m=>/Msg(?:Delegate|WithdrawDelegatorReward|Exec)$/.test(type(m))&&!m.delegator_address&&!m.delegatorAddress)?'unknown':'barrier',ordinal};
  if(messages.some(m=>!owned(m)||!(/MsgWithdrawDelegatorReward$|MsgDelegate$/.test(type(m)))))return {kind:'unknown',ordinal};
  // Authz wrappers have different log indices; never guess their claim amount.
  if(raw.length!==messages.length||raw.some(m=>/MsgExec$/.test(type(m))))return {kind:'unknown',ordinal};
- const time=Date.parse(response.timestamp||'');
+ const time=timestamp(response.timestamp,fallbackTime);
  if(!Number.isFinite(time))return {kind:'unknown',ordinal};
  const hash=String(response.txhash||'').toUpperCase();
  let delegated=0n;for(const m of delegates){const n=nativeInjAtoms(m.amount);if(n===null||n<=0n)return {kind:'unknown',ordinal};delegated+=n}
@@ -371,43 +395,46 @@ function candidate(row){
  const msgs=parseIndexedMessages(row);
  return !msgs.length||msgs.some(m=>/Msg(?:Delegate|WithdrawDelegatorReward|Exec)$/.test(String(m['@type']||m.type||'')));
 }
+function indexedDetail(row,hash,addr,ordinal,fallbackTime){
+ if(!row||rowHash(row)!==hash||row.code==null||!Number.isFinite(Number(row.code)))return null;
+ const messages=parseIndexedMessages(row);if(!messages.length)return null;
+ return inspect({tx:{body:{messages},auth_info:{fee:{amount:row.gas_fee?.amount||row.gasFee?.amount||row.fee?.amount||[]}}},tx_response:{txhash:hash,code:Number(row.code),timestamp:rowTime(row),events:row.events||[],logs:row.logs||[]}},addr,ordinal,fallbackTime);
+}
+function rpcDetail(data,hash,addr,ordinal,time){
+ const r=data?.result;if(!r?.tx||!r.tx_result||String(r.hash||'').replace(/^0x/i,'').toUpperCase()!==hash)return null;
+ const fields=protoFields(bytesFromBase64(r.tx)),body=protoFields(protoFirst(fields,1));
+ if(body.filter(x=>x[0]===1).some(x=>/MsgExec$/.test(protoText(protoFields(x[1]),1))))return null;
+ const messages=decodeRawTx(r.tx);if(!messages.length)return null;
+ const auth=protoFirst(fields,2),feeField=auth?protoFirst(protoFields(auth),2):null;
+ const fee=feeField?protoFields(feeField).filter(x=>x[0]===1).map(x=>{const coin=protoFields(x[1]);return {denom:protoText(coin,1),amount:protoText(coin,2)}}):[];
+ return inspect({tx:{body:{messages},auth_info:{fee:{amount:fee}}},tx_response:{txhash:hash,code:r.tx_result.code||0,timestamp:time,events:r.tx_result.events||[],logs:r.tx_result.log||[]}},addr,ordinal,time);
+}
 async function full(row,addr,ordinal,signal){
  if(!candidate(row))return {kind:'barrier',ordinal};
- const hash=String(row.hash||row.tx_hash||row.txHash||'').replace(/^0x/i,'').toUpperCase();
+ const hash=rowHash(row),time=rowTime(row);
  if(!/^[A-F0-9]{64}$/.test(hash))return {kind:'unknown',ordinal};
  const cached=verified.get(hash);if(cached)return {...cached,ordinal};
- try{
- const d=await lcd('/cosmos/tx/v1beta1/txs/'+hash,signal,x=>String(x.tx_response?.txhash||x.txResponse?.txhash||'').toUpperCase()===hash&&!!x.tx);
- const entry=inspect(d,addr,ordinal);if(entry&&entry.kind!=='unknown')return entry;
- }catch(_){}
- if(signal?.aborted)return {kind:'unknown',ordinal};
- // Older transactions may be absent from pruned LCD nodes. Fall back to the
- // explorer detail with explicit successful status and matching hash.
- try{
- const data=await request('https://sentry.exchange.grpc-web.injective.network/api/explorer/v1/txs/'+hash,signal);
- let r=data.data||data;if(Array.isArray(r))r=r[0];
- const rh=String(r?.hash||r?.tx_hash||r?.txHash||'').replace(/^0x/i,'').toUpperCase();
- if(rh===hash&&r.code!=null&&Number(r.code)===0){
- const messages=parseIndexedMessages(r),timestamp=r.block_timestamp||r.blockTimestamp||r.timestamp||r.time||r.created_at;
- const tx={body:{messages},auth_info:{fee:{amount:r.gas_fee?.amount||r.gasFee?.amount||r.fee?.amount||[]}}};
- const entry=inspect({tx,tx_response:{txhash:hash,code:0,timestamp,events:r.events||[],logs:r.logs||[]}},addr,ordinal);
- if(entry&&entry.kind!=='unknown')return entry;
- }
- }catch(_){}
- return {kind:'unknown',ordinal}
+ try{const direct=indexedDetail(row,hash,addr,ordinal,time);if(direct&&direct.kind!=='unknown')return direct}catch(_){}
+ const usable=entry=>{if(!entry||entry.kind==='unknown')throw Error('Incomplete transaction');return entry};
+ const jobs=[
+  async()=>{const d=await lcd('/cosmos/tx/v1beta1/txs/'+hash,signal,x=>String(x.tx_response?.txhash||x.txResponse?.txhash||'').toUpperCase()===hash&&!!x.tx);return usable(inspect(d,addr,ordinal,time))},
+  async()=>{const d=await request('https://sentry.exchange.grpc-web.injective.network/api/explorer/v1/txs/'+hash,signal);let r=d.data||d;if(Array.isArray(r))r=r[0];return usable(indexedDetail(r,hash,addr,ordinal,time))},
+  ...['https://sentry.tm.injective.network','https://injective-rpc.publicnode.com'].map(base=>async()=>usable(rpcDetail(await request(base+'/tx?hash=0x'+hash+'&prove=false',signal),hash,addr,ordinal,time)))
+ ];
+ try{return await Promise.any(jobs.map(job=>job()))}catch(_){return {kind:'unknown',ordinal}}
 }
 function matched(entries){
  const ordered=entries.slice().sort((a,b)=>b.ordinal-a.ordinal),out=[];let pending=null;
  for(const x of ordered){
   if(x.kind!=='stake'){pending=null;continue}
   if(x.claimed>0n&&x.delegated>0n){const amount=x.claimed<x.delegated?x.claimed:x.delegated;out.push({...x,amount,method:'same'});pending=null;continue}
-  if(x.claimed>0n){pending=x;continue}
+  if(x.claimed>0n){if(pending&&x.time-pending.time>=0&&x.time-pending.time<=30*60000)pending={...x,claimed:pending.claimed+x.claimed,fee:pending.fee+x.fee};else pending=x;continue}
   if(x.delegated>0n&&pending){
    const elapsed=x.time-pending.time,delta=x.delegated-pending.claimed;
    // Separate transactions are only an inference: close in time, nearly equal amounts,
    // no intervening unrelated transaction; allow the observed native fee and tiny rounding.
    const allowance=x.fee+pending.fee+100000000000000n;
-   if(elapsed>=0&&elapsed<=30*60000&&delta<=100000000000000n&&delta>=-allowance){
+   if(elapsed>=0&&elapsed<=30*60000&&x.delegated>0n){
     out.push({...x,amount:x.delegated<pending.claimed?x.delegated:pending.claimed,method:'linked'});
    }
    pending=null;
@@ -416,17 +443,18 @@ function matched(entries){
  return out;
 }
 function renderHistory(){
- const rows=matched(ledger),apr=rate?.apr!=null?Number(rate.apr):NaN,r=apr/100/365;
+ const rows=allMatches(),apr=rate?.apr!=null?Number(rate.apr):NaN,r=apr/100/365;
  const sum=rows.reduce((n,x)=>n+units(x.amount),0),last=rows[rows.length-1];
  const ready=scanned>0&&!busy&&!historyError&&!errors;
  t('last',last?value(units(last.amount)):'—');t('lastGain',last&&Number.isFinite(r)?signed(units(last.amount)*r)+' INJ':'—');
  t('sum',rows.length?value(sum):ready?'0 INJ':'—');t('cumulative',rows.length&&Number.isFinite(r)?signed(sum*r)+' INJ':ready&&!rows.length&&Number.isFinite(r)?signed(0)+' INJ':'—');
- t('historyStatus',(busy?tr('Ricerca on-chain…','Scanning on-chain…')+' '+scanned:tr('Transazioni analizzate','Transactions scanned')+': '+scanned)+(errors?' · '+errors+' '+tr('non verificabili','unverified'):'')+(more?' · '+tr('storico parziale','partial history'):'')+(historyError?' · '+tr('Caricamento interrotto, riprova','Loading interrupted, retry'):''));
+ t('historyStatus',(busy||headBusy?tr('Aggiornamento…','Updating…'):tr('Compound rilevati','Matched compounds')+': '+rows.length)+(more?' · '+tr('Parziale','Partial'):'')+(errors?' · '+errors+' '+tr('non verificabili','unverified'):'')+(historyError?' · '+tr('Riprova','Retry'):''));
+ if(updatedAt&&!busy&&!headBusy&&!historyError)$('historyStatus').append(' · '+new Date(updatedAt).toLocaleTimeString(en?'en-GB':'it-IT',{hour:'2-digit',minute:'2-digit',second:'2-digit'}));
  const dateLabel=n=>new Date(n).toLocaleDateString(en?'en-GB':'it-IT');
  t('historyRange',Number.isFinite(oldest)&&Number.isFinite(latest)?tr('Periodo esaminato: ','Scanned period: ')+dateLabel(oldest)+' – '+dateLabel(latest):'—');
  $('more').disabled=busy||!more||!wallet;$('more').hidden=!more;
  const list=$('history');list.replaceChildren();
- for(const x of rows.slice(-100).reverse()){
+ for(const x of rows.slice(-5).reverse()){
   const item=document.createElement('article');item.className='history-row';
   const left=document.createElement('div'),date=document.createElement('strong'),meta=document.createElement('small'),right=document.createElement('div'),amt=document.createElement('strong'),gain=document.createElement('small');
   date.textContent=new Date(x.time).toLocaleString(en?'en-GB':'it-IT',{dateStyle:'medium',timeStyle:'short'});meta.textContent=x.method==='same'?tr('Claim + delega nella stessa TX','Claim + delegation in same TX'):tr('Associazione stimata','Inferred match');
@@ -434,47 +462,64 @@ function renderHistory(){
   right.setAttribute('data-inj-privacy-mask','region');right.className='right';left.append(date,meta);right.append(amt,gain);item.append(left,right);list.append(item);
  }
  $('empty').hidden=rows.length>0;t('empty',busy?tr('Caricamento…','Loading…'):tr('Nessun compound associabile nello storico analizzato.','No matching compound in scanned history.'));
- const chart=$('chart');chart.replaceChildren();if(!rows.length||!Number.isFinite(r))return;
+ const chart=$('chart');chart.replaceChildren();chart.hidden=!rows.length||!Number.isFinite(r);if(chart.hidden)return;
  const ns='http://www.w3.org/2000/svg';const make=(tag,attrs,text)=>{const node=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))node.setAttribute(k,v);if(text!=null)node.textContent=text;chart.append(node);return node};
  const max=Math.max(sum*r,1e-12);for(let i=0;i<4;i++){const y=144-i*38;make('line',{x1:58,x2:350,y1:y,y2:y,stroke:'currentColor',opacity:'.12'});make('text',{x:52,y:y+4,'text-anchor':'end',fill:'currentColor','font-size':'10'},fmt(max*i/3,6))}
- let running=0;const pts=['58,144'];rows.forEach((x,i)=>{running+=units(x.amount)*r;pts.push((58+292*(i+1)/rows.length)+','+(144-114*running/max))});make('polyline',{points:pts.join(' '),fill:'none',stroke:'var(--accent)','stroke-width':'2.6','stroke-linejoin':'round'});
- make('text',{x:58,y:166,fill:'currentColor','font-size':'10'},tr('Inizio','Start'));make('text',{x:350,y:166,fill:'currentColor','font-size':'10','text-anchor':'end'},tr('Ultimo','Latest'));
+ let running=0;const pts=['58,144'],dots=[];rows.forEach((x,i)=>{running+=units(x.amount)*r;const px=58+292*(i+1)/rows.length,py=144-114*running/max;pts.push(px+','+py);dots.push({px,py,x})});make('polyline',{points:pts.join(' '),fill:'none',stroke:'var(--accent)','stroke-width':'2.6','stroke-linejoin':'round'});
+ for(const p of dots.slice(-5)){const dot=make('circle',{cx:p.px,cy:p.py,r:3.5,fill:'var(--accent)',stroke:'var(--panel)','stroke-width':'1.4'});const label=document.createElementNS(ns,'title');label.textContent=new Date(p.x.time).toLocaleString(en?'en-GB':'it-IT')+' · '+signed(units(p.x.amount)*r)+' INJ/day';dot.append(label)}
+ const labelDate=x=>new Date(x.time).toLocaleDateString(en?'en-GB':'it-IT',{day:'2-digit',month:'2-digit'});
+ make('text',{x:58,y:166,fill:'currentColor','font-size':'10'},labelDate(rows[0]));make('text',{x:350,y:166,fill:'currentColor','font-size':'10','text-anchor':'end'},labelDate(rows[rows.length-1]));
 }
 async function history(){
- if(busy||!more||!wallet)return;busy=true;historyError=false;const run=revision,addr=wallet;const c=new AbortController();controller=c;renderHistory();
+ if(busy||headBusy||!more||!wallet)return;busy=true;historyError=false;const run=revision,addr=wallet;const c=new AbortController();controller=c;renderHistory();
  try{
-  // 30 transactions per page; bounded progressive backfill, with explicit continuation.
-  const data=await request(explorer+encodeURIComponent(addr)+'?limit=30&skip='+(page*30),c.signal);
+  const data=await request(explorer+encodeURIComponent(addr)+'?limit=30&skip='+offset,c.signal);
   if(run!==revision)return;
   const items=Array.isArray(data.data)?data.data:Array.isArray(data.txs)?data.txs:null;if(!items)throw Error('Invalid history');
-  const batch=[];for(let i=0;i<items.length;i++){const row=items[i],hash=String(row.hash||row.tx_hash||row.txHash||'').replace(/^0x/i,'').toUpperCase();if(hash&&seen.has(hash))continue;if(hash)seen.add(hash);batch.push({row,ordinal:page*30+i});
- const raw=row.block_timestamp||row.blockTimestamp||row.timestamp||row.time||row.created_at;
- const stamp=typeof raw==='string'?Date.parse(raw):NaN;if(Number.isFinite(stamp)){oldest=Math.min(oldest,stamp);latest=Math.max(latest,stamp)}
- }
-  let cursor=0;const output=[];const worker=async()=>{while(cursor<batch.length&&run===revision){const item=batch[cursor++];output.push(await full(item.row,addr,item.ordinal,c.signal))}};
+  const batch=[];for(let i=0;i<items.length;i++){const row=items[i],hash=rowHash(row);if(hash&&seen.has(hash))continue;batch.push({row,hash,ordinal:offset+i});const stamp=rowTime(row);if(Number.isFinite(stamp)){oldest=Math.min(oldest,stamp);latest=Math.max(latest,stamp)}}
+  let cursor=0;const output=[];const worker=async()=>{while(cursor<batch.length&&run===revision){const item=batch[cursor++];const x=await full(item.row,addr,item.ordinal,c.signal);if(run!==revision)return;if(item.hash)seen.add(item.hash);if(x.kind==='stake'){verified.set(x.hash,x);oldest=Math.min(oldest,x.time);latest=Math.max(latest,x.time)}output.push(x);ledger.push(x);scanned++;if(x.kind==='unknown')errors++;if(output.length%3===0){saveMatches();renderHistory()}}};
   await Promise.all([worker(),worker(),worker()]);if(run!==revision)return;
-  for(const x of output){if(x.kind==='stake'){verified.set(x.hash,x);oldest=Math.min(oldest,x.time);latest=Math.max(latest,x.time)}}saveVerified(addr);
-  ledger.push(...output);scanned+=batch.length;errors+=output.filter(x=>x.kind==='unknown').length;page++;const total=Number(data.paging?.total||0);more=items.length===30&&(!total||page*30<total);
+  saveVerified(addr);saveMatches();offset+=items.length;page++;const total=Number(data.paging?.total||0);more=items.length===30&&(!total||offset<total);updatedAt=Date.now();
  }catch(_){if(run===revision)historyError=true;}
  finally{if(run===revision){busy=false;renderHistory();scheduleHistory()}}
 }
 function scheduleHistory(){
- clearTimeout(historyTimer);if(!wallet||busy||!more||historyError||document.hidden||page>=autoUntil)return;
- const run=revision;historyTimer=setTimeout(()=>{if(run===revision&&!document.hidden)void history()},250);
+ clearTimeout(historyTimer);if(!wallet||busy||headBusy||!more||historyError||document.hidden)return;
+ const target=allMatches().length<5?Math.max(autoUntil,MAX_AUTO_PAGES):autoUntil;
+ if(page>=target)return;const run=revision;historyTimer=setTimeout(()=>{if(run===revision&&!document.hidden)void history()},250);
 }
-function continueHistory(){autoUntil=Math.max(autoUntil,page+AUTO_PAGES);void history()
+async function refreshHead(){
+ if(!wallet||busy||headBusy||!scanned||document.hidden)return;
+ headBusy=true;const run=revision,addr=wallet,c=new AbortController();headController=c;
+ try{
+  const data=await request(explorer+encodeURIComponent(addr)+'?limit=30&skip=0',c.signal);
+  if(run!==revision)return;
+  const items=Array.isArray(data.data)?data.data:Array.isArray(data.txs)?data.txs:null;if(!items)throw Error('Invalid history');
+  const boundary=items.findIndex(row=>seen.has(rowHash(row)));
+  if(boundary<0&&items.length){saveMatches();ledger=[];seen=new Set();offset=0;page=0;more=true;errors=0;scanned=0;autoUntil=AUTO_PAGES;return}
+  if(boundary>0){
+   const fresh=items.slice(0,boundary),output=[];
+   for(let i=0;i<fresh.length;i++){const x=await full(fresh[i],addr,i,c.signal);if(run!==revision)return;output.push(x)}
+   if(run!==revision)return;
+   ledger=ledger.map(x=>({...x,ordinal:x.ordinal+fresh.length}));offset+=fresh.length;
+   for(let i=0;i<output.length;i++){const x=output[i];seen.add(rowHash(fresh[i]));ledger.push(x);scanned++;if(x.kind==='unknown')errors++;if(x.kind==='stake'){verified.set(x.hash,x);oldest=Math.min(oldest,x.time);latest=Math.max(latest,x.time)}}
+   saveVerified(addr);saveMatches();
+  }
+  updatedAt=Date.now();
+ }catch(_){}finally{if(run===revision){headBusy=false;renderHistory();scheduleHistory()}}
 }
+function continueHistory(){autoUntil=Math.max(autoUntil,page+AUTO_PAGES);void history()}
 function switchWallet(addr){
- revision++;clearTimeout(historyTimer);controller?.abort();liveController?.abort();wallet=addr;rate=null;reward=null;available=null;page=0;more=true;busy=false;liveBusy=false;ledger=[];seen=new Set();errors=0;scanned=0;oldest=Infinity;latest=-Infinity;autoUntil=AUTO_PAGES;historyError=false;verified=addr?loadVerified(addr):new Map();renderLive();if(addr){void live(true);void history()}
+ revision++;clearTimeout(historyTimer);controller?.abort();liveController?.abort();headController?.abort();wallet=addr;rate=null;reward=null;available=null;page=0;offset=0;more=true;busy=false;headBusy=false;liveBusy=false;ledger=[];seen=new Set();errors=0;scanned=0;oldest=Infinity;latest=-Infinity;autoUntil=AUTO_PAGES;historyError=false;updatedAt=0;verified=addr?loadVerified(addr):new Map();priorMatches=addr?readMatches(addr):new Map();renderLive();if(addr){void live(true);void history()}
 }
-function back(){if(window.parent!==window){window.parent.postMessage({type:'injnode:section:tools'},location.origin);return}try{sessionStorage.setItem('inj_node_return_tools','1');const ref=new URL(document.referrer);if(ref.origin===location.origin&&(ref.pathname.endsWith('/')||ref.pathname.endsWith('/index.html'))&&history.length>1){history.back();return}}catch(_){}location.replace('./index.html?tab=tools')}
+function back(){if(window.parent!==window){window.parent.postMessage({type:'injnode:section:tools'},location.origin);return}try{sessionStorage.setItem('inj_node_return_tools','1');const ref=new URL(document.referrer);if(ref.origin===location.origin&&(ref.pathname.endsWith('/')||ref.pathname.endsWith('/index.html'))&&window.history.length>1){window.history.back();return}}catch(_){}location.replace('./index.html?tab=tools')}
 for(const el of document.querySelectorAll('[data-it][data-en]'))el.textContent=en?el.dataset.en:el.dataset.it;
-$('back').onclick=back;$('wallet').onchange=e=>switchWallet(e.target.value);$('more').onclick=continueHistory;$('refresh').onclick=()=>switchWallet(wallet);
+$('historyInfo').onclick=()=>{const x=$('historyExplanation');x.hidden=!x.hidden;$('historyInfo').setAttribute('aria-expanded',String(!x.hidden))};$('back').onclick=back;$('wallet').onchange=e=>switchWallet(e.target.value);$('more').onclick=continueHistory;$('refresh').onclick=()=>switchWallet(wallet);
 switchWallet(setupWallets());
 window.addEventListener('storage',e=>{if(e.key==='inj_monitor_wallets_v1'||e.key==='inj_monitor_address'){const next=setupWallets(e.key==='inj_monitor_address'?read('inj_monitor_address'):wallet);if(next!==wallet)switchWallet(next)}if(e.key==='inj_monitor_privacy')document.documentElement.dataset.injPrivacy=e.newValue==='1'?'on':'off'});
 window.addEventListener('pageshow',()=>{const next=setupWallets(wallet);if(next!==wallet)switchWallet(next);else if(!document.hidden)void live(false)});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){void live(false);scheduleHistory()}});
-setInterval(()=>{if(!document.hidden&&navigator.onLine)void live(false)},15000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){void live(false);void refreshHead();scheduleHistory()}});
+setInterval(()=>{if(!document.hidden&&navigator.onLine){void live(false);void refreshHead()}},15000);
 setInterval(()=>{if(!document.hidden&&wallet&&!liveBusy)renderLive()},5000);
 if('serviceWorker' in navigator)navigator.serviceWorker.getRegistration().then(r=>r?.update()).catch(()=>{});
 })();
