@@ -55,6 +55,17 @@ async function request(url,signal){
  const timer=setTimeout(abort,8000);try{const r=await fetch(url,{signal:c.signal,cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);return await r.json()}finally{clearTimeout(timer);signal?.removeEventListener('abort',abort)}
 }
 function lcd(path,signal,validate){return Promise.any(bases.map(async b=>{const d=await request(b+path,signal);if(!validate(d))throw Error('Incomplete chain response');return d}))}
+async function liquidBalance(addr,signal){
+ try{
+ const d=await lcd('/cosmos/bank/v1beta1/balances/'+addr+'/by_denom?denom=inj',signal,d=>d?.balance?.denom==='inj'&&/^\d+$/.test(String(d.balance.amount)));
+ return Number(d.balance.amount)/1e18;
+ }catch(_){
+ const d=await lcd('/cosmos/bank/v1beta1/balances/'+addr+'?pagination.limit=1000',signal,d=>Array.isArray(d?.balances)&&!d?.pagination?.next_key);
+ const coins=d.balances.filter(x=>x.denom==='inj');
+ if(coins.some(x=>!/^\d+$/.test(String(x.amount))))throw Error('Invalid INJ balance');
+ return coins.reduce((sum,x)=>sum+Number(x.amount)/1e18,0);
+ }
+}
 const units=n=>typeof n==='bigint'?Number(n)/1e18:NaN;
 function value(n){return Number.isFinite(n)?fmt(n)+' INJ':'—'}
 function renderLive(){
@@ -73,12 +84,12 @@ function renderLive(){
 }
 async function live(force=false){
  if(!wallet||liveBusy)return;liveBusy=true;const run=revision,addr=wallet;liveController?.abort();const c=new AbortController();liveController=c;
- const results=await Promise.allSettled([window.INJ_STAKING_APR.wallet(addr,force),lcd('/cosmos/distribution/v1beta1/delegators/'+addr+'/rewards',c.signal,d=>Array.isArray(d?.total)),lcd('/cosmos/bank/v1beta1/balances/'+addr+'/by_denom?denom=inj',c.signal,d=>d?.balance?.denom==='inj'&&/^\d+$/.test(String(d.balance.amount)))]);
+ const results=await Promise.allSettled([window.INJ_STAKING_APR.wallet(addr,force),lcd('/cosmos/distribution/v1beta1/delegators/'+addr+'/rewards',c.signal,d=>Array.isArray(d?.total)),liquidBalance(addr,c.signal)]);
  if(run!==revision)return;liveBusy=false;
  rate=results[0].status==='fulfilled'?results[0].value:null;
  reward=results[1].status==='fulfilled'?results[1].value.total.filter(x=>x.denom==='inj').reduce((n,x)=>n+Number(x.amount)/1e18,0):null;
  if(reward!==null&&(!Number.isFinite(reward)||reward<0))reward=null;
- available=results[2].status==='fulfilled'?Number(results[2].value.balance.amount)/1e18:null;
+ available=results[2].status==='fulfilled'?results[2].value:null;
  if(available!==null&&(!Number.isFinite(available)||available<0))available=null;
  renderLive();
 }
@@ -271,8 +282,25 @@ async function full(row,addr,ordinal,signal){
  const hash=String(row.hash||row.tx_hash||row.txHash||'').replace(/^0x/i,'').toUpperCase();
  if(!/^[A-F0-9]{64}$/.test(hash))return {kind:'unknown',ordinal};
  const cached=verified.get(hash);if(cached)return {...cached,ordinal};
- try{const d=await lcd('/cosmos/tx/v1beta1/txs/'+hash,signal,x=>String(x.tx_response?.txhash||x.txResponse?.txhash||'').toUpperCase()===hash&&!!x.tx);const entry=inspect(d,addr,ordinal)||{kind:'unknown',ordinal};return entry}
- catch(_){return {kind:'unknown',ordinal}}
+ try{
+ const d=await lcd('/cosmos/tx/v1beta1/txs/'+hash,signal,x=>String(x.tx_response?.txhash||x.txResponse?.txhash||'').toUpperCase()===hash&&!!x.tx);
+ const entry=inspect(d,addr,ordinal);if(entry&&entry.kind!=='unknown')return entry;
+ }catch(_){}
+ if(signal?.aborted)return {kind:'unknown',ordinal};
+ // Older transactions may be absent from pruned LCD nodes. Fall back to the
+ // explorer detail with explicit successful status and matching hash.
+ try{
+ const data=await request('https://sentry.exchange.grpc-web.injective.network/api/explorer/v1/txs/'+hash,signal);
+ let r=data.data||data;if(Array.isArray(r))r=r[0];
+ const rh=String(r?.hash||r?.tx_hash||r?.txHash||'').replace(/^0x/i,'').toUpperCase();
+ if(rh===hash&&r.code!=null&&Number(r.code)===0){
+ const messages=parseIndexedMessages(r),timestamp=r.block_timestamp||r.blockTimestamp||r.timestamp||r.time||r.created_at;
+ const tx={body:{messages},auth_info:{fee:{amount:r.gas_fee?.amount||r.gasFee?.amount||r.fee?.amount||[]}}};
+ const entry=inspect({tx,tx_response:{txhash:hash,code:0,timestamp,events:r.events||[],logs:r.logs||[]}},addr,ordinal);
+ if(entry&&entry.kind!=='unknown')return entry;
+ }
+ }catch(_){}
+ return {kind:'unknown',ordinal}
 }
 function matched(entries){
  const ordered=entries.slice().sort((a,b)=>b.ordinal-a.ordinal),out=[];let pending=null;
@@ -297,8 +325,8 @@ function renderHistory(){
  const rows=matched(ledger),apr=rate?.apr!=null?Number(rate.apr):NaN,r=apr/100/365;
  const sum=rows.reduce((n,x)=>n+units(x.amount),0),last=rows[rows.length-1];
  const ready=scanned>0&&!busy&&!historyError&&!errors;
- t('last',last?value(units(last.amount)):'—');t('lastGain',last?signed(units(last.amount)*r)+' INJ':'—');
- t('sum',rows.length?value(sum):ready?'0 INJ':'—');t('cumulative',rows.length?signed(sum*r)+' INJ':ready&&Number.isFinite(r)?signed(0)+' INJ':'—');
+ t('last',last?value(units(last.amount)):'—');t('lastGain',last&&Number.isFinite(r)?signed(units(last.amount)*r)+' INJ':'—');
+ t('sum',rows.length?value(sum):ready?'0 INJ':'—');t('cumulative',rows.length&&Number.isFinite(r)?signed(sum*r)+' INJ':ready&&!rows.length&&Number.isFinite(r)?signed(0)+' INJ':'—');
  t('historyStatus',(busy?tr('Ricerca on-chain…','Scanning on-chain…')+' '+scanned:tr('Transazioni analizzate','Transactions scanned')+': '+scanned)+(errors?' · '+errors+' '+tr('non verificabili','unverified'):'')+(more?' · '+tr('storico parziale','partial history'):'')+(historyError?' · '+tr('Caricamento interrotto, riprova','Loading interrupted, retry'):''));
  const dateLabel=n=>new Date(n).toLocaleDateString(en?'en-GB':'it-IT');
  t('historyRange',Number.isFinite(oldest)&&Number.isFinite(latest)?tr('Periodo esaminato: ','Scanned period: ')+dateLabel(oldest)+' – '+dateLabel(latest):'—');
