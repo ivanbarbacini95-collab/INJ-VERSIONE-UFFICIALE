@@ -36,6 +36,18 @@
  }
  ensureAllTransactionsLauncher();
 
+ function ensureCompoundPowerLauncher(){
+  let card=document.getElementById('entryCompoundPowerButton');
+  if(!card){card=document.createElement('a');card.id='entryCompoundPowerButton';}
+  if(card.parentElement!==actions)document.getElementById('entryAllTransactionsButton').after(card);
+  card.className='entry-action entry-action-compound-power';
+  card.href='./compound-power.html?v=20261201-compound-power1';
+  card.setAttribute('aria-label','Compound Power');
+  card.style.setProperty('text-decoration','none','important');
+  card.innerHTML='<span><strong class="inj-home-tile-title">Compound Power</strong><small class="inj-tile-description" data-it="Potenza dei reward reinvestiti" data-en="Reinvested reward power">Potenza dei reward reinvestiti</small></span><span aria-hidden="true" data-premium-artwork="luxury-b" class="inj-tile-scene inj-precision-icon inj-luxury-icon inj-tools-art"><svg viewBox="0 0 120 68" xmlns="http://www.w3.org/2000/svg" focusable="false"><rect class="pi-panel" x="16" y="10" width="88" height="48" rx="8"/><path class="pi-hair" d="M27 48h66M27 48V19"/><path class="pi-strong" d="M32 43l15-7 12 1 16-12 15-8m-11 0h11v11"/><circle class="pi-led" cx="47" cy="36" r="2.5"/><circle class="pi-led" cx="75" cy="25" r="2.5"/></svg></span><svg aria-hidden="true" class="entry-action-arrow" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>';
+ }
+ ensureCompoundPowerLauncher();
+
  function ensureNetworkStatusLauncher(){
   let card=document.getElementById('entryNetworkStatusButton');
   if(!card){card=document.createElement('a');card.id='entryNetworkStatusButton';}
@@ -133,7 +145,7 @@
   style.id='injToolsPremiumArtLayout2';
   style.textContent=`
 html[data-inj-page="index"][data-inj-home-tab="altro"] body #entryGate#entryGate#entryGate
-.entry-actions.entry-flat-v44 > :is(#entryAllTransactionsButton,#entryNetworkStatusButton) > .inj-tools-art{
+.entry-actions.entry-flat-v44 > :is(#entryAllTransactionsButton,#entryNetworkStatusButton,#entryCompoundPowerButton) > .inj-tools-art{
  display:block!important;visibility:visible!important;opacity:.96!important;
  position:absolute!important;z-index:1!important;pointer-events:none!important;
  box-sizing:border-box!important;overflow:visible!important;
@@ -145,18 +157,18 @@ html[data-inj-page="index"][data-inj-home-tab="altro"] body #entryGate#entryGate
  color:color-mix(in srgb,var(--tile-accent,var(--accent,#d7c6a9)) 25%,var(--accent,#d7c6a9))!important;
 }
 html[data-inj-page="index"][data-inj-home-tab="altro"] body #entryGate#entryGate#entryGate
-.entry-actions.entry-flat-v44 > :is(#entryAllTransactionsButton,#entryNetworkStatusButton) > .inj-tools-art > svg{
+.entry-actions.entry-flat-v44 > :is(#entryAllTransactionsButton,#entryNetworkStatusButton,#entryCompoundPowerButton) > .inj-tools-art > svg{
  display:block!important;visibility:visible!important;opacity:1!important;
  width:100%!important;height:100%!important;
  fill:none!important;stroke:none!important;overflow:visible!important;
 }
 html[data-inj-page="index"] body #entryGate
- :is(#entryAllTransactionsButton,#entryNetworkStatusButton) > .inj-tools-art :is(.pi-panel,.pi-hair,.pi-detail,.pi-strong,.pi-led){
+ :is(#entryAllTransactionsButton,#entryNetworkStatusButton,#entryCompoundPowerButton) > .inj-tools-art :is(.pi-panel,.pi-hair,.pi-detail,.pi-strong,.pi-led){
  vector-effect:non-scaling-stroke;
 }
 @media (min-width:800px){
  html[data-inj-page="index"][data-inj-home-tab="altro"] body #entryGate#entryGate#entryGate
- .entry-actions.entry-flat-v44 > :is(#entryAllTransactionsButton,#entryNetworkStatusButton) > .inj-tools-art{
+ .entry-actions.entry-flat-v44 > :is(#entryAllTransactionsButton,#entryNetworkStatusButton,#entryCompoundPowerButton) > .inj-tools-art{
   top:50%!important;bottom:auto!important;left:auto!important;right:17px!important;
   width:77px!important;max-width:77px!important;height:49px!important;
   transform:translateY(-50%)!important;
@@ -170,7 +182,7 @@ html[data-inj-page="index"] body #entryGate
   {id:'etf',it:'ETF',en:'ETF',titleIt:'',titleEn:'',subIt:'',subEn:'',ids:[],icon:'<rect x="5" y="3.5" width="14" height="17" rx="2.7"/><path d="M9 8h6M9 11.5h4m-4 5.9 2.2-2.4 2 1.5 2.8-3.1"/>'},
   {id:'home',it:'Home',en:'Home',titleIt:'',titleEn:'',subIt:'',subEn:'',ids:['entryDashboardButton','entryLiveButton','entryTreasuryButton'],icon:'<path d="m3.5 10 8.5-6.6 8.5 6.6v9.3a1.2 1.2 0 0 1-1.2 1.2h-4.9v-6.1H9.6v6.1H4.7a1.2 1.2 0 0 1-1.2-1.2z"/>'},
   {id:'reward',it:'My Reward',en:'My Reward',titleIt:'MY REWARD',titleEn:'MY REWARD',subIt:'Staking e ricompense del wallet selezionato',subEn:'Selected wallet staking and rewards',ids:[],icon:'<circle cx="12" cy="12" r="8.5"/><path d="M15.1 9.3c-.6-.9-1.6-1.4-3-1.4-1.8 0-3 .8-3 2.1 0 2.8 6 1 6 3.7 0 1.3-1.2 2.2-3 2.2-1.5 0-2.6-.6-3.2-1.6M12 5.8v2M12 16.2v2"/>'},
-  {id:'altro',it:'Tools',en:'Tools',titleIt:'TOOLS',titleEn:'TOOLS',subIt:'Simulazioni, libertà finanziaria e altri strumenti',subEn:'Simulations, financial freedom and other tools',ids:['entryMultiChartButton','entryFuturesButton','entryAllTransactionsButton','entryNetworkStatusButton','entryValidatorsButton','entryComparisonButton','entryVisualizeWealthButton','entryFreedomButton','entryWorkspaceButton','entryConverterButton','entryCommandCenterButton'],icon:'<path d="M4 6h8m4 0h4M4 12h3m4 0h9M4 18h11m4 0h1"/><circle cx="14" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>'}
+  {id:'altro',it:'Tools',en:'Tools',titleIt:'TOOLS',titleEn:'TOOLS',subIt:'Simulazioni, libertà finanziaria e altri strumenti',subEn:'Simulations, financial freedom and other tools',ids:['entryMultiChartButton','entryFuturesButton','entryAllTransactionsButton','entryCompoundPowerButton','entryNetworkStatusButton','entryValidatorsButton','entryComparisonButton','entryVisualizeWealthButton','entryFreedomButton','entryWorkspaceButton','entryConverterButton','entryCommandCenterButton'],icon:'<path d="M4 6h8m4 0h4M4 12h3m4 0h9M4 18h11m4 0h1"/><circle cx="14" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>'}
  ];
  const originalDisplay=new WeakMap();
  const heading=document.createElement('header');
