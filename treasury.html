@@ -403,19 +403,50 @@ html[data-inj-page="treasury"] .treasury-allocation-metrics .treasury-reward-val
 html[data-inj-page="treasury"] .treasury-allocation-metrics > .treasury-metric:nth-child(4)::after {display:none!important}
 html[data-inj-page="treasury"] .treasury-allocation-metrics > .treasury-metric.treasury-metric-total {
   grid-column:1/-1!important;
-  grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)!important;
+  display:grid!important;
+  grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)!important;
   grid-template-rows:auto auto!important;
-  column-gap:12px!important;
-  row-gap:5px!important;
-  min-height:0!important;
-  border-top:1px solid var(--line)!important;
-  padding:clamp(12px,1.4vw,20px)!important;
+  align-content:center!important;
   align-items:center!important;
+  justify-items:stretch!important;
+  column-gap:clamp(10px,2vw,24px)!important;
+  row-gap:6px!important;
+  min-height:0!important;
+  box-sizing:border-box!important;
+  border-top:1px solid var(--line)!important;
+  padding-block:clamp(14px,1.7vw,22px)!important;
+  padding-inline:clamp(16px,2.4vw,28px)!important;
+  padding-left:clamp(16px,2.4vw,28px)!important;
+  padding-right:clamp(16px,2.4vw,28px)!important;
 }
-html[data-inj-page="treasury"] .treasury-allocation-metrics > .treasury-metric.treasury-metric-total > span {grid-column:1;grid-row:1;text-align:left!important}
-html[data-inj-page="treasury"] .treasury-allocation-metrics > .treasury-metric.treasury-metric-total > .treasury-total-breakdown {grid-column:1;grid-row:2;text-align:left!important;white-space:normal!important;line-height:1.35}
-html[data-inj-page="treasury"] .treasury-allocation-metrics > .treasury-metric.treasury-metric-total > strong {grid-column:2;grid-row:1;justify-self:end;text-align:right!important;font-size:clamp(.9rem,3.8vw,1.45rem)!important;white-space:normal!important;overflow-wrap:anywhere!important;overflow:visible!important;font-variant-numeric:tabular-nums}
-html[data-inj-page="treasury"] .treasury-allocation-metrics > .treasury-metric.treasury-metric-total > #treasuryAllocationTotalWorth {grid-column:2;grid-row:2;text-align:right!important}
+html[data-inj-page="treasury"] .treasury-allocation-metrics > .treasury-metric.treasury-metric-total > span {
+  grid-column:1;grid-row:1;align-self:end!important;
+  justify-self:stretch!important;text-align:left!important;
+  white-space:normal!important;overflow-wrap:anywhere!important;
+  line-height:1.2!important;margin:0!important;
+}
+html[data-inj-page="treasury"] .treasury-allocation-metrics > .treasury-metric.treasury-metric-total > .treasury-total-breakdown {
+  grid-column:1;grid-row:2;align-self:start!important;
+  justify-self:stretch!important;text-align:left!important;
+  white-space:normal!important;overflow-wrap:anywhere!important;
+  line-height:1.35!important;margin:0!important;
+}
+html[data-inj-page="treasury"] .treasury-allocation-metrics > .treasury-metric.treasury-metric-total > strong {
+  grid-column:2;grid-row:1;align-self:end!important;
+  justify-self:end!important;text-align:right!important;
+  font-size:clamp(.95rem,2.5vw,1.7rem)!important;
+  line-height:1.15!important;white-space:normal!important;
+  overflow-wrap:anywhere!important;overflow:visible!important;
+  font-variant-numeric:tabular-nums;margin:0!important;
+}
+html[data-inj-page="treasury"] .treasury-allocation-metrics > .treasury-metric.treasury-metric-total > #treasuryAllocationTotalWorth {
+  grid-column:2;grid-row:2;align-self:start!important;
+  justify-self:stretch!important;text-align:right!important;
+  line-height:1.35!important;margin:0!important;
+}
+@media (max-width:380px) {
+  html[data-inj-page="treasury"] .treasury-allocation-metrics > .treasury-metric.treasury-metric-total {padding-inline:12px!important;padding-left:12px!important;padding-right:12px!important;column-gap:8px!important}
+}
 </style>
 </head>
 <body>
