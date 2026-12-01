@@ -66,7 +66,7 @@ html[data-theme="classic-white"],html[data-theme="arctic"]{--cp-positive:#087e52
 </div>
 </section>
 <section class="panel cp-projections"><h2 class="section-title" data-it="Produzione aggiuntiva stimata" data-en="Estimated additional production">Produzione aggiuntiva stimata</h2>
-<div class="cp-extra"><div class="cp-mini"><span data-it="Compound 24h · incremento/g" data-en="24h compound · gain/day">Compound 24h · incremento/g</span><strong id="dailyCompound" data-inj-privacy-mask="value">—</strong></div><div class="cp-mini"><span data-it="Extra 30 giorni" data-en="Extra 30 days">Extra 30 giorni</span><strong id="month" data-inj-privacy-mask="value">—</strong></div><div class="cp-mini"><span data-it="Extra 365 giorni" data-en="Extra 365 days">Extra 365 giorni</span><strong id="year" data-inj-privacy-mask="value">—</strong></div></div><p class="note" data-it="Saldo liquido + reward non riscossi: il saldo può includere anche acquisti o depositi. Incremento stimato al Net APR attuale, prima delle fee. La simulazione 24h è separata e non viene sommata al totale." data-en="Liquid balance + unclaimed rewards: balance may also include purchases or deposits. Estimated gain at current net APR, before fees. The 24h simulation is separate and not added to the total.">Saldo liquido + reward non riscossi: il saldo può includere anche acquisti o depositi. Incremento stimato al Net APR attuale, prima delle fee. La simulazione 24h è separata e non viene sommata al totale.</p></section>
+<div class="cp-extra"><div class="cp-mini"><span data-it="Compound 24h · incremento/g" data-en="24h compound · gain/day">Compound 24h · incremento/g</span><strong id="dailyCompound" data-inj-privacy-mask="value">—</strong></div><div class="cp-mini"><span data-it="Extra 30 giorni" data-en="Extra 30 days">Extra 30 giorni</span><strong id="month" data-inj-privacy-mask="value">—</strong></div><div class="cp-mini"><span data-it="Extra 365 giorni" data-en="Extra 365 days">Extra 365 giorni</span><strong id="year" data-inj-privacy-mask="value">—</strong></div></div><p class="note" data-it="Stesso ritmo produttivo della Dashboard. Stima prima delle fee; il saldo liquido può includere acquisti." data-en="Same production rate as Dashboard. Before fees; liquid INJ may include purchases.">Stesso ritmo produttivo della Dashboard. Stima prima delle fee; il saldo liquido può includere acquisti.</p></section>
 <section class="panel"><h2 class="section-title" data-it="Compound History · potenza cumulativa" data-en="Compound History · cumulative power">Compound History · potenza cumulativa</h2><div class="grid"><div class="metric"><span data-it="Ultimo compound associato" data-en="Last matched compound">Ultimo compound associato</span><strong id="last" data-inj-privacy-mask="value">—</strong></div><div class="metric"><span data-it="Ultimo power gain / giorno" data-en="Last power gain / day">Ultimo power gain / giorno</span><strong id="lastGain" data-inj-privacy-mask="value">—</strong></div><div class="metric"><span data-it="Reward reinvestiti associati" data-en="Matched reinvested rewards">Reward reinvestiti associati</span><strong id="sum" data-inj-privacy-mask="value">—</strong></div><div class="metric"><span data-it="Potenza cumulativa / giorno" data-en="Cumulative power / day">Potenza cumulativa / giorno</span><strong id="cumulative" data-inj-privacy-mask="value">—</strong></div></div><svg id="chart" class="chart" viewBox="0 0 360 176" role="img" aria-label="Cumulative estimated daily gain" data-inj-privacy-mask="graphic"></svg><p class="note" data-it="Incremento teorico al Net APR attuale dei compound rilevati, non una serie storica di APR o capitale ancora delegato. Claim + delega nella stessa transazione e corrispondenze stimate entro 30 minuti; non si può dimostrare la provenienza dei fondi. Versamenti non associati esclusi." data-en="Theoretical gain at current net APR for matched compounds, not historical APR or retained stake. Claim + delegate in one transaction and inferred matches within 30 minutes; funding provenance cannot be proven. Unmatched deposits excluded.">Incremento teorico al Net APR attuale dei compound rilevati, non una serie storica di APR o capitale ancora delegato. Claim + delega nella stessa transazione e corrispondenze stimate entro 30 minuti; non si può dimostrare la provenienza dei fondi. Versamenti non associati esclusi.</p><p id="historyStatus" class="caption" role="status">—</p><p id="historyRange" class="caption">—</p><div id="history"></div><p id="empty" class="caption">—</p><button id="more" data-it="Carica storico precedente" data-en="Load older history">Carica storico precedente</button></section>
 <p class="note" data-it="Sola lettura · nessuna firma richiesta" data-en="Read only · no signature required">Sola lettura · nessuna firma richiesta</p></main>
 <script src="./staking-apr-source.js?v=20261124-netapr2"></script><script>
@@ -121,12 +121,53 @@ async function liquidBalance(addr,signal){
 }
 const units=n=>typeof n==='bigint'?Number(n)/1e18:NaN;
 function value(n){return Number.isFinite(n)?fmt(n)+' INJ':'—'}
+const PRODUCTION_DAY=86400000,PRODUCTION_HOUR=3600000,PRODUCTION_MAX_GAP=600000;
+function summarizeProduction(row, now) {
+  let covered=0, gain=0, rateCovered=0, rateGain=0, last=0;
+  const key=row.anchor?.key;
+  for (const i of row.intervals) {
+    if (!Number.isFinite(i.start)||!Number.isFinite(i.end)||!Number.isFinite(i.gain)||
+        i.start<now-PRODUCTION_DAY||i.end>now||i.end<=i.start||
+        i.end-i.start>PRODUCTION_MAX_GAP||i.gain<0) continue;
+    covered+=i.end-i.start; gain+=i.gain;
+    if (key && i.key===key) {
+      rateCovered+=i.end-i.start; rateGain+=i.gain; last=Math.max(last,i.end);
+    }
+  }
+  const daily=rateCovered>=30*60000 && now-last<=PRODUCTION_MAX_GAP &&
+    row.anchor && now-row.anchor.at<=PRODUCTION_MAX_GAP ? rateGain*PRODUCTION_DAY/rateCovered : null;
+  return { covered, gain, rateCovered, daily };
+}
+// Blend the observed time-weighted rate with the independent APR estimate.
+ // A three-hour prior prevents short observations from dominating the estimate;
+ // its weight vanishes as the verified window approaches a full day.
+function calibratedProduction(observed, aprDaily) {
+  const hasApr=Number.isFinite(aprDaily)&&aprDaily>0;
+  const hasObserved=Number.isFinite(observed.daily)&&observed.daily>=0;
+  if (!hasObserved) return {daily:hasApr?aprDaily:0,weight:0,active:hasApr};
+  if (!hasApr) return {daily:observed.daily,weight:1,active:true};
+  const covered=Math.min(PRODUCTION_DAY,Math.max(0,observed.rateCovered));
+  const prior=3*PRODUCTION_HOUR*(1-covered/PRODUCTION_DAY);
+  const weight=covered/(covered+prior);
+  return {daily:observed.daily*weight+aprDaily*(1-weight),weight,active:true};
+}
+
+function productionForWallet(staked,apr){
+  try{if(parent!==window&&parent.location.origin===location.origin){const live=parent.INJ_DASHBOARD_PRODUCTION?.(wallet);if(live&&Number.isFinite(live.daily)&&live.staked>0)return live}}catch(_){}
+  let row={anchor:null,intervals:[]};
+  try{const saved=JSON.parse(localStorage.getItem('inj_production_v1:'+wallet)||'null');if(saved&&Array.isArray(saved.intervals))row=saved}catch(_){}
+  const fingerprint=(rate?.validators||[]).map(v=>v.operator+':'+Number(v.amount).toFixed(8)).sort().join('|');
+  if(row.anchor?.key!==fingerprint)row={anchor:null,intervals:[]};
+  const estimate=staked>0&&apr>0?staked*apr/100/365:NaN;
+  const result=calibratedProduction(summarizeProduction(row,Date.now()),estimate);
+  return {daily:result.active&&staked>0?result.daily:NaN,staked,apr,weight:result.weight};
+}
 function renderLive(){
  const apr=rate?.apr!=null&&Number.isFinite(Number(rate.apr))?Number(rate.apr):NaN;
- const staked=rate&&Number.isFinite(rate.staked)?rate.staked:NaN,r=apr/100/365,daily=staked*r;
+ const chainStaked=rate&&Number.isFinite(rate.staked)?rate.staked:NaN, production=productionForWallet(chainStaked,apr), staked=production.staked,daily=production.daily,r=staked>0&&Number.isFinite(daily)?daily/staked:NaN;
  const total=reward!==null&&available!==null?reward+available:NaN;
  const gain=total*r,after=daily+gain;
- t('staked',value(staked));t('apr',Number.isFinite(apr)?fmt(apr,3)+'%':'—');
+ t('staked',value(staked));t('apr',Number.isFinite(production.apr)?fmt(production.apr,3)+'%':'—');
  t('daily',Number.isFinite(daily)?fmt(daily,8):'—');t('reward',value(reward===null?NaN:reward));t('available',value(available===null?NaN:available));t('reinvestable',value(total));
  t('after',Number.isFinite(after)?fmt(after,8):'—');
  t('gain',Number.isFinite(gain)?signed(gain):'—');t('pct',Number.isFinite(total)&&staked>0&&Number.isFinite(r)&&r>0?signed(total/staked*100,5)+'%':'—');
@@ -426,14 +467,15 @@ function continueHistory(){autoUntil=Math.max(autoUntil,page+AUTO_PAGES);void hi
 function switchWallet(addr){
  revision++;clearTimeout(historyTimer);controller?.abort();liveController?.abort();wallet=addr;rate=null;reward=null;available=null;page=0;more=true;busy=false;liveBusy=false;ledger=[];seen=new Set();errors=0;scanned=0;oldest=Infinity;latest=-Infinity;autoUntil=AUTO_PAGES;historyError=false;verified=addr?loadVerified(addr):new Map();renderLive();if(addr){void live(true);void history()}
 }
-function back(){try{sessionStorage.setItem('inj_node_return_tools','1')}catch(_){}if(window.parent!==window){window.parent.postMessage({type:'injnode:section:tools'},location.origin);return}location.replace('./index.html?tab=tools')}
+function back(){if(window.parent!==window){window.parent.postMessage({type:'injnode:section:tools'},location.origin);return}try{sessionStorage.setItem('inj_node_return_tools','1');const ref=new URL(document.referrer);if(ref.origin===location.origin&&(ref.pathname.endsWith('/')||ref.pathname.endsWith('/index.html'))&&history.length>1){history.back();return}}catch(_){}location.replace('./index.html?tab=tools')}
 for(const el of document.querySelectorAll('[data-it][data-en]'))el.textContent=en?el.dataset.en:el.dataset.it;
 $('back').onclick=back;$('wallet').onchange=e=>switchWallet(e.target.value);$('more').onclick=continueHistory;$('refresh').onclick=()=>switchWallet(wallet);
 switchWallet(setupWallets());
 window.addEventListener('storage',e=>{if(e.key==='inj_monitor_wallets_v1'||e.key==='inj_monitor_address'){const next=setupWallets(e.key==='inj_monitor_address'?read('inj_monitor_address'):wallet);if(next!==wallet)switchWallet(next)}if(e.key==='inj_monitor_privacy')document.documentElement.dataset.injPrivacy=e.newValue==='1'?'on':'off'});
 window.addEventListener('pageshow',()=>{const next=setupWallets(wallet);if(next!==wallet)switchWallet(next);else if(!document.hidden)void live(false)});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){void live(false);scheduleHistory()}});
-setInterval(()=>{if(!document.hidden&&navigator.onLine)void live(false)},60000);
+setInterval(()=>{if(!document.hidden&&navigator.onLine)void live(false)},15000);
+setInterval(()=>{if(!document.hidden&&wallet&&!liveBusy)renderLive()},5000);
 if('serviceWorker' in navigator)navigator.serviceWorker.getRegistration().then(r=>r?.update()).catch(()=>{});
 })();
 </script></body></html>
