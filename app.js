@@ -7594,6 +7594,13 @@ function renderRewardClaimLadder(dailyReward) {
   }
 }
 
+window.INJ_DASHBOARD_PRODUCTION = function(address) {
+  if (!address || address !== state.address || !(state.staked>0)) return null;
+  const observed=observedProduction(address);
+  const aprDaily=state.personalApr>0?state.staked*state.personalApr/100/365:NaN;
+  const result=calibratedProduction(observed,aprDaily);
+  return result.active?{daily:result.daily,staked:state.staked,apr:state.personalApr,weight:result.weight}:null;
+};
 function renderRewardTracker() {
   const simulationPrice = Math.max(0, number(state.rewardSimulationPrice));
   const simulationActive = simulationPrice > 0;
