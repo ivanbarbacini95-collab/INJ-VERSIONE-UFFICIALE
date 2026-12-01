@@ -2073,6 +2073,9 @@ function render() {
   setLiveValue('treasuryAvailable',treasuryInj(available,4),available,true);setLiveValue('treasuryAvailableWorth',state.price>0?money(available*state.price,2):'—',state.price>0?available*state.price:NaN,true);
   setLiveValue('treasuryStaked',treasuryInj(staked,4),staked,true);setLiveValue('treasuryStakedWorth',state.price>0?money(staked*state.price,2):'—',state.price>0?staked*state.price:NaN,true);
   setLiveValue('treasuryStakeRatio',`${stakedPct.toFixed(2)}%`,stakedPct,true);setLiveValue('treasuryStakedPct',`${stakedPct.toFixed(2)}%`,stakedPct,true);setLiveValue('treasuryAvailablePct',`${availablePct.toFixed(2)}%`,availablePct,true);setLiveValue('treasuryRewardsPct',`${rewardsPct.toFixed(2)}%`,rewardsPct,true);
+  // Allocation total uses the same aggregated on-chain snapshot as TOTAL MANAGED.
+  setLiveValue('treasuryAllocationTotal',treasuryInj(total,4),total,true);
+  setLiveValue('treasuryAllocationTotalWorth',state.price>0?money(worth,2):'—',state.price>0?worth:NaN,true);
   renderAllocationPie(staked,available,rewards,total,allocation);
   renderWalletOwnership();
   setLiveValue('treasuryApr',Number.isFinite(apr)?`APR NETTO ${state.aprCached||state.aprEstimated||Date.now()-state.aprUpdatedAt>=5*60000?'≈ ':''}${apr.toFixed(3)}%`:'APR NETTO —',apr,true);
