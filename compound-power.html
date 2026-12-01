@@ -1,0 +1,331 @@
+<!doctype html><html lang="it" data-theme="obsidian" data-inj-page="compound-power"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#060b11"><title>Compound Power · INJ Node</title>
+<script>try{const r=document.documentElement;r.dataset.theme=localStorage.getItem('inj_monitor_theme')||'obsidian';r.lang=localStorage.getItem('inj_node_language_v1')==='en'?'en':'it';r.dataset.injPrivacy=localStorage.getItem('inj_monitor_privacy')==='1'?'on':'off';r.dataset.injFont=localStorage.getItem('inj_node_font_v1')==='slim'?'slim':'bold';r.dataset.injThemeMotion='static'}catch(_){}</script>
+<link rel="stylesheet" href="./inj-privacy-global-20261114.css?v=20261114a"><link rel="stylesheet" href="./inj-geist-unified-20261112.css?v=geist-final1">
+<style>:root{--bg:#060b11;--panel:#101a25;--raised:#142330;--border:rgba(126,180,215,.19);--fg:#edf5fb;--muted:#96a9b8;--accent:#56c5eb;--up:#32d6a0;--down:#ff7480;--shadow:0 14px 42px rgba(0,0,0,.22);color-scheme:dark}
+html[data-theme="orbit"]{--bg:#080b1a;--panel:#13152a;--raised:#1c1b39;--border:rgba(162,150,247,.2);--accent:#a79cff}
+html[data-theme="classic-black"]{--bg:#030304;--panel:#0c0d10;--raised:#16171c;--border:rgba(255,255,255,.14);--accent:#f4f4f5}
+html[data-theme="classic-white"]{--bg:#fff;--panel:#f7f8fa;--raised:#eceff3;--border:rgba(13,31,51,.13);--fg:#101b2a;--muted:#667487;--accent:#365bd6;--shadow:0 12px 30px rgba(0,20,50,.07);color-scheme:light}
+html[data-theme="arctic"]{--bg:#f1f7fa;--panel:#fff;--raised:#eaf3f7;--border:rgba(0,61,99,.14);--fg:#123447;--muted:#5b7a89;--accent:#057ba3;--shadow:0 12px 30px rgba(0,36,69,.07);color-scheme:light}
+
+html[data-theme="carbon-gold"]{--bg:#0a0c0e;--panel:#15171c;--raised:#1b1e22;--border:rgba(211,192,145,.23);--fg:#f0e9db;--muted:#b7aa91;--accent:#d9bd7a}
+*{box-sizing:border-box}html{background:var(--bg);color:var(--fg)}body{margin:0;padding:env(safe-area-inset-top) max(16px,env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));font:500 14px/1.45 var(--inj-chosen-face,system-ui,sans-serif);background:var(--bg);color:var(--fg)}main{max-width:1080px;margin:auto}.top{display:flex;align-items:center;gap:12px;padding:18px 0}.top h1{font-size:clamp(22px,4vw,32px);letter-spacing:-.04em;margin:0}.eyebrow{font-size:10px;color:var(--accent);letter-spacing:.15em;font-weight:700}.panel{padding:18px;border:1px solid var(--border);border-radius:20px;background:var(--panel);margin-bottom:12px}button,select{font:inherit;color:var(--fg);background:var(--raised);border:1px solid var(--border);border-radius:12px;padding:11px 14px;cursor:pointer}button:disabled{opacity:.5;cursor:default}#refresh{margin-left:auto}select{width:100%;margin-top:7px}.caption,.metric span,.history-row small{color:var(--muted);font-size:12px}.caption{margin:6px 0 0}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.metric{border:1px solid var(--border);background:var(--raised);padding:14px;border-radius:13px;min-width:0}.metric span{display:block;text-transform:uppercase;letter-spacing:.04em;font-size:10px}.metric strong{display:block;font-size:clamp(16px,2.4vw,24px);font-weight:650;margin-top:8px;line-height:1.2;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.hero{padding:22px;text-align:center;border-color:var(--accent)}.hero strong{font-size:clamp(25px,5vw,42px);display:block;color:var(--accent);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.hero .caption{margin:7px 0}.section-title{font-size:17px;margin:0 0 12px}.history-row{display:flex;justify-content:space-between;align-items:center;gap:14px;border-bottom:1px solid var(--border);padding:13px 0}.history-row small{display:block}.right{text-align:right;min-width:0;overflow-wrap:anywhere}.history-row strong{font-variant-numeric:tabular-nums}.chart{width:100%;height:auto;max-height:260px;color:var(--muted)}#more{width:100%;margin-top:10px}.note{font-size:12px;color:var(--muted);line-height:1.5}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:680px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.metric{padding:12px}.panel{padding:14px}.top{gap:8px}.top button{padding:10px}.history-row{font-size:12px}}@media(max-width:340px){.two{grid-template-columns:1fr}}
+</style></head><body><main>
+<header class="top"><button id="back" aria-label="Tools">←</button><div><div class="eyebrow">INJ NODE / TOOLS</div><h1>Compound Power</h1></div><button id="refresh" aria-label="Refresh">↻</button></header>
+<section class="panel"><label for="wallet" class="caption" data-it="Wallet selezionato" data-en="Selected wallet">Wallet selezionato</label><select id="wallet" data-inj-privacy-mask="input"></select><p class="caption" id="liveStatus">—</p></section>
+<section class="panel hero"><div class="eyebrow" data-it="POWER GAIN · PROSSIMO COMPOUND" data-en="POWER GAIN · NEXT COMPOUND">POWER GAIN · PROSSIMO COMPOUND</div><strong id="gain" data-inj-privacy-mask="value">—</strong><p class="caption" data-it="INJ al giorno in più reinvestendo tutti i reward maturati" data-en="Extra INJ per day if all accrued rewards are reinvested">INJ al giorno in più reinvestendo tutti i reward maturati</p><div id="pct" data-inj-privacy-mask="value">—</div></section>
+<section class="panel"><h2 class="section-title" data-it="Potenza produttiva" data-en="Production power">Potenza produttiva</h2><div class="grid"><div class="metric"><span data-it="INJ in staking" data-en="Staked INJ">INJ in staking</span><strong id="staked" data-inj-privacy-mask="value">—</strong></div><div class="metric"><span data-it="Net APR" data-en="Net APR">Net APR</span><strong id="apr" data-inj-privacy-mask="value">—</strong></div><div class="metric"><span data-it="Reward maturati" data-en="Accrued rewards">Reward maturati</span><strong id="reward" data-inj-privacy-mask="value">—</strong></div><div class="metric"><span data-it="Prima · INJ/giorno" data-en="Before · INJ/day">Prima · INJ/giorno</span><strong id="daily" data-inj-privacy-mask="value">—</strong></div><div class="metric"><span data-it="Dopo · INJ/giorno" data-en="After · INJ/day">Dopo · INJ/giorno</span><strong id="after" data-inj-privacy-mask="value">—</strong></div><div class="metric"><span data-it="Compound 24h · incremento/g" data-en="24h compound · gain/day">Compound 24h · incremento/g</span><strong id="dailyCompound" data-inj-privacy-mask="value">—</strong></div><div class="metric"><span data-it="Extra 30 giorni" data-en="Extra 30 days">Extra 30 giorni</span><strong id="month" data-inj-privacy-mask="value">—</strong></div><div class="metric"><span data-it="Extra 365 giorni" data-en="Extra 365 days">Extra 365 giorni</span><strong id="year" data-inj-privacy-mask="value">—</strong></div></div><p class="note" data-it="Stima a APR netto costante, senza fee né ulteriori compound; la simulazione 24h usa la produzione giornaliera stimata." data-en="Estimate at constant net APR, excluding fees and further compounds; the 24h simulation uses estimated daily production.">Stima a APR netto costante, senza fee né ulteriori compound; la simulazione 24h usa la produzione giornaliera stimata.</p></section>
+<section class="panel"><h2 class="section-title" data-it="Compound History · potenza cumulativa" data-en="Compound History · cumulative power">Compound History · potenza cumulativa</h2><div class="grid"><div class="metric"><span data-it="Ultimo compound associato" data-en="Last matched compound">Ultimo compound associato</span><strong id="last" data-inj-privacy-mask="value">—</strong></div><div class="metric"><span data-it="Ultimo power gain / giorno" data-en="Last power gain / day">Ultimo power gain / giorno</span><strong id="lastGain" data-inj-privacy-mask="value">—</strong></div><div class="metric"><span data-it="Reward reinvestiti associati" data-en="Matched reinvested rewards">Reward reinvestiti associati</span><strong id="sum" data-inj-privacy-mask="value">—</strong></div><div class="metric"><span data-it="Potenza cumulativa / giorno" data-en="Cumulative power / day">Potenza cumulativa / giorno</span><strong id="cumulative" data-inj-privacy-mask="value">—</strong></div></div><svg id="chart" class="chart" viewBox="0 0 360 176" role="img" aria-label="Cumulative estimated daily gain" data-inj-privacy-mask="graphic"></svg><p class="note" data-it="Incremento teorico al Net APR attuale dei compound rilevati, non una serie storica di APR o capitale ancora delegato. Claim + delega nella stessa transazione e corrispondenze stimate entro 30 minuti; non si può dimostrare la provenienza dei fondi. Versamenti non associati esclusi." data-en="Theoretical gain at current net APR for matched compounds, not historical APR or retained stake. Claim + delegate in one transaction and inferred matches within 30 minutes; funding provenance cannot be proven. Unmatched deposits excluded.">Incremento teorico al Net APR attuale dei compound rilevati, non una serie storica di APR o capitale ancora delegato. Claim + delega nella stessa transazione e corrispondenze stimate entro 30 minuti; non si può dimostrare la provenienza dei fondi. Versamenti non associati esclusi.</p><p id="historyStatus" class="caption" role="status">—</p><div id="history"></div><p id="empty" class="caption">—</p><button id="more" data-it="Analizza altre transazioni" data-en="Scan more transactions">Analizza altre transazioni</button></section>
+<p class="note" data-it="Sola lettura · nessuna firma richiesta" data-en="Read only · no signature required">Sola lettura · nessuna firma richiesta</p></main>
+<script src="./staking-apr-source.js?v=20261124-netapr2"></script><script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const en=document.documentElement.lang==='en',tr=(it,english)=>en?english:it;
+const fmt=(n,d=4)=>Number.isFinite(n)?n.toLocaleString(en?'en-US':'it-IT',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+const signed=(n,d=8)=>Number.isFinite(n)?'+'+fmt(n,d):'—';
+const addressPattern=/^inj1[0-9a-z]{38,60}$/i;
+const bases=['https://sentry.lcd.injective.network','https://lcd.injective.network','https://1rpc.io/inj-lcd'];
+const explorer='https://sentry.exchange.grpc-web.injective.network/api/explorer/v1/accountTxs/';
+let wallet='', revision=0, rate=null, reward=null, page=0, more=true, busy=false, ledger=[], seen=new Set(), errors=0, scanned=0, controller=null, liveController=null, liveBusy=false;
+const t=(id,value)=>{$(id).textContent=value};
+function read(key){try{return localStorage.getItem(key)}catch(_){return null}}
+function setupWallets(preferred){
+ let rows=[];try{rows=JSON.parse(read('inj_monitor_wallets_v1')||'[]')}catch(_){}
+ if(!Array.isArray(rows))rows=[];
+ const active=String(read('inj_monitor_address')||'').trim().toLowerCase();
+ if(addressPattern.test(active)&&!rows.some(r=>String(r?.address||'').toLowerCase()===active))rows.push({address:active,label:tr('Wallet attivo','Active wallet')});
+ const unique=new Set(),select=$('wallet');select.replaceChildren();
+ for(const r of rows){const addr=String(r?.address||'').trim().toLowerCase();if(!addressPattern.test(addr)||unique.has(addr))continue;unique.add(addr);const o=document.createElement('option');o.value=addr;o.textContent=String(r.label||'Wallet '+unique.size).slice(0,60);select.append(o)}
+ const chosen=[preferred,active,...unique].find(x=>unique.has(x))||'';
+ select.disabled=!chosen;if(chosen)select.value=chosen;else{const o=document.createElement('option');o.textContent=tr('Nessun wallet salvato','No saved wallets');select.append(o)}
+ return chosen;
+}
+async function request(url,signal){
+ const c=new AbortController(),abort=()=>c.abort();if(signal?.aborted)throw Error('Cancelled');signal?.addEventListener('abort',abort,{once:true});
+ const timer=setTimeout(abort,8000);try{const r=await fetch(url,{signal:c.signal,cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);return await r.json()}finally{clearTimeout(timer);signal?.removeEventListener('abort',abort)}
+}
+function lcd(path,signal,validate){return Promise.any(bases.map(async b=>{const d=await request(b+path,signal);if(!validate(d))throw Error('Incomplete chain response');return d}))}
+const units=n=>typeof n==='bigint'?Number(n)/1e18:NaN;
+function value(n){return Number.isFinite(n)?fmt(n)+' INJ':'—'}
+function renderLive(){
+ const apr=rate?.apr!=null&&Number.isFinite(Number(rate.apr))?Number(rate.apr):NaN;
+ const staked=rate&&Number.isFinite(rate.staked)?rate.staked:NaN,r=apr/100/365,daily=staked*r;
+ const gain=reward*r,after=daily+gain;
+ t('staked',value(staked));t('apr',Number.isFinite(apr)?fmt(apr,3)+'%':'—');
+ t('daily',Number.isFinite(daily)?fmt(daily,8)+' INJ':'—');t('reward',value(reward===null?NaN:reward));
+ t('after',reward===null?'—':Number.isFinite(after)?fmt(after,8)+' INJ':'—');
+ t('gain',reward===null?'—':signed(gain)+' INJ');t('pct',reward!==null&&staked>0?signed(reward/staked*100,5)+'%':'—');
+ t('month',reward===null?'—':signed(gain*30,6)+' INJ');t('year',reward===null?'—':signed(gain*365,6)+' INJ');
+ t('dailyCompound',Number.isFinite(daily)?signed(daily*r)+' INJ':'—');
+ t('liveStatus',rate?((rate.stale?tr('APR in cache','Cached APR'):tr('APR personale','Personal APR'))+' · '+(reward===null?tr('Reward non disponibili','Rewards unavailable'):tr('Reward on-chain','On-chain rewards'))):tr('APR non disponibile','APR unavailable'));
+ renderHistory();
+}
+async function live(force=false){
+ if(!wallet||liveBusy)return;liveBusy=true;const run=revision,addr=wallet;liveController?.abort();const c=new AbortController();liveController=c;
+ const results=await Promise.allSettled([window.INJ_STAKING_APR.wallet(addr,force),lcd('/cosmos/distribution/v1beta1/delegators/'+addr+'/rewards',c.signal,d=>Array.isArray(d?.total))]);
+ if(run!==revision)return;liveBusy=false;
+ rate=results[0].status==='fulfilled'?results[0].value:null;
+ reward=results[1].status==='fulfilled'?results[1].value.total.filter(x=>x.denom==='inj').reduce((n,x)=>n+Number(x.amount)/1e18,0):null;
+ if(reward!==null&&(!Number.isFinite(reward)||reward<0))reward=null;renderLive();
+}
+function decodeMaybeBase64(value){
+ if(typeof value!=='string'||!value||!(/^[a-zA-Z0-9+/]+={0,2}$/.test(value))||value.length%4!==0)return value;
+ try{
+  var text=atob(value);
+  if(text&&/^[\x20-\x7e]+$/.test(text))return text;
+ }catch(_){}
+ return value;
+}
+function bytesFromBase64(value){
+ if(value instanceof Uint8Array)return value;
+ if(Array.isArray(value)&&value.every(function(v){return Number.isInteger(v)&&v>=0&&v<=255;}))return Uint8Array.from(value);
+ if(typeof value!=='string'||!value)return null;
+ try{var b=atob(value.replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(b,function(c){return c.charCodeAt(0);});}catch(_){return null;}
+}
+function protoFields(bytes){
+ if(!bytes||bytes.length>8000000)throw Error('Invalid protobuf');
+ var pos=0,out=[];
+ function vint(){var n=0,m=1;for(var i=0;i<10&&pos<bytes.length;i++){var b=bytes[pos++];n+=(b&127)*m;if(!(b&128))return n;m*=128;}throw Error('Invalid varint');}
+ while(pos<bytes.length){
+  var tag=vint(),id=Math.floor(tag/8),wire=tag%8;
+  if(!id)throw Error('Invalid field');
+  if(wire===2){var len=vint();if(!Number.isSafeInteger(len)||len<0||pos+len>bytes.length)throw Error('Invalid length');out.push([id,bytes.subarray(pos,pos+len)]);pos+=len;}
+  else if(wire===0){vint();}
+  else if(wire===1||wire===5){pos+=wire===1?8:4;if(pos>bytes.length)throw Error('Invalid fixed field');}
+  else throw Error('Unknown wire type');
+ }
+ return out;
+}
+function protoFirst(fields,id){var f=fields.find(function(v){return v[0]===id;});return f?f[1]:null;}
+function protoText(fields,id){var b=protoFirst(fields,id);return b?new TextDecoder().decode(b):'';}
+function decodeStakingValue(type,bytes){
+ if(!/Msg(?:Delegate|CancelUnbondingDelegation|WithdrawDelegatorReward)$/.test(type))return {};
+ var fields=protoFields(bytes),owner=protoText(fields,1),validator=protoText(fields,2);
+ if(/Msg(?:Delegate|CancelUnbondingDelegation)$/.test(type)){
+  var coin=protoFields(protoFirst(fields,3));
+  return {delegator_address:owner,validator_address:validator,amount:{denom:protoText(coin,1),amount:protoText(coin,2)}};
+ }
+ if(/MsgWithdrawDelegatorReward$/.test(type))return {delegator_address:owner,validator_address:validator};
+ return {};
+}
+function decodeAny(bytes,depth){
+ if(depth>5)throw Error('Nested messages too deep');
+ var fields=protoFields(bytes),type=protoText(fields,1),value=protoFirst(fields,2);
+ if(!type||!value)throw Error('Invalid Any');
+ if(/MsgExec$/.test(type))return protoFields(value).filter(function(v){return v[0]===2;}).flatMap(function(v){return decodeAny(v[1],depth+1);});
+ return [Object.assign({'@type':type},decodeStakingValue(type,value))];
+}
+function decodeRawTx(value){
+ var bytes=bytesFromBase64(value);if(!bytes)return [];
+ var body=protoFirst(protoFields(bytes),1);
+ return protoFields(body).filter(function(v){return v[0]===1;}).flatMap(function(v){return decodeAny(v[1],0);});
+}
+function unpackMessage(m){
+ if(typeof m==='string')return {'@type':m};
+ if(!m||typeof m!=='object')return {};
+ var v=m.value!=null?m.value:m.message;
+ var type=m['@type']||m.type||m.typeUrl||m.type_url||'';
+ if(typeof v==='string'||Array.isArray(v)){var raw=v;try{v=JSON.parse(v);}catch(_){try{v=JSON.parse(atob(v));}catch(_){try{v=decodeStakingValue(type,bytesFromBase64(raw));}catch(_){v=null;}}}}
+ return Object.assign({},m,v&&typeof v==='object'&&!Array.isArray(v)?v:{},
+  {'@type':m['@type']||m.type||m.typeUrl||m.type_url||(v&&(v['@type']||v.type))||''});
+}
+function expandMessages(messages,depth){
+ if(depth>5||!Array.isArray(messages))return [];
+ return messages.flatMap(function(raw){var m=unpackMessage(raw);return /MsgExec$/.test(m['@type'])&&Array.isArray(m.msgs||m.messages)?expandMessages(m.msgs||m.messages,depth+1):[m];});
+}
+function getMessageList(tx){return expandMessages(tx&&tx.body&&tx.body.messages,0);}
+function attrs(event){
+ var out={};var values=event&&event.attributes||[];
+ if(Array.isArray(values))values.forEach(function(a){
+  if(a&&a.key!=null)out[String(decodeMaybeBase64(a.key))]=String(decodeMaybeBase64(a.value||''));
+ });
+ else if(values&&typeof values==='object')Object.keys(values).forEach(function(k){
+  out[String(decodeMaybeBase64(k))]=String(decodeMaybeBase64(values[k]||''));
+ });
+ return out;
+}
+function amountParts(v){
+ var raw=Array.isArray(v)?v:[v];
+ var output=[];
+ raw.forEach(function(value){
+  String(value||'').split(',').forEach(function(part){
+   var m=part.trim().match(/^([0-9]+(?:\.[0-9]+)?)([^,\s]+)$/);
+   if(!m)return;
+   var denom=m[2],n=Number(m[1]),symbol=denom==='inj'?'INJ':(denom==='peggy0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48'?'USDC':denom);
+   if(denom==='inj')n=n/1e18;
+   if(denom==='usdc'||denom==='uusdc') {n=n/1e6;symbol='USDC';}
+   output.push({n:n,symbol:symbol});
+  });
+ });
+ return output;
+}
+function nativeInjAtoms(raw){
+ // Injective uses 18 decimal places for native INJ. Keep amounts exact in atomic units.
+ var parts=Array.isArray(raw)?raw:[raw],total=0n,found=false;
+ function ingest(value){
+  if(value==null)return;
+  if(Array.isArray(value)){value.forEach(ingest);return;}
+  if(typeof value==='object'){
+   if(value.amount!==undefined&&String(value.denom||'').toLowerCase()==='inj'){
+    var num=String(value.amount);
+    if((typeof value.amount!=='number'||Number.isSafeInteger(value.amount))&&/^\d+$/.test(num)){total+=BigInt(num);found=true;}
+   }else if(value.amount!==undefined)ingest(value.amount);
+   return;
+  }
+  String(value).split(',').forEach(function(piece){
+   var match=piece.trim().match(/^(\d+)inj$/i);
+   if(match){total+=BigInt(match[1]);found=true;}
+  });
+ }
+ parts.forEach(ingest);
+ return found?total:null;
+}
+function formatNativeInj(atoms){
+ if(atoms===null||atoms===undefined)return '';
+ var n=typeof atoms==='bigint'?atoms:BigInt(atoms),whole=n/1000000000000000000n;
+ var fraction=(n%1000000000000000000n).toString().padStart(18,'0').replace(/0+$/,'');
+ var integer=whole.toString().replace(/\B(?=(\d{3})+(?!\d))/g,en?',':'.');
+ return integer+(fraction?(en?'.':',')+fraction:'')+' INJ';
+}
+function parseIndexedMessages(row){
+ var raw=row.messages||(row.body&&row.body.messages), types=row.tx_msg_types||row.txMsgTypes||'';
+ function decode(value){
+  if(Array.isArray(value)){if(value.length&&value.every(function(v){return Number.isInteger(v)&&v>=0&&v<=255;})){try{return decode(new TextDecoder().decode(Uint8Array.from(value)));}catch(_){return [];}}return value;}
+  if(value&&typeof value==='object')return Array.isArray(value.messages)?value.messages:[value];
+  if(typeof value!=='string'||!value)return [];
+  try{var parsed=JSON.parse(value);if(Array.isArray(parsed))return parsed;if(Array.isArray(parsed.messages))return parsed.messages;if(parsed&&typeof parsed==='object')return [parsed];if(typeof parsed==='string'&&parsed!==value)return decode(parsed);}catch(_){}
+  try{var b=atob(value);var parsed2=JSON.parse(b);if(Array.isArray(parsed2))return parsed2;if(Array.isArray(parsed2.messages))return parsed2.messages;if(parsed2&&typeof parsed2==='object')return [parsed2];}catch(_){}
+  return [];
+ }
+ var messages=decode(raw);
+ if(messages.length)return expandMessages(messages,0);
+ var typeNames=decode(types);
+ if(!typeNames.length&&typeof types==='string'){
+  var value=types;
+  try{value=atob(types);}catch(_){}
+  typeNames=value.split(/[,; ]+/).filter(function(v){return v.indexOf('Msg')>=0||v.indexOf('/')>=0;});
+ }
+ if(!typeNames.length&&row.tx_type)typeNames=[row.tx_type];
+ return typeNames.map(function(v){return {'@type':typeof v==='string'?v:(v['@type']||v.type||'')};});
+}
+
+function inspect(d,addr,ordinal){
+ const response=d.tx_response||d.txResponse,tx=d.tx;
+ if(!response||!tx||response.code==null&&response.txhash==null)return null;
+ if(Number(response.code||0)!==0)return {kind:'barrier',ordinal};
+ const raw=tx.body?.messages||[];const messages=getMessageList(tx);
+ if(!messages.length)return {kind:'unknown',ordinal};
+ const owned=m=>String(m.delegator_address||m.delegatorAddress||'').toLowerCase()===addr;
+ const type=m=>String(m['@type']||m.type||'');
+ const claims=messages.filter(m=>/MsgWithdrawDelegatorReward$/.test(type(m))&&owned(m));
+ const delegates=messages.filter(m=>/MsgDelegate$/.test(type(m))&&owned(m));
+ if(!claims.length&&!delegates.length)return {kind:'barrier',ordinal};
+ if(messages.some(m=>!owned(m)||!(/MsgWithdrawDelegatorReward$|MsgDelegate$/.test(type(m)))))return {kind:'unknown',ordinal};
+ // Authz wrappers have different log indices; never guess their claim amount.
+ if(raw.length!==messages.length||raw.some(m=>/MsgExec$/.test(type(m))))return {kind:'unknown',ordinal};
+ const time=Date.parse(response.timestamp||'');
+ if(!Number.isFinite(time))return {kind:'unknown',ordinal};
+ const hash=String(response.txhash||'').toUpperCase();
+ let delegated=0n;for(const m of delegates){const n=nativeInjAtoms(m.amount);if(n===null||n<=0n)return {kind:'unknown',ordinal};delegated+=n}
+ let claimed=0n;
+ if(claims.length){
+   // Claim events must belong to explicit withdrawal messages (delegate may trigger an automatic withdrawal).
+   const indexes=messages.map((m,i)=>claims.includes(m)?i:-1).filter(i=>i>=0);
+   let logs=response.logs;
+   if(typeof logs==='string'){try{logs=JSON.parse(logs)}catch(_){logs=[]}}
+   const sumEvents=events=>{let total=0n,found=false;for(const e of events||[]){if(String(e.type).toLowerCase()!=='withdraw_rewards')continue;const at=attrs(e),n=nativeInjAtoms(at.amount||at.rewards);if(n!==null){total+=n;found=true}}return found?total:null};
+   const perMessage=Array.isArray(logs)?indexes.map(i=>sumEvents(logs.find(l=>Number(l.msg_index??l.msgIndex)===i)?.events)):[]; 
+   if(perMessage.length===indexes.length&&perMessage.every(n=>n!==null))claimed=perMessage.reduce((n,x)=>n+x,0n);
+   else {
+     const events=Array.isArray(response.events)?response.events:[];
+     const indexed=indexes.map(i=>sumEvents(events.filter(e=>Number(e.msg_index??e.msgIndex??attrs(e).msg_index)===i)));
+     if(indexed.every(n=>n!==null))claimed=indexed.reduce((n,x)=>n+x,0n);
+     else if(!delegates.length){const total=sumEvents(events);if(total===null)return {kind:'unknown',ordinal};claimed=total}
+     else return {kind:'unknown',ordinal};
+   }
+ }
+ const fee=nativeInjAtoms(tx.auth_info?.fee?.amount)||0n;
+ if(claims.length&&delegates.length&&messages.findIndex(m=>delegates.includes(m))<messages.reduce((last,m,i)=>claims.includes(m)?i:last,-1))return {kind:'unknown',ordinal};
+ return {kind:'stake',ordinal,time,hash,claimed,delegated,fee};
+}
+function candidate(row){
+ const msgs=parseIndexedMessages(row);
+ return !msgs.length||msgs.some(m=>/Msg(?:Delegate|WithdrawDelegatorReward|Exec)$/.test(String(m['@type']||m.type||'')));
+}
+async function full(row,addr,ordinal,signal){
+ if(!candidate(row))return {kind:'barrier',ordinal};
+ const hash=String(row.hash||row.tx_hash||row.txHash||'').replace(/^0x/i,'').toUpperCase();
+ if(!/^[A-F0-9]{64}$/.test(hash))return {kind:'unknown',ordinal};
+ try{const d=await lcd('/cosmos/tx/v1beta1/txs/'+hash,signal,x=>String(x.tx_response?.txhash||x.txResponse?.txhash||'').toUpperCase()===hash&&!!x.tx);return inspect(d,addr,ordinal)||{kind:'unknown',ordinal}}
+ catch(_){return {kind:'unknown',ordinal}}
+}
+function matched(entries){
+ const ordered=entries.slice().sort((a,b)=>b.ordinal-a.ordinal),out=[];let pending=null;
+ for(const x of ordered){
+  if(x.kind!=='stake'){pending=null;continue}
+  if(x.claimed>0n&&x.delegated>0n){const amount=x.claimed<x.delegated?x.claimed:x.delegated;out.push({...x,amount,method:'same'});pending=null;continue}
+  if(x.claimed>0n){pending=x;continue}
+  if(x.delegated>0n&&pending){
+   const elapsed=x.time-pending.time,delta=x.delegated-pending.claimed;
+   // Separate transactions are only an inference: close in time, nearly equal amounts,
+   // no intervening unrelated transaction; allow the observed native fee and tiny rounding.
+   const allowance=x.fee+pending.fee+100000000000000n;
+   if(elapsed>=0&&elapsed<=30*60000&&delta<=100000000000000n&&delta>=-allowance){
+    out.push({...x,amount:x.delegated<pending.claimed?x.delegated:pending.claimed,method:'linked'});
+   }
+   pending=null;
+  }else pending=null;
+ }
+ return out;
+}
+function renderHistory(){
+ const rows=matched(ledger),apr=rate?.apr!=null?Number(rate.apr):NaN,r=apr/100/365;
+ const sum=rows.reduce((n,x)=>n+units(x.amount),0),last=rows[rows.length-1];
+ const ready=scanned>0&&!busy;
+ t('last',last?value(units(last.amount)):'—');t('lastGain',last?signed(units(last.amount)*r)+' INJ':'—');
+ t('sum',rows.length?value(sum):ready?'0 INJ':'—');t('cumulative',rows.length?signed(sum*r)+' INJ':ready&&Number.isFinite(r)?signed(0)+' INJ':'—');
+ t('historyStatus',(busy?tr('Ricerca on-chain…','Scanning on-chain…'):tr('Transazioni analizzate','Transactions scanned')+': '+scanned)+(errors?' · '+errors+' '+tr('non verificabili','unverified'):'')+(more?' · '+tr('storico parziale','partial history'):''));
+ $('more').disabled=busy||!more||!wallet;$('more').hidden=!more;
+ const list=$('history');list.replaceChildren();
+ for(const x of rows.slice().reverse()){
+  const item=document.createElement('article');item.className='history-row';
+  const left=document.createElement('div'),date=document.createElement('strong'),meta=document.createElement('small'),right=document.createElement('div'),amt=document.createElement('strong'),gain=document.createElement('small');
+  date.textContent=new Date(x.time).toLocaleString(en?'en-GB':'it-IT',{dateStyle:'medium',timeStyle:'short'});meta.textContent=x.method==='same'?tr('Claim + delega nella stessa TX','Claim + delegation in same TX'):tr('Associazione stimata','Inferred match');
+  amt.textContent=value(units(x.amount));gain.textContent=signed(units(x.amount)*r)+' '+tr('INJ/giorno','INJ/day');
+  right.setAttribute('data-inj-privacy-mask','region');right.className='right';left.append(date,meta);right.append(amt,gain);item.append(left,right);list.append(item);
+ }
+ $('empty').hidden=rows.length>0;t('empty',busy?tr('Caricamento…','Loading…'):tr('Nessun compound associabile nello storico analizzato.','No matching compound in scanned history.'));
+ const chart=$('chart');chart.replaceChildren();if(!rows.length||!Number.isFinite(r))return;
+ const ns='http://www.w3.org/2000/svg';const make=(tag,attrs,text)=>{const node=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))node.setAttribute(k,v);if(text!=null)node.textContent=text;chart.append(node);return node};
+ const max=Math.max(sum*r,1e-12);for(let i=0;i<4;i++){const y=144-i*38;make('line',{x1:58,x2:350,y1:y,y2:y,stroke:'currentColor',opacity:'.12'});make('text',{x:52,y:y+4,'text-anchor':'end',fill:'currentColor','font-size':'10'},fmt(max*i/3,6))}
+ let running=0;const pts=['58,144'];rows.forEach((x,i)=>{running+=units(x.amount)*r;pts.push((58+292*(i+1)/rows.length)+','+(144-114*running/max))});make('polyline',{points:pts.join(' '),fill:'none',stroke:'var(--accent)','stroke-width':'2.6','stroke-linejoin':'round'});
+ make('text',{x:58,y:166,fill:'currentColor','font-size':'10'},tr('Inizio','Start'));make('text',{x:350,y:166,fill:'currentColor','font-size':'10','text-anchor':'end'},tr('Ultimo','Latest'));
+}
+async function history(){
+ if(busy||!more||!wallet)return;busy=true;const run=revision,addr=wallet;const c=new AbortController();controller=c;renderHistory();
+ try{
+  // 30 transactions per page. More pages are loaded explicitly.
+  const data=await request(explorer+encodeURIComponent(addr)+'?limit=30&skip='+(page*30),c.signal);
+  if(run!==revision)return;
+  const items=Array.isArray(data.data)?data.data:Array.isArray(data.txs)?data.txs:null;if(!items)throw Error('Invalid history');
+  const batch=[];for(let i=0;i<items.length;i++){const row=items[i],hash=String(row.hash||row.tx_hash||row.txHash||'').toUpperCase();if(hash&&seen.has(hash))continue;if(hash)seen.add(hash);batch.push({row,ordinal:page*30+i})}
+  let cursor=0;const output=[];const worker=async()=>{while(cursor<batch.length&&run===revision){const item=batch[cursor++];output.push(await full(item.row,addr,item.ordinal,c.signal))}};
+  await Promise.all([worker(),worker(),worker()]);if(run!==revision)return;
+  ledger.push(...output);scanned+=batch.length;errors+=output.filter(x=>x.kind==='unknown').length;page++;const total=Number(data.paging?.total||0);more=items.length===30&&(!total||page*30<total);
+ }catch(_){if(run===revision){t('historyStatus',tr('Storico non disponibile. Riprova.','History unavailable. Retry.'));}}
+ finally{if(run===revision){busy=false;renderHistory();if(!scanned)t('historyStatus',tr('Storico non disponibile o vuoto.','History unavailable or empty.'))}}
+}
+function switchWallet(addr){
+ revision++;controller?.abort();liveController?.abort();wallet=addr;rate=null;reward=null;page=0;more=true;busy=false;liveBusy=false;ledger=[];seen=new Set();errors=0;scanned=0;renderLive();if(addr){void live(true);void history()}
+}
+function back(){try{sessionStorage.setItem('inj_node_return_tools','1')}catch(_){}if(window.parent!==window){window.parent.postMessage({type:'injnode:section:tools'},location.origin);return}location.replace('./index.html?tab=tools')}
+for(const el of document.querySelectorAll('[data-it][data-en]'))el.textContent=en?el.dataset.en:el.dataset.it;
+$('back').onclick=back;$('wallet').onchange=e=>switchWallet(e.target.value);$('more').onclick=history;$('refresh').onclick=()=>switchWallet(wallet);
+switchWallet(setupWallets());
+window.addEventListener('storage',e=>{if(e.key==='inj_monitor_wallets_v1'||e.key==='inj_monitor_address'){const next=setupWallets(e.key==='inj_monitor_address'?read('inj_monitor_address'):wallet);if(next!==wallet)switchWallet(next)}if(e.key==='inj_monitor_privacy')document.documentElement.dataset.injPrivacy=e.newValue==='1'?'on':'off'});
+window.addEventListener('pageshow',()=>{const next=setupWallets(wallet);if(next!==wallet)switchWallet(next);else if(!document.hidden)void live(false)});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)void live(false)});
+setInterval(()=>{if(!document.hidden&&navigator.onLine)void live(false)},60000);
+if('serviceWorker' in navigator)navigator.serviceWorker.getRegistration().then(r=>r?.update()).catch(()=>{});
+})();
+</script></body></html>
