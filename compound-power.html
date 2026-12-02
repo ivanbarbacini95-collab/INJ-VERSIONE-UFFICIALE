@@ -67,6 +67,22 @@ html[data-theme="classic-white"],html[data-theme="arctic"]{--cp-positive:#087e52
 .cp-inspect-value strong{font-size:clamp(12px,2.1vw,17px);font-weight:650;color:var(--fg);overflow-wrap:anywhere}
 .cp-inspect-value.cp-increment strong{color:var(--cp-positive,var(--up))}
 .cp-inspect-note{grid-column:1/-1;color:var(--muted);font-size:10px;line-height:1.35}
+.cp-history-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cp-history-grid .metric strong{font-size:clamp(15px,2.7vw,23px)}
+.cp-history-summary{margin:0 0 16px;padding:14px;border:1px solid var(--border);border-radius:14px;background:var(--raised)}
+.cp-history-summary .cp-production{padding:10px 0 16px}
+.cp-history-summary .cp-production-cell>strong{font-size:clamp(17px,3.8vw,30px)}
+.cp-history-summary .cp-gain{padding:15px 0}
+.cp-history-summary .cp-gain>strong{font-size:clamp(24px,5vw,39px)}
+.cp-history-summary .cp-extra{padding-top:14px;border-top:1px solid var(--border)}
+.cp-history-summary .cp-extra .cp-mini{padding-inline:7px}
+.cp-history-summary .cp-mini>strong{font-size:clamp(14px,2.3vw,20px)}
+.cp-history-summary .note{margin:12px 0 0}
+.cp-history-total{border-top:1px solid var(--border);margin-top:14px;padding-top:14px}
+.cp-history-total>strong{color:var(--cp-positive,var(--up))}
+.cp-history-summary .cp-gain>small{display:block;color:var(--muted);font-size:12px}
+@media(max-width:680px){.cp-history-summary{padding:12px}.cp-history-summary .cp-extra{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:360px){.cp-history-grid{grid-template-columns:1fr}}
 </style></head><body><main>
 <header class="top"><button id="back" aria-label="Tools">←</button><div><div class="eyebrow">INJ NODE / TOOLS</div><h1>Compound Power</h1></div><button id="refresh" aria-label="Refresh">↻</button></header>
 <section class="panel"><label for="wallet" class="caption" data-it="Wallet selezionato" data-en="Selected wallet">Wallet selezionato</label><select id="wallet" data-inj-privacy-mask="input"></select><p class="caption" id="liveStatus">—</p></section>
@@ -88,7 +104,17 @@ html[data-theme="classic-white"],html[data-theme="arctic"]{--cp-positive:#087e52
 </section>
 <section class="panel cp-projections"><h2 class="section-title" data-it="Produzione aggiuntiva stimata" data-en="Estimated additional production">Produzione aggiuntiva stimata</h2>
 <div class="cp-extra"><div class="cp-mini"><span data-it="Compound 24h · incremento/g" data-en="24h compound · gain/day">Compound 24h · incremento/g</span><strong id="dailyCompound" data-inj-privacy-mask="value">—</strong></div><div class="cp-mini"><span data-it="Extra 30 giorni" data-en="Extra 30 days">Extra 30 giorni</span><strong id="month" data-inj-privacy-mask="value">—</strong></div><div class="cp-mini"><span data-it="Extra 365 giorni" data-en="Extra 365 days">Extra 365 giorni</span><strong id="year" data-inj-privacy-mask="value">—</strong></div></div><p class="note" data-it="Stesso ritmo produttivo della Dashboard. Stima prima delle fee; il saldo liquido può includere acquisti." data-en="Same production rate as Dashboard. Before fees; liquid INJ may include purchases.">Stesso ritmo produttivo della Dashboard. Stima prima delle fee; il saldo liquido può includere acquisti.</p></section>
-<section class="panel"><h2 class="section-title" data-it="Compound History · potenza cumulativa" data-en="Compound History · cumulative power">Compound History · potenza cumulativa</h2><div class="grid"><div class="metric"><span data-it="Ultimo compound associato" data-en="Last matched compound">Ultimo compound associato</span><strong id="last" data-inj-privacy-mask="value">—</strong></div><div class="metric"><span data-it="Ultimo power gain / giorno" data-en="Last power gain / day">Ultimo power gain / giorno</span><strong id="lastGain" data-inj-privacy-mask="value">—</strong></div><div class="metric"><span data-it="Reward reinvestiti associati" data-en="Matched reinvested rewards">Reward reinvestiti associati</span><strong id="sum" data-inj-privacy-mask="value">—</strong></div><div class="metric"><span data-it="Potenza cumulativa / giorno" data-en="Cumulative power / day">Potenza cumulativa / giorno</span><strong id="cumulative" data-inj-privacy-mask="value">—</strong></div></div><div class="cp-chart-block"><div class="cp-chart-head"><strong id="chartTitle">Power Growth</strong><span id="chartUnit">INJ / day</span></div><div class="cp-chart-stage" data-inj-privacy-mask="region"><svg id="chart" class="chart" viewBox="0 0 360 190" role="group" tabindex="0" aria-labelledby="chartTitle" aria-describedby="chartDetail"></svg><p id="chartState" class="cp-chart-state" role="status">—</p></div><div id="chartDetail" class="cp-chart-detail" data-inj-privacy-mask="region" hidden></div></div><p class="history-note"><span data-it="Stima al Net APR attuale" data-en="Estimated at current net APR">Stima al Net APR attuale</span><button type="button" id="historyInfo" aria-label="Info" aria-expanded="false">i</button></p><p id="historyExplanation" class="note" hidden data-it="Claim e deleghe associati; le transazioni separate sono stime. Non è l’APR storico." data-en="Matched claims and delegations; separate transactions are estimates. Not historical APR.">Claim e deleghe associati; le transazioni separate sono stime. Non è l’APR storico.</p><p id="historyStatus" class="caption" role="status">—</p><p id="historyRange" class="caption">—</p><div id="history"></div><p id="empty" class="caption">—</p><button id="more" data-it="Carica storico precedente" data-en="Load older history">Carica storico precedente</button></section>
+<section class="panel" aria-labelledby="cpHistoryTitle"><h2 class="section-title" id="cpHistoryTitle" data-it="Compound History · risultati del reinvestimento" data-en="Compound History · reinvestment results">Compound History · risultati del reinvestimento</h2>
+<p class="note" data-it="Quanto producono oggi i reward che hai reinvestito nel tempo." data-en="How much your reinvested rewards can produce today.">Quanto producono oggi i reward che hai reinvestito nel tempo.</p>
+<div class="cp-history-summary">
+<div class="cp-production"><div class="cp-production-cell"><span data-it="Senza i compound rilevati" data-en="Without matched compounds">Senza i compound rilevati</span><strong id="historyWithout" data-inj-privacy-mask="value">—</strong><small data-it="INJ / giorno" data-en="INJ / day">INJ / giorno</small></div><div class="cp-production-cell cp-positive"><span data-it="Con compound · staking attuale" data-en="With compound · current stake">Con compound · staking attuale</span><strong id="historyWith" data-inj-privacy-mask="value">—</strong><small data-it="INJ / giorno" data-en="INJ / day">INJ / giorno</small></div></div>
+<div class="cp-gain"><div class="eyebrow"><span data-it="PRODUZIONE EXTRA GIORNALIERA" data-en="EXTRA DAILY PRODUCTION">PRODUZIONE EXTRA GIORNALIERA</span></div><strong id="historyDaily" data-inj-privacy-mask="value">—</strong><small id="historyPct" data-inj-privacy-mask="value">—</small></div>
+<div class="cp-extra"><div class="cp-mini"><span data-it="Extra 7 giorni" data-en="Extra 7 days">Extra 7 giorni</span><strong id="historyWeek" data-inj-privacy-mask="value">—</strong></div><div class="cp-mini"><span data-it="Extra 30 giorni" data-en="Extra 30 days">Extra 30 giorni</span><strong id="historyMonth" data-inj-privacy-mask="value">—</strong></div><div class="cp-mini"><span data-it="Extra 365 giorni" data-en="Extra 365 days">Extra 365 giorni</span><strong id="historyYear" data-inj-privacy-mask="value">—</strong></div></div>
+<div class="cp-mini cp-history-total"><span data-it="Reward extra maturati nello storico · stima teorica" data-en="Extra rewards earned over history · theoretical estimate">Reward extra maturati nello storico · stima teorica</span><strong id="historyEarned" data-inj-privacy-mask="value">—</strong><small class="note" data-it="Stima di quanto i reward reinvestiti hanno prodotto dalla rispettiva data di reinvestimento, ipotizzando Net APR attuale costante e nessun ritiro." data-en="Estimated rewards produced since each reinvestment, assuming constant current net APR and no withdrawals.">Stima di quanto i reward reinvestiti hanno prodotto dalla rispettiva data di reinvestimento, ipotizzando Net APR attuale costante e nessun ritiro.</small></div>
+<p class="note" id="historyBasis" role="status">—</p>
+<p class="note" data-it="Confronto teorico al Net APR attuale, non una ricostruzione del saldo senza compound. Presuppone che i reward rilevati siano ancora in staking. Proiezioni senza nuovi reinvestimenti e prima delle fee di transazione." data-en="Theoretical comparison at current net APR, not a reconstruction of the balance without compounding. Assumes matched rewards remain staked. Projections exclude further reinvestments and transaction fees.">Confronto teorico al Net APR attuale, non una ricostruzione del saldo senza compound. Presuppone che i reward rilevati siano ancora in staking. Proiezioni senza nuovi reinvestimenti e prima delle fee di transazione.</p>
+</div>
+<div class="grid cp-history-grid"><div class="metric"><span data-it="Totale reward reinvestiti rilevati" data-en="Total matched reinvested rewards">Totale reward reinvestiti rilevati</span><strong id="sum" data-inj-privacy-mask="value">—</strong></div><div class="metric"><span data-it="Ultimo reward reinvestito rilevato" data-en="Last matched reinvestment">Ultimo reward reinvestito rilevato</span><strong id="last" data-inj-privacy-mask="value">—</strong></div><div class="metric"><span data-it="Extra giornaliero ultimo compound" data-en="Daily extra from last compound">Extra giornaliero ultimo compound</span><strong id="lastGain" data-inj-privacy-mask="value">—</strong></div><div class="metric"><span data-it="Extra giornaliero cumulativo · storico" data-en="Cumulative daily extra · history">Extra giornaliero cumulativo · storico</span><strong id="cumulative" data-inj-privacy-mask="value">—</strong></div></div><div class="cp-chart-block"><div class="cp-chart-head"><strong id="chartTitle">Power Growth</strong><span id="chartUnit">INJ / day</span></div><div class="cp-chart-stage" data-inj-privacy-mask="region"><svg id="chart" class="chart" viewBox="0 0 360 190" role="group" tabindex="0" aria-labelledby="chartTitle" aria-describedby="chartDetail"></svg><p id="chartState" class="cp-chart-state" role="status">—</p></div><div id="chartDetail" class="cp-chart-detail" data-inj-privacy-mask="region" hidden></div></div><p class="history-note"><span data-it="Stima al Net APR attuale" data-en="Estimated at current net APR">Stima al Net APR attuale</span><button type="button" id="historyInfo" aria-label="Info" aria-expanded="false">i</button></p><p id="historyExplanation" class="note" hidden data-it="Claim e deleghe associati; le transazioni separate sono stime. Non è l’APR storico." data-en="Matched claims and delegations; separate transactions are estimates. Not historical APR.">Claim e deleghe associati; le transazioni separate sono stime. Non è l’APR storico.</p><p id="historyStatus" class="caption" role="status">—</p><p id="historyRange" class="caption">—</p><div id="history"></div><p id="empty" class="caption">—</p><button id="more" data-it="Carica storico precedente" data-en="Load older history">Carica storico precedente</button></section>
 <p class="note" data-it="Sola lettura · nessuna firma richiesta" data-en="Read only · no signature required">Sola lettura · nessuna firma richiesta</p></main>
 <script src="./staking-apr-source.js?v=20261124-netapr2"></script><script>
 (function(){
@@ -465,9 +491,27 @@ function matched(entries){
  return out;
 }
 function renderHistory(){
- const rows=allMatches(),apr=productionForWallet(rate?.staked,rate?.apr).apr,r=Number.isFinite(apr)?apr/100/365:NaN;
+ const rows=allMatches(),production=productionForWallet(rate?.staked,rate?.apr),apr=production.apr,r=Number.isFinite(apr)&&apr>=0?apr/100/365:NaN;
  const sum=rows.reduce((n,x)=>n+units(x.amount),0),last=rows[rows.length-1];
  const ready=scanned>0&&!busy&&!historyError&&!errors;
+ const historyKnown=rows.length>0||(ready&&!more);
+ const staked=production.staked,hasRate=Number.isFinite(r),hasStake=Number.isFinite(staked)&&staked>=0;
+ const comparable=historyKnown&&hasRate&&hasStake&&sum<=staked+1e-8;
+ const current=hasRate&&hasStake?staked*r:NaN;
+ const base=comparable?Math.max(0,staked-sum)*r:NaN;
+ const extra=comparable?sum*r:NaN;
+ const pct=base>0?extra/base*100:NaN;
+ const now=Date.now();
+ const earned=historyKnown&&hasRate?rows.reduce((n,x)=>n+units(x.amount)*r*Math.max(0,now-x.time)/86400000,0):NaN;
+ t('historyWithout',Number.isFinite(base)?fmt(base,8):'—');
+ t('historyWith',Number.isFinite(current)?fmt(current,8):'—');
+ t('historyDaily',Number.isFinite(extra)?signed(extra)+' INJ':'—');
+ t('historyPct',Number.isFinite(pct)?signed(pct,3)+'% '+tr('rispetto alla base senza compound','vs. baseline without compound'):'—');
+ for(const [id,days] of [['historyWeek',7],['historyMonth',30],['historyYear',365]])t(id,Number.isFinite(extra)?signed(extra*days,6)+' INJ':'—');
+ t('historyEarned',Number.isFinite(earned)?signed(earned,6)+' INJ':'—');
+ const inferred=rows.filter(x=>x.method!=='same').length;
+ const scope=more||busy||headBusy||historyError||errors?tr('Storico parziale o in verifica','History partial or being verified'):tr('Storico analizzato','History scanned');
+ t('historyBasis',!wallet?tr('Seleziona un wallet','Select a wallet'):scope+' · '+rows.length+' '+tr('reinvestimenti rilevati','matched reinvestments')+' · '+inferred+' '+tr('associazioni stimate','inferred matches')+(hasRate?' · Net APR '+fmt(apr,3)+'%':'')+(historyKnown&&hasStake&&sum>staked+1e-8?' · '+tr('Confronto non disponibile: reinvestimenti storici superiori allo staking attuale.','Comparison unavailable: historical reinvestments exceed current stake.'):''));
  t('last',last?value(units(last.amount)):'—');t('lastGain',last&&Number.isFinite(r)?signed(units(last.amount)*r)+' INJ':'—');
  t('sum',rows.length?value(sum):ready?'0 INJ':'—');t('cumulative',rows.length&&Number.isFinite(r)?signed(sum*r)+' INJ':ready&&!rows.length&&Number.isFinite(r)?signed(0)+' INJ':'—');
  t('historyStatus',(busy||headBusy?tr('Aggiornamento…','Updating…'):tr('Compound rilevati','Matched compounds')+': '+rows.length)+(more?' · '+tr('Parziale','Partial'):'')+(errors?' · '+errors+' '+tr('non verificabili','unverified'):'')+(historyError?' · '+tr('Riprova','Retry'):''));
@@ -520,7 +564,7 @@ function drawPowerChart(rows,r){
  const production=productionForWallet(rate?.staked,rate?.apr),now=Date.now();
  const series=chartSeries(rows,r,observedChartPoints(wallet,now),production.daily,liveUpdatedAt||Math.floor(now/15000)*15000);
  const {mode,points}=series,chart=$('chart'),state=$('chartState'),detail=$('chartDetail');
- const titles={compound:tr('Power Growth · compound','Power Growth · compound'),reinvested:tr('INJ reinvestiti · cumulativo','Reinvested INJ · cumulative'),observed:tr('Produzione osservata · 24h','Observed production · 24h'),current:tr('Produzione attuale · stima','Current production · estimate'),empty:'Power Growth'};
+ const titles={compound:tr('Produzione extra giornaliera · cumulativa','Extra daily production · cumulative'),reinvested:tr('INJ reinvestiti · cumulativo','Reinvested INJ · cumulative'),observed:tr('Produzione osservata · 24h','Observed production · 24h'),current:tr('Produzione attuale · stima','Current production · estimate'),empty:'Power Growth'};
  t('chartTitle',titles[mode]);t('chartUnit',series.unit==='INJ'?'INJ':tr('INJ/giorno','INJ/day'));
  const signature=JSON.stringify([wallet,mode,points.map(p=>[p.time,p.y,p.increment,p.inferred]),points.length?null:[busy,headBusy]]);
  if(chart.dataset.signature===signature)return;chart.dataset.signature=signature;
@@ -577,8 +621,8 @@ function drawPowerChart(rows,r){
   detail.hidden=false;detail.replaceChildren();
   const date=document.createElement('div');date.className='cp-inspect-date';date.textContent=new Date(p.time).toLocaleString(en?'en-GB':'it-IT',{dateStyle:'medium',timeStyle:'short'});detail.append(date);
   if(cumulative){
-   addValue(mode==='compound'?tr('Incremento cumulativo','Cumulative gain'):tr('Totale reinvestito','Total reinvested'),fmt(p.y,mode==='compound'?8:4)+' '+unit);
-   addValue(mode==='compound'?tr('Incremento del compound','Compound gain'):tr('Singolo reinvestimento','Individual reinvestment'),deltaText(p.increment),true);
+   addValue(mode==='compound'?tr('Extra giornaliero cumulativo','Cumulative extra per day'):tr('Totale reinvestito','Total reinvested'),fmt(p.y,mode==='compound'?8:4)+' '+unit);
+   addValue(mode==='compound'?tr('Extra giornaliero di questo compound','Daily extra from this compound'):tr('Singolo reinvestimento','Individual reinvestment'),deltaText(p.increment),true);
   }else{
    addValue(tr('Produzione giornaliera','Daily production'),fmt(p.y,8)+' '+unit);
    addValue(tr('Variazione dal punto precedente','Change from previous point'),deltaText(p.increment),true);
