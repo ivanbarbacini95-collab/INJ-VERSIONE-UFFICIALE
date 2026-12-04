@@ -159,7 +159,7 @@
    if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isFinite(n)||n<=0)return;
    if(!old||priority>=old.priority)dailyPrice.set(date,{price:n,priority});
  }
- let volumeDays=[],volumeFirst=true,volumeLoading=false,volumeRaf=0,volumeSnapshot='',lastVolumeSource='';
+ let volumeDays=[],volumeFirst=true,volumeLoading=false,volumeQueued=false,volumeRaf=0,volumeSnapshot='',lastVolumeSource='';
  let volumeMode='history',volumeView='all',intradayPoints=[],intradaySource='';
  function validVolume(k,value){
    return /^\d{4}-\d{2}-\d{2}$/.test(k)&&k>='2026-11-05'&&k<=nyDay(Date.now())&&
@@ -226,7 +226,9 @@
  }
  function snapshotIntraday(json){
    if(json?.ticker!=='INJC'||!Array.isArray(json.points))return [];
-   const raw=json.points.filter(p=>p.session==='regular').map(p=>({
+   const archive=(json.sessions||[]).flatMap(r=>r.points||[]);
+   const unique=new Map([...archive,...json.points].map(p=>[p.time,p]));
+   const raw=[...unique.values()].filter(p=>p.session==='regular').map(p=>({
      time:Date.parse(p.time),close:p.close,volume:p.volume===null?NaN:Number(p.volume)
    }));
    const points=cumulativeVolumeRows(raw),last=points.at(-1),q=json.quote;
@@ -412,7 +414,8 @@
    volumeFirst=false;
  }
  async function refreshVolume(){
-   if(volumeLoading||document.hidden)return;
+   if(document.hidden)return;
+   if(volumeLoading){volumeQueued=true;return;}
    volumeLoading=true;
    try{
      const loadYahoo=async(range,interval)=>{
@@ -457,7 +460,7 @@
          for(const day of d.sessions){
            const rows=(day.points||[]).filter(p=>p.session==='regular'&&Number.isSafeInteger(p.volume)&&p.volume>=0);
            const total=rows.reduce((sum,p)=>sum+p.volume,0);
-           if(total>0){mergeVolume(day.date,total,day.date===nyDay(Date.now())?2:0);rememberPrice(day.date,rows.at(-1)?.close,0);}
+           if(total>0){mergeVolume(day.date,total,0);rememberPrice(day.date,rows.at(-1)?.close,0);}
          }
        }
        if(d?.ticker==='INJC'&&q?.quoteTime&&q.price&&q.session==='regular')
@@ -478,7 +481,7 @@
      }
      let yahooPts=[];
      if(results[3].status==='fulfilled')yahooPts=yahooIntraday(results[3].value);
-     if(yahooPts.length>=2&&yahooPts.at(-1).date>=(snapshotPts.at(-1)?.date||'')){
+     if(yahooPts.length&&yahooPts.at(-1).time>=(snapshotPts.at(-1)?.time||0)){
        intradayPoints=yahooPts;
        intradaySource=tr('Volumi intraday Yahoo · feed potenzialmente ritardato','Yahoo intraday volumes · potentially delayed');
      }else if(snapshotPts.length){
@@ -503,7 +506,7 @@
      if(signature!==volumeSnapshot){volumeSnapshot=signature;drawVolume(true);}
      // An unchanged feed must not tear down and rebuild the volume SVG.
    }catch(error){console.warn('INJC traded-volume chart:',error.message);drawVolume();}
-   finally{volumeLoading=false;}
+   finally{volumeLoading=false;if(volumeQueued&&!document.hidden){volumeQueued=false;refreshVolume();}}
  }
  function bind(){
    const fs=$('etfFlowHistory');
@@ -552,6 +555,8 @@
      queueVolumeDraw();
    });
    window.addEventListener('online',refreshVolume);
+   window.addEventListener('focus',refreshVolume);
+   window.addEventListener('injc:session-refresh',refreshVolume);
    refreshVolume();
    // Historic daily bars change less often than the quote; minimize mobile data and DOM work.
    const pollVolume=async()=>{

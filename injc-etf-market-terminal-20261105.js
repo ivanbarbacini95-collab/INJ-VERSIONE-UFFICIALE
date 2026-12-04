@@ -208,7 +208,7 @@
          'LAST REPORTED PRICE · '+nyKey(new Date(lastQuote.quoteTime))+' · USD');
      if(timeframe==='1d')drawGraph();
      if(selectedPriceRange==='1d'){priceRangeSnapshot=null;priceRangeLastFetched=0;renderPriceRange();}
-     if(!document.hidden){refreshMarket();refreshPriceRange(true);}
+     if(!document.hidden){window.dispatchEvent(new Event('injc:session-refresh'));refreshMarket();refreshPriceRange(true);}
    }
    const current=Boolean(lastQuote?.quoteTime&&nyKey(new Date(lastQuote.quoteTime))===nowKey&&Date.now()-lastQuote.quoteTime<1200000);
    const fresh=Boolean(current&&lastQuote?.providerRealTime===true&&Date.now()-lastQuote.quoteTime<90000&&Date.now()-lastGoodAt<180000);
@@ -220,7 +220,7 @@
      if(previousPhase!==null&&!document.hidden){
        rescheduleSessionPolls?.();
        if(state==='open'||state==='pre')refreshFastNasdaq();
-       refreshMarket();refreshPriceRange(true);
+       window.dispatchEvent(new Event('injc:session-refresh'));refreshMarket();refreshPriceRange(true);
      }
    }
    renderFeedIndicator();
@@ -256,7 +256,7 @@
    }finally{clearTimeout(timer);}
  }
  function parseYahoo(json){
-   const obj=json?.chart?.result?.[0];if(!obj||json?.chart?.error)throw Error('Quote not ready');
+   const obj=json?.chart?.result?.[0];if(!obj||json?.chart?.error||obj.meta?.symbol?.toUpperCase()!=='INJC')throw Error('Quote not ready');
    const meta=obj.meta||{},q=obj.indicators?.quote?.[0]||{},ts=obj.timestamp||[];
    const raw=ts.map((time,i)=>({time:Number(time)*1000,close:numeric(q.close?.[i]),open:numeric(q.open?.[i]),high:numeric(q.high?.[i]),low:numeric(q.low?.[i]),volume:numeric(q.volume?.[i])}))
      .filter(p=>Number.isFinite(p.time)&&p.time>0&&Number.isFinite(p.close)&&p.close>0)
@@ -270,7 +270,7 @@
    const priorClose=allRegular.filter(p=>nyKey(new Date(p.time))<nowKey).at(-1);
    const lastRegularDay=allRegular.length?nyKey(new Date(allRegular.at(-1).time)):null;
    const points=timeframe==='1d'
-     ?dayRaw.filter(p=>p.session==='regular'||p.session==='pre')
+     ?(dayRaw.length?dayRaw:raw.filter(p=>nyKey(new Date(p.time))===lastRegularDay)).filter(p=>p.session==='regular'||p.session==='pre')
      :allRegular;
    const selected=(session==='pre'?dayPre.at(-1):dayRegular.at(-1))??raw.filter(p=>p.session==='regular').at(-1)??raw.at(-1);
    // A real extended-hours trade is required: never substitute a regular-market close for a fictitious pre-market quote.
@@ -289,13 +289,16 @@
      }
    }
    if(!Number.isFinite(price)||price<=0||!Number.isFinite(quoteTime))throw Error('No valid ETF prints');
-   const previous=numeric(meta.chartPreviousClose)??numeric(meta.previousClose);
-   const volume=dayRegular.length?(numeric(meta.regularMarketVolume)??dayRegular.reduce((sum,p)=>sum+(p.volume??0),0)):null;
-   const dayHigh=dayRegular.length?(numeric(meta.regularMarketDayHigh)??Math.max(...dayRegular.map(p=>p.high??p.close))):null;
-   const dayLow=dayRegular.length?(numeric(meta.regularMarketDayLow)??Math.min(...dayRegular.map(p=>p.low??p.close))):null;
+   const quoteDay=nyKey(new Date(quoteTime)),metaTime=Number(meta.regularMarketTime)*1000;
+   const sameMetaDay=Number.isFinite(metaTime)&&nyKey(new Date(metaTime))===quoteDay;
+   const previous=allRegular.filter(p=>nyKey(new Date(p.time))<quoteDay).at(-1)?.close??(sameMetaDay?numeric(meta.previousClose):null);
+   const regularRows=allRegular.filter(p=>nyKey(new Date(p.time))===quoteDay);
+   const volume=timeframe==='1d'&&regularRows.length&&sameMetaDay?numeric(meta.regularMarketVolume):null;
+   const dayHigh=regularRows.length?((sameMetaDay?numeric(meta.regularMarketDayHigh):null)??Math.max(...regularRows.map(p=>p.high??p.close))):null;
+   const dayLow=regularRows.length?((sameMetaDay?numeric(meta.regularMarketDayLow):null)??Math.min(...regularRows.map(p=>p.low??p.close))):null;
    return {price,previous,change:Number.isFinite(previous)&&previous>0?(price-previous)/previous*100:null,quoteTime,
-     open:dayRegular[0]?.open??null,high:dayHigh,low:dayLow,volume,points,
-     session:dayPre.length&&!dayRegular.length?'pre':'regular',currency:meta.currency||'USD',isDelayed:true,updatedAt:Date.now()};
+     open:regularRows[0]?.open??null,high:dayHigh,low:dayLow,volume,points,
+     session:pointSession(quoteTime),currency:meta.currency||'USD',isDelayed:true,updatedAt:Date.now()};
  }
 
  // Nasdaq.com exposes a public last-sale snapshot. It is distinct from the licensed Nasdaq Data Link stream.
@@ -400,16 +403,25 @@
  }
  function parseSnapshot(data){
    if(data?.schemaVersion!==1||data?.ticker!=='INJC'||!data?.quote)throw Error('No valid backup');
-   const q=data.quote,price=numeric(q.price),quoteTime=Date.parse(q.quoteTime);
+   let q=data.quote;
+   const archive=(data.sessions||[]).flatMap(r=>r.points||[]).filter(p=>numeric(p.close)>0&&Number.isFinite(Date.parse(p.time))&&Date.parse(p.time)<=Date.now()+120000).sort((a,b)=>Date.parse(a.time)-Date.parse(b.time));
+   const latest=archive.at(-1);
+   if(latest&&(!Number.isFinite(Date.parse(q.quoteTime))||Date.parse(latest.time)>Date.parse(q.quoteTime))){
+     const day=nyKey(new Date(latest.time)),prior=archive.filter(p=>p.session==='regular'&&nyKey(new Date(p.time))<day).at(-1)?.close??null;
+     q={price:latest.close,quoteTime:latest.time,session:latest.session,previous:prior,change:prior>0?(latest.close-prior)/prior*100:null,volume:null};
+   }
+   const price=numeric(q.price),quoteTime=Date.parse(q.quoteTime);
    if(!Number.isFinite(price)||price<=0||!Number.isFinite(quoteTime))throw Error('Backup not traded');
    const archived=(data.sessions||[]).flatMap(row=>row.points||[]);
-   const rawPoints=timeframe==='1d'?data.points||[]:archived.length?archived:data.points||[];
+   const quoteDay=nyKey(new Date(quoteTime));
+   const rawPoints=timeframe==='1d'?[...archived,...(data.points||[])].filter(p=>Number.isFinite(Date.parse(p.time))&&nyKey(new Date(p.time))===quoteDay):archived.length?archived:data.points||[];
    const points=rawPoints.map(p=>({time:Date.parse(p.time),close:numeric(p.close),open:numeric(p.open),high:numeric(p.high),low:numeric(p.low),volume:numeric(p.volume)}))
      .filter(p=>Number.isFinite(p.time)&&Number.isFinite(p.close)&&p.close>0).map(p=>({...p,session:pointSession(p.time)}));
    return {price,quoteTime,previous:numeric(q.previous),change:numeric(q.change),open:numeric(q.open),high:numeric(q.high),low:numeric(q.low),volume:numeric(q.volume),points,session:q.session||pointSession(quoteTime),isDelayed:true,updatedAt:Date.parse(data.generatedAt)||0};
  }
  async function getQuote(){
-   const [range,interval]=ranges[timeframe];
+   const [configuredRange,interval]=ranges[timeframe];
+   const range=timeframe==='1d'?'5d':configuredRange;
    // Check Nasdaq public last-sale concurrently with intraday bars to avoid unnecessary waiting.
    const primary=getNasdaq();
    const chart=(async()=>{
@@ -431,7 +443,7 @@
    const bestOther=[yahoo?{data:yahoo,source:'Yahoo Finance · '+tr('possibile ritardo','potential delay')}:null,snapshot]
      .filter(Boolean).sort((a,b)=>b.data.quoteTime-a.data.quoteTime)[0]||null;
    // A stale Nasdaq page must not displace a newer actual trade from another provider.
-   if(nasdaq&&(!bestOther||nasdaq.quoteTime>=bestOther.data.quoteTime-60000)){
+   if(nasdaq&&(!bestOther||nasdaq.quoteTime>=bestOther.data.quoteTime)){
      return {
        data:withChart(nasdaq,[yahoo,snapshot?.data].filter(Boolean).sort((a,b)=>b.quoteTime-a.quoteTime)[0]),
        source:nasdaq.providerRealTime?'Nasdaq.com · '+tr('quotazione dichiarata real-time','provider marks real-time'):
@@ -933,7 +945,8 @@
 
    document.addEventListener('keydown',event=>{if(event.key==='Escape')toggleExpandedChart(false);});
    document.addEventListener('visibilitychange',()=>{if(!document.hidden){refreshMarket();refreshFlows();refreshPriceRange();renderStatus()}});
-   window.addEventListener('pageshow',event=>{if(event.persisted){refreshMarket();refreshPriceRange(true);renderStatus()}});
+   window.addEventListener('pageshow',event=>{if(event.persisted){refreshMarket();refreshFlows();refreshPriceRange(true);renderStatus()}});
+   window.addEventListener('focus',()=>{if(!document.hidden){refreshFastNasdaq();refreshMarket();refreshFlows();refreshPriceRange();}});
    window.addEventListener('online',()=>{refreshFastNasdaq();refreshMarket();renderStatus()});
    window.addEventListener('storage',event=>{if(event.key==='inj_node_language_v1')location.reload()});
    window.addEventListener('message',e=>{if(e.origin===location.origin&&e.data?.type==='injnode:etf:language')location.reload()});

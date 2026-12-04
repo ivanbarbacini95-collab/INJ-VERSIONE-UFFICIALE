@@ -60,16 +60,17 @@ for(const host of ['query1.finance.yahoo.com','query2.finance.yahoo.com']){
     todayPts.push({time:new Date(quoteTime).toISOString(),close:price,session:active});
   }
   const priorRegular=pts.filter(p=>p.session==='regular'&&nyKey(new Date(p.time))<date).at(-1);
-  const prev=safe(meta.previousClose)??priorRegular?.close??null;
-  payload={schemaVersion:1,ticker:'INJC',generatedAt:now.toISOString(),source:'Yahoo Finance · quotes may be delayed',
+  const metaDay=Number.isFinite(Number(meta.regularMarketTime))?nyKey(new Date(Number(meta.regularMarketTime)*1000)):null;
+  const prev=priorRegular?.close??(metaDay===date?safe(meta.previousClose):null);
+  const candidate={schemaVersion:1,ticker:'INJC',generatedAt:now.toISOString(),source:'Yahoo Finance · quotes may be delayed',
    quote:{price,quoteTime:new Date(quoteTime).toISOString(),session:active,
     previous:prev,change:prev&&prev>0?(price-prev)/prev*100:null,
     open:regular[0]?.open??null,
-    high:regular.length?(safe(meta.regularMarketDayHigh)??Math.max(...regular.map(p=>p.high??p.close))):null,
-    low:regular.length?(safe(meta.regularMarketDayLow)??Math.min(...regular.map(p=>p.low??p.close))):null,
-    volume:regular.length?(safe(meta.regularMarketVolume)??regular.reduce((sum,p)=>sum+(p.volume??0),0)):null},
+    high:regular.length?((metaDay===date?safe(meta.regularMarketDayHigh):null)??Math.max(...regular.map(p=>p.high??p.close))):null,
+    low:regular.length?((metaDay===date?safe(meta.regularMarketDayLow):null)??Math.min(...regular.map(p=>p.low??p.close))):null,
+    volume:regular.length?((metaDay===date?safe(meta.regularMarketVolume):null)??regular.reduce((sum,p)=>sum+(p.volume??0),0)):null},
    points:todayPts};
-  break;
+  if(!payload||Date.parse(candidate.quote.quoteTime)>Date.parse(payload.quote.quoteTime))payload=candidate;
  }catch(e){console.warn(host+': '+e.message);}
 }
 
@@ -134,8 +135,20 @@ else if(previous.quote?.quoteTime&&nyKey(new Date(previous.quote.quoteTime))===n
  const q=payload.quote,old=previous.quote;
  for(const key of ['open','high','low','volume','previous','change'])if(q[key]===null||q[key]===undefined)q[key]=old[key]??null;
 }
-if(!payload.quote){console.warn('No verified quote yet');process.exit(0);}
 const sessions=[...archived].sort(([a],[b])=>a.localeCompare(b)).slice(-30).map(([date,rows])=>({date,points:[...rows.values()].sort((a,b)=>a.time.localeCompare(b.time))}));
+// Recover the newest timestamped archived trade without inventing volume.
+const latest=sessions.flatMap(row=>row.points).filter(p=>p.close>0&&Date.parse(p.time)<=now.getTime()+120000).at(-1);
+if(latest&&(!payload.quote||!Number.isFinite(Date.parse(payload.quote.quoteTime))||Date.parse(latest.time)>Date.parse(payload.quote.quoteTime))){
+ const day=nyKey(new Date(latest.time)),rows=sessions.find(r=>r.date===day)?.points||[];
+ const regular=rows.filter(p=>p.session==='regular');
+ const prev=sessions.filter(r=>r.date<day).flatMap(r=>r.points).filter(p=>p.session==='regular').at(-1)?.close??null;
+ payload={schemaVersion:1,ticker:'INJC',source:'Archived provider trade · potentially delayed',
+   quote:{price:latest.close,quoteTime:latest.time,session:latest.session,previous:prev,
+     change:prev>0?(latest.close-prev)/prev*100:null,open:regular[0]?.open??null,
+     high:regular.length?Math.max(...regular.map(p=>p.high??p.close)):null,
+     low:regular.length?Math.min(...regular.map(p=>p.low??p.close)):null,volume:null},points:rows};
+}
+if(!payload.quote){console.warn('No verified quote yet');process.exit(0);}
 const quoteDay=nyKey(new Date(payload.quote.quoteTime));
 payload.points=sessions.find(row=>row.date===quoteDay)?.points||payload.points||[];
 payload.sessions=sessions;

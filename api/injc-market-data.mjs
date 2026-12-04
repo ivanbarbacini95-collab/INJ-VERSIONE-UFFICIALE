@@ -32,7 +32,7 @@ export default async function handler(req,res){
    'https://'+host+'/v8/finance/chart/INJC?range='+range+'&interval='+interval+
    '&includePrePost='+(['1d','5d'].includes(range)?'true':'false'));
  let error='No market data';
- for(const url of urls){
+ const candidates=await Promise.allSettled(urls.map(async url=>{
   try{
    const data=await fetchSource(url,provider==='nasdaq'?6500:8500);
    if(provider==='nasdaq'){
@@ -46,10 +46,24 @@ export default async function handler(req,res){
        !Array.isArray(c.timestamp)||!c.timestamp.length||
        !Array.isArray(c.indicators?.quote?.[0]?.close))throw Error('No dated INJC chart');
    }
-   const ttl=provider==='nasdaq'?8:interval==='1d'?45:12;
-   res.setHeader('Cache-Control','public, s-maxage='+ttl+', stale-while-revalidate=15');
-   return res.status(200).json(data);
-  }catch(e){error=e?.message||'Upstream unavailable';}
+   return data;
+  }catch(e){error=e?.message||'Upstream unavailable';throw e;}
+ }));
+ const valid=candidates.filter(r=>r.status==='fulfilled').map(r=>r.value);
+ if(valid.length){
+  // Select by actual dated price bars, not HTTP response time or host order.
+  const score=d=>{
+   const c=d?.chart?.result?.[0],q=c?.indicators?.quote?.[0],ts=c?.timestamp||[];
+   let last=0,count=0;
+   for(let i=0;i<ts.length;i++)if(Number(q?.close?.[i])>0&&Number(ts[i])*1000<=Date.now()+120000){
+    last=Math.max(last,Number(ts[i]));count++;
+   }
+   return [last,count];
+  };
+  if(provider==='yahoo')valid.sort((a,b)=>{const x=score(a),y=score(b);return y[0]-x[0]||y[1]-x[1]});
+  const ttl=provider==='nasdaq'?8:interval==='1d'?20:10;
+  res.setHeader('Cache-Control','public, max-age=0, s-maxage='+ttl+', must-revalidate');
+  return res.status(200).json(valid[0]);
  }
  res.setHeader('Cache-Control','no-store');
  return res.status(503).json({error:'INJC upstream unavailable',detail:error});
