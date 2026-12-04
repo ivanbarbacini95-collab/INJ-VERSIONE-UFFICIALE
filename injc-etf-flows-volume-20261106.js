@@ -139,6 +139,17 @@
  };
  const byDay=new Map();
  const dailyPrice=new Map();
+ const dailyMetrics=new Map();
+ const marketQuotes=new Map();
+ function rememberMetrics(date,row,priority=0){
+   const old=dailyMetrics.get(date)||{};
+   const next={...old};
+   for(const key of ['open','high','low']){
+     const n=Number(row?.[key]);
+     if(Number.isFinite(n)&&n>0&&(!old[key]||priority>=old[key].priority))next[key]={value:n,priority};
+   }
+   dailyMetrics.set(date,next);
+ }
  const usdPrice=v=>Number.isFinite(v)&&v>0?'$'+v.toLocaleString(lang()==='en'?'en-US':'it-IT',
    {minimumFractionDigits:2,maximumFractionDigits:2}):'—';
  const usdEstimate=v=>Number.isFinite(v)&&v>=0?'$'+v.toLocaleString(lang()==='en'?'en-US':'it-IT',
@@ -158,7 +169,12 @@
    const volume=Number(v);
    if(!validVolume(k,volume))return;
    const previous=byDay.get(k);
-   if(!previous||priority>previous.priority||(priority===previous.priority&&volume>previous.volume))
+   // A dated official historical total supersedes partial public feeds.
+   // Otherwise keep the largest reported cumulative total, not a smaller delayed bar.
+   // Intraday sums (priority 0) only fill a missing reported daily total.
+   if(!previous||priority===4||(previous.priority!==4&&(
+     (previous.priority===0&&priority>0)||
+     ((priority>0||previous.priority===0)&&volume>previous.volume))))
      byDay.set(k,{volume,priority});
  }
  function parseYahooVolume(data){
@@ -171,7 +187,7 @@
      const v=q.volume?.[i],close=q.close?.[i];
      if(v===null||v===undefined||!(Number(close)>0))return;
      const k=nyDay(Number(timestamp)*1000);
-     if(validVolume(k,Number(v))){mergeVolume(k,v,2);rememberPrice(k,close,2);added++;}
+     if(validVolume(k,Number(v))){mergeVolume(k,v,2);rememberPrice(k,close,2);rememberMetrics(k,{open:q.open?.[i],high:q.high?.[i],low:q.low?.[i]},2);added++;}
    });
    if(!added)throw Error('No actual dated INJC volume');
    if(!lastVolumeSource)lastVolumeSource='Yahoo Finance · '+tr('dati potenzialmente ritardati','potential delay');
@@ -234,22 +250,31 @@
  // One canonical session for chart bars AND the performance share count.
  // On weekends the latest completed session may be shown, but must retain
  // its own market date rather than masquerading as today's live volume.
- function publishTradingVolume(points,session){
-   const today=nyDay(Date.now());
-   // The selected chart mode must never change the session totals.
-   const daily=[...byDay].filter(([date,row])=>date<=today&&row.volume>0).map(([date,row])=>({date,volume:row.volume,price:dailyPrice.get(date)?.price})).sort((a,b)=>a.date.localeCompare(b.date));
-   const intraday=intradayPoints.filter(p=>p.date<=today&&p.volume>0).at(-1);
-   let latest=daily.at(-1);
-   if(intraday&&(!latest||intraday.date>latest.date||(intraday.date===latest.date&&intraday.volume>latest.volume)))latest=intraday;
-   const snapshot={ticker:'INJC',date:latest?.date||today,shares:latest?.volume??null,price:latest?.price??null,
-     source:lastVolumeSource||intradaySource};
-  window.__injcEtfTradedShares=snapshot;
+ function syncVolumeDays(){
+   volumeDays=[...byDay.keys()].filter(date=>validVolume(date,byDay.get(date).volume)).sort();
+ }
+ function publishTradingVolume(){
+   syncVolumeDays();
+   const date=volumeDays.at(-1), row=byDay.get(date), metrics=dailyMetrics.get(date)||{};
+   const snapshot={ticker:'INJC',date:date||null,shares:row?.volume??null,price:dailyPrice.get(date)?.price??null,
+     open:metrics.open?.value??null,high:metrics.high?.value??null,low:metrics.low?.value??null,
+     previous:dailyPrice.get(volumeDays.at(-2))?.price??null,
+     source:row?.priority===4?'Nasdaq historical':lastVolumeSource||intradaySource};
+   window.__injcEtfTradedShares=snapshot;
    window.dispatchEvent(new CustomEvent('injc:traded-shares',{detail:snapshot}));
+ }
+ function applyMarketQuote(p){
+   if(!p||!validVolume(p.date,p.volume)||!Number.isFinite(p.price)||p.price<=0)return false;
+   mergeVolume(p.date,p.volume,2);
+   rememberPrice(p.date,p.price,p.date===nyDay(Date.now())?3:1);
+   rememberMetrics(p.date,p,p.date===nyDay(Date.now())?3:1);
+   return true;
  }
  function drawVolume(newData=false){
    const scroller=$('etfVolumeHistory'),axis=$('etfVolumeRightAxis'),empty=$('etfVolumeEmpty');
    if(!scroller||!axis)return;
    const session=volumeMode==='session';
+   syncVolumeDays();
    // Session feed is cumulative; each volume candle shows incremental shares.
    // Historical feed has one total per trading day and stays undifferenced.
    const pts=session?intradayPoints.map((p,i,all)=>({
@@ -260,7 +285,7 @@
      volumeDays.map(date=>({date,volume:byDay.get(date)?.volume??null,
        price:dailyPrice.get(date)?.price??null}));
    const source=session?intradaySource:lastVolumeSource;
-   publishTradingVolume(pts,session);
+   publishTradingVolume();
    setText('etfVolumeSourceLabel',source||tr('In attesa del volume riportato','Awaiting reported volume'));
    const good=pts.map((p,i)=>({...p,i})).filter(p=>Number.isFinite(p.volume));
    if(empty){
@@ -407,14 +432,17 @@
      const hasCache=cached?.ticker==='INJC'&&Array.isArray(cached.sessions);
      const hasChart=chart?.meta?.symbol?.toUpperCase()==='INJC'&&
        Array.isArray(chart.timestamp)&&chart.timestamp.length>0&&chart.indicators?.quote?.[0];
-     if(hasCache||hasChart){byDay.clear();dailyPrice.clear();lastVolumeSource='';}
+     // Keep previously observed dated totals during temporary or partial provider responses.
+     if(hasCache||hasChart)lastVolumeSource='';
      if(hasCache){
        cached.sessions.forEach(row=>{
          // Saved daily history is canonical after the session closes.
          // Live Yahoo fills gaps; it must not replace a stored historical bar.
-         const priority=row.date===nyDay(Date.now())?2:3;
+         const priority=row.date===nyDay(Date.now())?2:
+           row.verifiedSource==='https://www.nasdaq.com/market-activity/etf/injc/historical'?4:3;
          mergeVolume(row.date,row.volume,priority);
          rememberPrice(row.date,row.close,priority);
+         rememberMetrics(row.date,row,priority);
        });
        if(cached.sessions.length)lastVolumeSource=tr('Storico INJC · Yahoo Finance · sincronizzato','INJC history · Yahoo Finance · synced');
      }
@@ -442,7 +470,7 @@
            &&q.session==='regular'&&quoteDate>='2026-11-05'
            &&quoteDate<=nyDay(Date.now())
            &&Number.isSafeInteger(Number(q.volume))&&Number(q.volume)>0){
-         mergeVolume(quoteDate,q.volume,quoteDate===nyDay(Date.now())?2:0);
+         applyMarketQuote({...q,date:quoteDate,volume:Number(q.volume),price:Number(q.price)});
          if(!lastVolumeSource)lastVolumeSource=tr(
            'Snapshot INJC '+quoteDate+' · dato potenzialmente parziale',
            'INJC snapshot '+quoteDate+' · potentially partial');
@@ -460,16 +488,18 @@
        intradayPoints=yahooPts;
        intradaySource=tr('Volumi intraday Yahoo · feed potenzialmente ritardato','Yahoo intraday volumes · potentially delayed');
      }
-     const today=nyDay(Date.now()),start=new Date('2026-11-05T12:00:00Z'),keys=[];
-     const weekdays=new Set();
-     for(let i=0;i<2500&&start.toISOString().slice(0,10)<=today;i++,start.setUTCDate(start.getUTCDate()+1)){
-       const day=start.getUTCDay(),key=start.toISOString().slice(0,10);
-       if(day!==0&&day!==6)weekdays.add(key);
+     // Partial intraday bars may fill a missing date, but never override a reported total.
+     const latest=intradayPoints.at(-1);
+     if(latest&&validVolume(latest.date,latest.volume)){
+       mergeVolume(latest.date,latest.volume,0);
+       rememberPrice(latest.date,latest.price,0);
      }
-     volumeDays=[...weekdays].filter(k=>k<=today);
+     for(const quote of marketQuotes.values())applyMarketQuote(quote);
+     syncVolumeDays();
      const signature=volumeMode+';'+volumeDays.join(',')+';'+[...byDay].map(([k,v])=>k+':'+v.volume).join(',')+
        ';'+intradayPoints.map(p=>p.time+':'+p.volume+':'+p.price).join(',')+
-       ';'+[...dailyPrice].map(([k,v])=>k+':'+v.price).join(',');
+       ';'+[...dailyPrice].map(([k,v])=>k+':'+v.price).join(',')+
+       ';'+JSON.stringify([...dailyMetrics]);
      if(signature!==volumeSnapshot){volumeSnapshot=signature;drawVolume(true);}
      // An unchanged feed must not tear down and rebuild the volume SVG.
    }catch(error){console.warn('INJC traded-volume chart:',error.message);drawVolume();}
@@ -510,6 +540,17 @@
    $('etfRefresh')?.addEventListener('click',refreshVolume);
    document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshVolume();});
    window.addEventListener('pageshow',event=>{if(event.persisted)refreshVolume();});
+   window.addEventListener('injc:market-volume',event=>{
+     const p=event.detail;
+     if(!p||!validVolume(p.date,p.volume)||!Number.isFinite(p.price)||p.price<=0)return;
+     const old=marketQuotes.get(p.date);
+     if(old&&old.time>p.time&&old.volume>=p.volume)return;
+     marketQuotes.set(p.date,p);
+     applyMarketQuote(p);
+     syncVolumeDays();
+     publishTradingVolume();
+     queueVolumeDraw();
+   });
    window.addEventListener('online',refreshVolume);
    refreshVolume();
    // Historic daily bars change less often than the quote; minimize mobile data and DOM work.

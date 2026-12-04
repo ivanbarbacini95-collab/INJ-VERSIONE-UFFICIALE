@@ -671,37 +671,33 @@
  }
  function renderPerformance(){
    const data=lastQuote,today=nyKey(new Date());
-   const volumeSnapshot=window.__injcEtfTradedShares;
-   const volumeDate=volumeSnapshot?.date;
-   const isCurrent=volumeDate===today;
-   // Keep Friday's reported shares visible on Saturday/Sunday/holidays, with
-   // an explicit historic label. When Nasdaq is open, never show yesterday's
-   // volume as today's. Both bar and summary read the SAME share snapshot.
-   const isLatestClosed=Boolean(volumeDate&&volumeDate<today&&(!data?.quoteTime||nyKey(new Date(data.quoteTime))<today));
-   const valid=volumeSnapshot?.ticker==='INJC'&&(isCurrent||isLatestClosed)
-     &&Number.isSafeInteger(volumeSnapshot.shares)&&volumeSnapshot.shares>0;
+   const row=window.__injcEtfTradedShares;
+   const valid=row?.ticker==='INJC'&&row.date&&Number.isSafeInteger(row.shares)&&row.shares>0;
+   const date=valid?row.date:today;
    const quoteDate=data?.quoteTime?nyKey(new Date(data.quoteTime)):null;
-   const date=quoteDate===today?today:valid?volumeDate:quoteDate||today;
-   const quoteVolume=data?.session==='regular'&&quoteDate===date&&Number.isSafeInteger(data.volume)&&data.volume>0?data.volume:null;
-   const shares=valid&&volumeDate===date?Math.max(volumeSnapshot.shares,quoteVolume||0):quoteVolume;
-   const sameDay=quoteDate===date;
-   const regular=sameDay&&data?.session==='regular';
-   const referencePrice=isLatestClosed&&valid&&Number.isFinite(volumeSnapshot.price)&&volumeSnapshot.price>0
-     ?volumeSnapshot.price
-     :sameDay&&Number.isFinite(data?.price)&&data.price>0?data.price:null;
-   setText('etfVolume',shares!==null?count(shares):'—');
-   setText('etfNotional',shares!==null&&referencePrice!==null
-     ?shortUsd(shares*referencePrice):'—');
-   setText('etfDayHigh',regular?usd(data.high):'—');
-   setText('etfDayLow',regular?usd(data.low):'—');
-   setText('etfDayOpen',regular?usd(data.open):'—');
-   setText('etfPreviousClose',sameDay?usd(data.previous):'—');
-   setText('etfPerformanceSessionLabel',date!==today
-     ?tr('ULTIMA SEDUTA '+date+' · NASDAQ','LAST SESSION '+date+' · NASDAQ')
-     :regular||shares!==null
-       ?tr('SEDUTA '+today+' · NASDAQ','SESSION '+today+' · NASDAQ')
-       :tr('SEDUTA '+today+' · IN ATTESA DI SCAMBI',
-           'SESSION '+today+' · AWAITING TRADES'));
+   const regular=quoteDate===date&&data?.session==='regular';
+   const metric=key=>Number.isFinite(row?.[key])?row[key]:regular?data[key]:null;
+   const shares=valid?row.shares:null;
+   const price=valid?row.price:null;
+   setText('etfVolume',shares===null?'—':count(shares));
+   setText('etfNotional',shares!==null&&Number.isFinite(price)?shortUsd(shares*price):'—');
+   setText('etfDayHigh',valid?usd(metric('high')):'—');
+   setText('etfDayLow',valid?usd(metric('low')):'—');
+   setText('etfDayOpen',valid?usd(metric('open')):'—');
+   setText('etfPreviousClose',valid?usd(metric('previous')):'—');
+   setText('etfPerformanceSessionLabel',valid
+     ?date===today?tr('SEDUTA '+date+' · NASDAQ','SESSION '+date+' · NASDAQ')
+       :tr('ULTIMA SEDUTA '+date+' · NASDAQ','LAST SESSION '+date+' · NASDAQ')
+     :tr('SEDUTA '+today+' · IN ATTESA DI SCAMBI','SESSION '+today+' · AWAITING TRADES'));
+ }
+ function publishMarketVolume(data){
+   if(!data||data.session!=='regular'||!Number.isSafeInteger(data.volume)||data.volume<=0||
+     !Number.isFinite(data.quoteTime)||!Number.isFinite(data.price)||data.price<=0||
+     pointSession(data.quoteTime)!=='regular')return;
+   window.dispatchEvent(new CustomEvent('injc:market-volume',{detail:{
+     date:nyKey(new Date(data.quoteTime)),volume:data.volume,price:data.price,time:data.quoteTime,
+     open:data.open,high:data.high,low:data.low
+   }}));
  }
  function displayQuote(data,source){
    const prevTime=lastQuote?.quoteTime||0;
@@ -733,11 +729,13 @@
        // rolling back the newer last-sale price.
        lastQuote={...prior,open:data.open,high:data.high,low:data.low,
          volume:data.volume,previous:Number.isFinite(prior.previous)?prior.previous:data.previous};
+       publishMarketVolume(lastQuote);
        renderPerformance();
      }
      return;
    }
    lastQuote=data;quoteSource=source;lastGoodAt=Date.now();
+   publishMarketVolume(data);
    const pre=data.session==='pre'&&nyKey(new Date(data.quoteTime))===nyKey(new Date());
    const priceCaption=$('etfQuoteCaption');
    if(priceCaption)priceCaption.textContent=quoteDay===today
