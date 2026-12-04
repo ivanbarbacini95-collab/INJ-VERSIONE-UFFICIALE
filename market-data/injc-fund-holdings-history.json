@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "ticker": "INJC",
   "source": "https://canaryetfs.com/injc/",
-  "updatedAt": "2026-12-03",
+  "updatedAt": "2026-12-04",
   "points": [
     {
       "date": "2026-11-13",
@@ -55,6 +55,10 @@
     {
       "date": "2026-12-03",
       "injHeld": 2011378.72882
+    },
+    {
+      "date": "2026-12-04",
+      "injHeld": 2011593.71313
     }
   ]
 }

@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "ticker": "INJC",
-  "asOf": "2026-12-03",
-  "injHeld": 2011378.72882,
-  "officialNetAssetsUsd": 12370239,
-  "officialInjMarketValueUsd": 12371548.06,
+  "asOf": "2026-12-04",
+  "injHeld": 2011593.71313,
+  "officialNetAssetsUsd": 12387690,
+  "officialInjMarketValueUsd": 12388993.3,
   "sharesOutstanding": 630000,
   "source": "https://canaryetfs.com/injc/",
   "sourceType": "issuer_holdings",
-  "verifiedAt": "2026-12-03T05:19:12.105Z"
+  "verifiedAt": "2026-12-04T06:10:31.327Z"
 }
