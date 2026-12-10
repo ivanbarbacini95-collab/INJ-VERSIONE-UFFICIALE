@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "ticker": "INJC",
-  "generatedAt": "2026-12-09T22:59:25.016Z",
+  "generatedAt": "2026-12-10T11:10:52.154Z",
   "source": "Yahoo Finance · quotes may be delayed",
   "quote": {
     "price": 16.44499969482422,
@@ -634,7 +634,7 @@
           "high": 16.489999771118164,
           "low": 16.469999313354492,
           "close": 16.469999313354492,
-          "volume": 201
+          "volume": 524
         },
         {
           "time": "2026-12-07T14:51:00.000Z",
