@@ -7,7 +7,7 @@
   "unit": "ETF shares",
   "note": "Reported daily INJC ETF shares traded and same-session reported close used only for indicative valuation. Not fund flows. Latest session may be partial.",
   "source": "Yahoo Finance / Nasdaq historical · daily quote bars · potentially delayed",
-  "generatedAt": "2026-12-16T05:30:03.422Z",
+  "generatedAt": "2026-12-16T20:42:08.913Z",
   "sessions": [
     {
       "date": "2026-11-05",
@@ -212,6 +212,14 @@
       "open": 15.279999732971191,
       "high": 15.279999732971191,
       "low": 15.279999732971191
+    },
+    {
+      "date": "2026-12-16",
+      "volume": 6350,
+      "close": 15.140000343322754,
+      "open": 15.140000343322754,
+      "high": 15.149999618530273,
+      "low": 15.119999885559082
     }
   ]
 }
