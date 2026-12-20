@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-20T17:44:13.857Z",
+  "generatedAt": "2026-12-20T20:48:18.960Z",
   "type": "static-snapshot",
   "groups": {
     "indices": {
@@ -131,8 +131,8 @@
           "name": "ASX 200",
           "symbol": "^AXJO",
           "price": 8788.3,
-          "change": 0.7324285910778938,
-          "previous": 8724.4,
+          "change": 0,
+          "previous": 8788.3,
           "time": 1797552000,
           "currency": "",
           "source": "CNBC"
@@ -206,7 +206,7 @@
       ],
       "available": 18,
       "fresh": 18,
-      "updatedAt": "2026-12-20T17:44:14.228Z",
+      "updatedAt": "2026-12-20T20:48:19.138Z",
       "source": "CNBC",
       "status": "complete"
     },
@@ -391,7 +391,7 @@
       ],
       "available": 16,
       "fresh": 16,
-      "updatedAt": "2026-12-20T17:44:14.255Z",
+      "updatedAt": "2026-12-20T20:48:19.140Z",
       "source": "CNBC",
       "status": "complete"
     },
@@ -1027,7 +1027,7 @@
       ],
       "available": 57,
       "fresh": 57,
-      "updatedAt": "2026-12-20T17:44:14.400Z",
+      "updatedAt": "2026-12-20T20:48:19.440Z",
       "source": "CNBC",
       "status": "complete"
     },
@@ -1048,10 +1048,10 @@
           "id": "gbpusd",
           "name": "GBP / USD",
           "symbol": "GBPUSD=X",
-          "price": 1.2771,
-          "change": 0,
+          "price": 1.2764,
+          "change": -0.05481168271865844,
           "previous": 1.2771,
-          "time": 1797631140,
+          "time": 1797789600,
           "currency": "",
           "source": "CNBC"
         },
@@ -1081,10 +1081,10 @@
           "id": "audusd",
           "name": "AUD / USD",
           "symbol": "AUDUSD=X",
-          "price": 0.646,
-          "change": 0,
+          "price": 0.6457,
+          "change": -0.04643962848296379,
           "previous": 0.646,
-          "time": 1797631140,
+          "time": 1797798960,
           "currency": "",
           "source": "CNBC"
         },
@@ -1114,10 +1114,10 @@
           "id": "eurgbp",
           "name": "EUR / GBP",
           "symbol": "EURGBP=X",
-          "price": 0.835,
-          "change": 0,
-          "previous": 0.835,
-          "time": 1797631140,
+          "price": 0.8355,
+          "change": 0.07186489399928497,
+          "previous": 0.8349,
+          "time": 1797789600,
           "currency": "",
           "source": "CNBC"
         },
@@ -1136,10 +1136,10 @@
           "id": "nzdusd",
           "name": "NZD / USD",
           "symbol": "NZDUSD=X",
-          "price": 0.5345,
-          "change": 0,
+          "price": 0.5348,
+          "change": 0.05612722170253992,
           "previous": 0.5345,
-          "time": 1797631140,
+          "time": 1797799620,
           "currency": "",
           "source": "CNBC"
         },
@@ -1147,10 +1147,10 @@
           "id": "usdcad",
           "name": "USD / CAD",
           "symbol": "CAD=X",
-          "price": 1.4423,
-          "change": 0,
+          "price": 1.4427,
+          "change": 0.027733481245251212,
           "previous": 1.4423,
-          "time": 1797631140,
+          "time": 1797797040,
           "currency": "",
           "source": "CNBC"
         },
@@ -1158,17 +1158,17 @@
           "id": "usdsek",
           "name": "USD / SEK",
           "symbol": "SEK=X",
-          "price": 10.5399,
-          "change": 0,
+          "price": 10.542,
+          "change": 0.019924287706718502,
           "previous": 10.5399,
-          "time": 1797631200,
+          "time": 1797799680,
           "currency": "",
           "source": "CNBC"
         }
       ],
       "available": 12,
       "fresh": 12,
-      "updatedAt": "2026-12-20T17:44:14.514Z",
+      "updatedAt": "2026-12-20T20:48:19.494Z",
       "source": "CNBC",
       "status": "complete"
     },
@@ -1309,7 +1309,7 @@
       ],
       "available": 12,
       "fresh": 12,
-      "updatedAt": "2026-12-20T17:44:14.557Z",
+      "updatedAt": "2026-12-20T20:48:19.578Z",
       "source": "CNBC",
       "status": "complete"
     },
@@ -1472,7 +1472,7 @@
       ],
       "available": 14,
       "fresh": 14,
-      "updatedAt": "2026-12-20T17:44:14.617Z",
+      "updatedAt": "2026-12-20T20:48:19.648Z",
       "source": "CNBC",
       "status": "complete"
     },
@@ -1624,7 +1624,7 @@
       ],
       "available": 13,
       "fresh": 13,
-      "updatedAt": "2026-12-20T17:44:14.730Z",
+      "updatedAt": "2026-12-20T20:48:19.924Z",
       "source": "CNBC",
       "status": "complete"
     }
