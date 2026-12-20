@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-20T06:55:40.130Z",
+  "generatedAt": "2026-12-20T13:07:17.899Z",
   "type": "static-snapshot",
   "groups": {
     "sectors": {
@@ -184,7 +184,7 @@
       ],
       "available": 16,
       "fresh": 16,
-      "updatedAt": "2026-12-20T06:55:40.401Z",
+      "updatedAt": "2026-12-20T13:07:18.341Z",
       "source": "CNBC",
       "status": "complete"
     },
@@ -391,7 +391,7 @@
       ],
       "available": 18,
       "fresh": 18,
-      "updatedAt": "2026-12-20T06:55:40.414Z",
+      "updatedAt": "2026-12-20T13:07:18.365Z",
       "source": "CNBC",
       "status": "complete"
     },
@@ -1027,7 +1027,7 @@
       ],
       "available": 57,
       "fresh": 57,
-      "updatedAt": "2026-12-20T06:55:40.417Z",
+      "updatedAt": "2026-12-20T13:07:18.375Z",
       "source": "CNBC",
       "status": "complete"
     },
@@ -1168,7 +1168,7 @@
       ],
       "available": 12,
       "fresh": 12,
-      "updatedAt": "2026-12-20T06:55:40.477Z",
+      "updatedAt": "2026-12-20T13:07:18.464Z",
       "source": "CNBC",
       "status": "complete"
     },
@@ -1309,7 +1309,7 @@
       ],
       "available": 12,
       "fresh": 12,
-      "updatedAt": "2026-12-20T06:55:40.524Z",
+      "updatedAt": "2026-12-20T13:07:18.491Z",
       "source": "CNBC",
       "status": "complete"
     },
@@ -1472,7 +1472,7 @@
       ],
       "available": 14,
       "fresh": 14,
-      "updatedAt": "2026-12-20T06:55:40.553Z",
+      "updatedAt": "2026-12-20T13:07:18.513Z",
       "source": "CNBC",
       "status": "complete"
     },
@@ -1624,7 +1624,7 @@
       ],
       "available": 13,
       "fresh": 13,
-      "updatedAt": "2026-12-20T06:55:40.640Z",
+      "updatedAt": "2026-12-20T13:07:18.612Z",
       "source": "CNBC",
       "status": "complete"
     }
