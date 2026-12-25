@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-25T01:18:27.396Z",
+  "generatedAt": "2026-12-25T07:45:36.510Z",
   "type": "static-snapshot",
   "groups": {
     "indices": {
@@ -10,9 +10,9 @@
           "name": "S&P 500",
           "symbol": "^GSPC",
           "price": 7430.93,
-          "change": 0.7113969890654381,
-          "previous": 7378.44,
-          "time": 1798137666,
+          "change": 0,
+          "previous": 7430.93,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -21,9 +21,9 @@
           "name": "NASDAQ",
           "symbol": "^IXIC",
           "price": 25187.151,
-          "change": 0.6320238130530731,
-          "previous": 25028.962,
-          "time": 1798139759,
+          "change": 0,
+          "previous": 25187.151,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -32,9 +32,9 @@
           "name": "Dow Jones",
           "symbol": "^DJI",
           "price": 50539.15,
-          "change": 0.8635413477623421,
-          "previous": 50106.46,
-          "time": 1798138251,
+          "change": 0,
+          "previous": 50539.15,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -45,7 +45,7 @@
           "price": 2701.397,
           "change": 0,
           "previous": 2701.397,
-          "time": 1798136520,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -54,9 +54,9 @@
           "name": "Euro Stoxx 50",
           "symbol": "^STOXX50E",
           "price": 6257.19,
-          "change": 0.2513818793559164,
-          "previous": 6241.5,
-          "time": 1798131600,
+          "change": 0,
+          "previous": 6257.19,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -78,7 +78,7 @@
           "price": 8382.2,
           "change": 0.31738888995271886,
           "previous": 8355.68,
-          "time": 1798131902,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -89,7 +89,7 @@
           "price": 10938,
           "change": 0.2803596084133497,
           "previous": 10907.42,
-          "time": 1798129680,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -97,10 +97,10 @@
           "id": "nikkei",
           "name": "Nikkei 225",
           "symbol": "^N225",
-          "price": 60549.84,
-          "change": -0.10814085333774592,
+          "price": 60245.04,
+          "change": -0.6109834482628917,
           "previous": 60615.39,
-          "time": 1798160605,
+          "time": 1798181103,
           "currency": "",
           "source": "CNBC"
         },
@@ -111,7 +111,7 @@
           "price": 22697.41,
           "change": 0.45995550045609956,
           "previous": 22593.49,
-          "time": 1798085354,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -122,7 +122,7 @@
           "price": 25280.4,
           "change": -0.9621562328606115,
           "previous": 25526,
-          "time": 1798106900,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -133,7 +133,7 @@
           "price": 9026.9,
           "change": 0.6511679768077094,
           "previous": 8968.5,
-          "time": 1798087604,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -153,9 +153,9 @@
           "name": "Nasdaq 100",
           "symbol": "^NDX",
           "price": 28003.512,
-          "change": 0.49693088565951893,
-          "previous": 27865.042,
-          "time": 1798139759,
+          "change": 0,
+          "previous": 28003.512,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -164,9 +164,9 @@
           "name": "VIX Volatilità",
           "symbol": "^VIX",
           "price": 14.82,
-          "change": -5.484693877551017,
-          "previous": 15.68,
-          "time": 1798136100,
+          "change": 0,
+          "previous": 14.82,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -177,7 +177,7 @@
           "price": 19532.3,
           "change": 0.3493575417559347,
           "previous": 19464.3,
-          "time": 1798117230,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -196,17 +196,17 @@
           "id": "shanghai",
           "name": "Shanghai Composite",
           "symbol": "000001.SS",
-          "price": 3583.568,
-          "change": -0.00435301379235753,
+          "price": 3557.737,
+          "change": -0.7251395475767697,
           "previous": 3583.724,
-          "time": 1798160580,
+          "time": 1798182000,
           "currency": "",
           "source": "CNBC"
         }
       ],
       "available": 18,
       "fresh": 18,
-      "updatedAt": "2026-12-25T01:18:28.033Z",
+      "updatedAt": "2026-12-25T07:45:36.969Z",
       "source": "CNBC",
       "status": "complete"
     },
@@ -219,7 +219,7 @@
           "price": 345.67,
           "change": 0.9461787810647548,
           "previous": 342.43,
-          "time": 1798135200,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -230,7 +230,7 @@
           "price": 466.63,
           "change": 1.3950153190934511,
           "previous": 460.21,
-          "time": 1798135200,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -241,7 +241,7 @@
           "price": 141.83,
           "change": 0.7243803707123186,
           "previous": 140.81,
-          "time": 1798135200,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -252,7 +252,7 @@
           "price": 311.5,
           "change": 0.8123240234311657,
           "previous": 308.99,
-          "time": 1798135800,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -263,7 +263,7 @@
           "price": 47.45,
           "change": 1.1942844956280618,
           "previous": 46.89,
-          "time": 1798135800,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -274,7 +274,7 @@
           "price": 160.16,
           "change": 0.6156552330694787,
           "previous": 159.18,
-          "time": 1798135800,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -285,7 +285,7 @@
           "price": 209.73,
           "change": 0.5899280575539567,
           "previous": 208.5,
-          "time": 1798135800,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -296,7 +296,7 @@
           "price": 1349.81,
           "change": 1.5482647848754416,
           "previous": 1329.23,
-          "time": 1798135800,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -307,7 +307,7 @@
           "price": 257.76,
           "change": 0.6206815786391706,
           "previous": 256.17,
-          "time": 1798135800,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -318,7 +318,7 @@
           "price": 588.78,
           "change": 0.4058663028649434,
           "previous": 586.4,
-          "time": 1798135800,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -329,7 +329,7 @@
           "price": 360.12,
           "change": 1.1374168000674034,
           "previous": 356.07,
-          "time": 1798135800,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -340,7 +340,7 @@
           "price": 274.21,
           "change": 0.35499926804274384,
           "previous": 273.24,
-          "time": 1798135200,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -351,7 +351,7 @@
           "price": 393.52,
           "change": -0.12689711182173324,
           "previous": 394.02,
-          "time": 1798135200,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -362,7 +362,7 @@
           "price": 124.71,
           "change": 1.1025537089582427,
           "previous": 123.35,
-          "time": 1798135200,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -373,7 +373,7 @@
           "price": 1051.81,
           "change": 0.5006831841157355,
           "previous": 1046.57,
-          "time": 1798135200,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -384,7 +384,7 @@
           "price": 83.95,
           "change": 0.5028133604692897,
           "previous": 83.53,
-          "time": 1798135800,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -395,7 +395,7 @@
           "price": 129.14,
           "change": 1.2148287483344955,
           "previous": 127.59,
-          "time": 1798135800,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -406,7 +406,7 @@
           "price": 292.91,
           "change": 1.2058599958537863,
           "previous": 289.42,
-          "time": 1798135200,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -417,7 +417,7 @@
           "price": 736.89,
           "change": 0.9134233518665491,
           "previous": 730.22,
-          "time": 1798135200,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -428,7 +428,7 @@
           "price": 204.29,
           "change": 1.545879312058851,
           "previous": 201.18,
-          "time": 1798135800,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -439,7 +439,7 @@
           "price": 508.25,
           "change": 0.703388151377049,
           "previous": 504.7,
-          "time": 1798135200,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -450,7 +450,7 @@
           "price": 51.18,
           "change": -0.6792159906850448,
           "previous": 51.53,
-          "time": 1798135800,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -461,7 +461,7 @@
           "price": 209.3,
           "change": 2.0676875060957833,
           "previous": 205.06,
-          "time": 1798135200,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -472,7 +472,7 @@
           "price": 156.67,
           "change": 1.8660598179453647,
           "previous": 153.8,
-          "time": 1798135800,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -483,7 +483,7 @@
           "price": 819.19,
           "change": 0.4389352754380127,
           "previous": 815.61,
-          "time": 1798135800,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -494,7 +494,7 @@
           "price": 447.41,
           "change": 1.5087576005082148,
           "previous": 440.76,
-          "time": 1798135800,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -505,7 +505,7 @@
           "price": 47.03,
           "change": 1.4014661492022462,
           "previous": 46.38,
-          "time": 1798135800,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -516,7 +516,7 @@
           "price": 292.62,
           "change": 0.6466258512760614,
           "previous": 290.74,
-          "time": 1798135800,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -527,7 +527,7 @@
           "price": 641.24,
           "change": 0.49523570712135534,
           "previous": 638.08,
-          "time": 1798135800,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -538,7 +538,7 @@
           "price": 332.4,
           "change": 0.298723635376108,
           "previous": 331.41,
-          "time": 1798135800,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -549,7 +549,7 @@
           "price": 176.49,
           "change": 0.7765659795580415,
           "previous": 175.13,
-          "time": 1798135800,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -560,7 +560,7 @@
           "price": 133.04,
           "change": 1.0174639331814728,
           "previous": 131.7,
-          "time": 1798135800,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -571,7 +571,7 @@
           "price": 275.76,
           "change": 0.6129597197898518,
           "previous": 274.08,
-          "time": 1798135800,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -582,7 +582,7 @@
           "price": 65.59,
           "change": 1.2972972972973063,
           "previous": 64.75,
-          "time": 1798135200,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -593,7 +593,7 @@
           "price": 120.04,
           "change": 1.8842301816330176,
           "previous": 117.82,
-          "time": 1798135800,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -604,7 +604,7 @@
           "price": 398.38,
           "change": -0.317778055798823,
           "previous": 399.65,
-          "time": 1798135200,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -615,7 +615,7 @@
           "price": 168.66,
           "change": 0.5604579060338732,
           "previous": 167.72,
-          "time": 1798135800,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -626,7 +626,7 @@
           "price": 1142.03,
           "change": 1.089650532875397,
           "previous": 1129.72,
-          "time": 1798135800,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -637,7 +637,7 @@
           "price": 136.24,
           "change": 0.642683016916612,
           "previous": 135.37,
-          "time": 1798135800,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -648,7 +648,7 @@
           "price": 147.72,
           "change": 0.9223201475712095,
           "previous": 146.37,
-          "time": 1798135800,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -659,7 +659,7 @@
           "price": 138.86,
           "change": 0.7107629823034589,
           "previous": 137.88,
-          "time": 1798135800,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -670,7 +670,7 @@
           "price": 350.35,
           "change": 1.166584851722452,
           "previous": 346.31,
-          "time": 1798135800,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -681,7 +681,7 @@
           "price": 234.48,
           "change": 1.147441980847197,
           "previous": 231.82,
-          "time": 1798135200,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -692,7 +692,7 @@
           "price": 115.13,
           "change": 1.0089489384102368,
           "previous": 113.98,
-          "time": 1798135800,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -703,7 +703,7 @@
           "price": 287.03,
           "change": 0.7688526892290382,
           "previous": 284.84,
-          "time": 1798135800,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -714,7 +714,7 @@
           "price": 33.29,
           "change": 0.8482278097546203,
           "previous": 33.01,
-          "time": 1798135800,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -725,7 +725,7 @@
           "price": 94.07,
           "change": 0.5128753071909298,
           "previous": 93.59,
-          "time": 1798135800,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -736,7 +736,7 @@
           "price": 141.93,
           "change": 1.5962777380100324,
           "previous": 139.7,
-          "time": 1798135200,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -747,7 +747,7 @@
           "price": 94.38,
           "change": 1.016804024403295,
           "previous": 93.43,
-          "time": 1798135800,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -758,7 +758,7 @@
           "price": 44.05,
           "change": 0.8239871824216038,
           "previous": 43.69,
-          "time": 1798135200,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -769,7 +769,7 @@
           "price": 1072.96,
           "change": 1.03867486557494,
           "previous": 1061.93,
-          "time": 1798135200,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -780,7 +780,7 @@
           "price": 59.93,
           "change": 1.404399323181038,
           "previous": 59.1,
-          "time": 1798135800,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -791,7 +791,7 @@
           "price": 346.83,
           "change": 0.737750152487715,
           "previous": 344.29,
-          "time": 1798135800,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -802,7 +802,7 @@
           "price": 296.16,
           "change": 0.9131797737494951,
           "previous": 293.48,
-          "time": 1798135800,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -813,7 +813,7 @@
           "price": 136.27,
           "change": 0.9856232399584997,
           "previous": 134.94,
-          "time": 1798135800,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -824,7 +824,7 @@
           "price": 24.44,
           "change": 1.0752688172043001,
           "previous": 24.18,
-          "time": 1798135800,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -835,14 +835,14 @@
           "price": 172.89,
           "change": 2.0120368185036597,
           "previous": 169.48,
-          "time": 1798135200,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         }
       ],
       "available": 57,
       "fresh": 57,
-      "updatedAt": "2026-12-25T01:18:28.035Z",
+      "updatedAt": "2026-12-25T07:45:37.126Z",
       "source": "CNBC",
       "status": "complete"
     },
@@ -855,7 +855,7 @@
           "price": 167.56,
           "change": 0.4496133325340157,
           "previous": 166.81,
-          "time": 1798135800,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -866,7 +866,7 @@
           "price": 56.1,
           "change": 1.044668587896247,
           "previous": 55.52,
-          "time": 1798135800,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -877,7 +877,7 @@
           "price": 62.08,
           "change": 0.8774780630484313,
           "previous": 61.54,
-          "time": 1798135800,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -888,7 +888,7 @@
           "price": 181.48,
           "change": 0.9568313306631104,
           "previous": 179.76,
-          "time": 1798135800,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -899,7 +899,7 @@
           "price": 169.66,
           "change": 0.6466156492851649,
           "previous": 168.57,
-          "time": 1798135800,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -910,7 +910,7 @@
           "price": 119.01,
           "change": 0.5236928794661644,
           "previous": 118.39,
-          "time": 1798135800,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -921,7 +921,7 @@
           "price": 89.01,
           "change": 0.7242276790766056,
           "previous": 88.37,
-          "time": 1798135800,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -932,7 +932,7 @@
           "price": 43.69,
           "change": 0.7843137254901933,
           "previous": 43.35,
-          "time": 1798135800,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -943,7 +943,7 @@
           "price": 45.17,
           "change": 1.1872759856630832,
           "previous": 44.64,
-          "time": 1798135800,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -954,7 +954,7 @@
           "price": 49.73,
           "change": 0.8517542080713758,
           "previous": 49.31,
-          "time": 1798135800,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -965,7 +965,7 @@
           "price": 118.03,
           "change": 1.2090550505916564,
           "previous": 116.62,
-          "time": 1798135800,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -976,7 +976,7 @@
           "price": 448.65,
           "change": -0.6708289054197736,
           "previous": 451.68,
-          "time": 1798136100,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -987,7 +987,7 @@
           "price": 157.14,
           "change": 0,
           "previous": 157.14,
-          "time": 1798135800,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -998,7 +998,7 @@
           "price": 14.95,
           "change": 0.47043010752687575,
           "previous": 14.88,
-          "time": 1798136100,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -1009,7 +1009,7 @@
           "price": 75.85,
           "change": 0.71703625016597,
           "previous": 75.31,
-          "time": 1798135800,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -1020,14 +1020,318 @@
           "price": 61.54,
           "change": 0.8687100475331944,
           "previous": 61.01,
-          "time": 1798135800,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         }
       ],
       "available": 16,
       "fresh": 16,
-      "updatedAt": "2026-12-25T01:18:28.037Z",
+      "updatedAt": "2026-12-25T07:45:37.177Z",
+      "source": "CNBC",
+      "status": "complete"
+    },
+    "commodities": {
+      "quotes": [
+        {
+          "id": "gold",
+          "name": "Oro",
+          "symbol": "GC=F",
+          "price": 3651.5,
+          "change": 0.9091913999889512,
+          "previous": 3618.6,
+          "time": 1798070400,
+          "currency": "",
+          "source": "CNBC"
+        },
+        {
+          "id": "silver",
+          "name": "Argento",
+          "symbol": "SI=F",
+          "price": 42.81,
+          "change": 2.399119764632718,
+          "previous": 41.807,
+          "time": 1798070400,
+          "currency": "",
+          "source": "CNBC"
+        },
+        {
+          "id": "wti",
+          "name": "Petrolio WTI",
+          "symbol": "CL=F",
+          "price": 80.63,
+          "change": -0.8119079837618504,
+          "previous": 81.29,
+          "time": 1798070400,
+          "currency": "",
+          "source": "CNBC"
+        },
+        {
+          "id": "brent",
+          "name": "Petrolio Brent",
+          "symbol": "BZ=F",
+          "price": 90.52,
+          "change": -0.1434087148373009,
+          "previous": 90.65,
+          "time": 1798070400,
+          "currency": "",
+          "source": "CNBC"
+        },
+        {
+          "id": "gas",
+          "name": "Gas naturale",
+          "symbol": "NG=F",
+          "price": 3.436,
+          "change": -3.0200395145357106,
+          "previous": 3.543,
+          "time": 1798070400,
+          "currency": "",
+          "source": "CNBC"
+        },
+        {
+          "id": "copper",
+          "name": "Rame",
+          "symbol": "HG=F",
+          "price": 5.5125,
+          "change": 0.7493374760120686,
+          "previous": 5.4715,
+          "time": 1798070400,
+          "currency": "",
+          "source": "CNBC"
+        },
+        {
+          "id": "corn",
+          "name": "Mais",
+          "symbol": "ZC=F",
+          "price": 446,
+          "change": -0.22371364653244186,
+          "previous": 447,
+          "time": 1798070400,
+          "currency": "",
+          "source": "CNBC"
+        },
+        {
+          "id": "platinum",
+          "name": "Platino",
+          "symbol": "PL=F",
+          "price": 1382.5,
+          "change": 2.9488420582321817,
+          "previous": 1342.9,
+          "time": 1798070400,
+          "currency": "",
+          "source": "CNBC"
+        },
+        {
+          "id": "palladium",
+          "name": "Palladio",
+          "symbol": "PA=F",
+          "price": 928,
+          "change": 1.1333914559720881,
+          "previous": 917.6,
+          "time": 1798070400,
+          "currency": "",
+          "source": "CNBC"
+        },
+        {
+          "id": "wheat",
+          "name": "Grano",
+          "symbol": "ZW=F",
+          "price": 549.75,
+          "change": -0.6326253953908734,
+          "previous": 553.25,
+          "time": 1798070400,
+          "currency": "",
+          "source": "CNBC"
+        },
+        {
+          "id": "soybeans",
+          "name": "Soia",
+          "symbol": "ZS=F",
+          "price": 1276,
+          "change": -0.6423982869379063,
+          "previous": 1284.25,
+          "time": 1798070400,
+          "currency": "",
+          "source": "CNBC"
+        },
+        {
+          "id": "sugar",
+          "name": "Zucchero",
+          "symbol": "SB=F",
+          "price": 17.48,
+          "change": -1.0752688172043112,
+          "previous": 17.67,
+          "time": null,
+          "currency": "",
+          "source": "CNBC"
+        }
+      ],
+      "available": 12,
+      "fresh": 12,
+      "updatedAt": "2026-12-25T07:45:37.279Z",
+      "source": "CNBC",
+      "status": "complete"
+    },
+    "etf": {
+      "quotes": [
+        {
+          "id": "spy",
+          "name": "S&P 500 ETF",
+          "symbol": "SPY",
+          "price": 740.23,
+          "change": 0.7883557540439012,
+          "previous": 734.44,
+          "time": 1798070400,
+          "currency": "",
+          "source": "CNBC"
+        },
+        {
+          "id": "qqq",
+          "name": "Nasdaq 100 ETF",
+          "symbol": "QQQ",
+          "price": 680.84,
+          "change": 0.528600537459778,
+          "previous": 677.26,
+          "time": 1798070400,
+          "currency": "",
+          "source": "CNBC"
+        },
+        {
+          "id": "iwm",
+          "name": "Small Caps ETF",
+          "symbol": "IWM",
+          "price": 268.07,
+          "change": 0.4873111669228214,
+          "previous": 266.77,
+          "time": 1798070400,
+          "currency": "",
+          "source": "CNBC"
+        },
+        {
+          "id": "efa",
+          "name": "Developed Markets",
+          "symbol": "EFA",
+          "price": 100.62,
+          "change": 0.8721804511278242,
+          "previous": 99.75,
+          "time": 1798070400,
+          "currency": "",
+          "source": "CNBC"
+        },
+        {
+          "id": "eem",
+          "name": "Emerging Markets",
+          "symbol": "EEM",
+          "price": 57.11,
+          "change": 0.29855988760099095,
+          "previous": 56.94,
+          "time": 1798070400,
+          "currency": "",
+          "source": "CNBC"
+        },
+        {
+          "id": "tlt",
+          "name": "Long Treasury",
+          "symbol": "TLT",
+          "price": 79.67,
+          "change": -0.27537864563774717,
+          "previous": 79.89,
+          "time": 1798070400,
+          "currency": "",
+          "source": "CNBC"
+        },
+        {
+          "id": "gld",
+          "name": "Gold ETF",
+          "symbol": "GLD",
+          "price": 332.44,
+          "change": 0.34107029670096267,
+          "previous": 331.31,
+          "time": 1798070400,
+          "currency": "",
+          "source": "CNBC"
+        },
+        {
+          "id": "vnq",
+          "name": "Real Estate ETF",
+          "symbol": "VNQ",
+          "price": 98.04,
+          "change": 1.1451562983596508,
+          "previous": 96.93,
+          "time": 1798070400,
+          "currency": "",
+          "source": "CNBC"
+        },
+        {
+          "id": "voo",
+          "name": "S&P 500 Vanguard",
+          "symbol": "VOO",
+          "price": 680.68,
+          "change": 0.7832511585898372,
+          "previous": 675.39,
+          "time": 1798070400,
+          "currency": "",
+          "source": "CNBC"
+        },
+        {
+          "id": "vti",
+          "name": "Total Stock Market",
+          "symbol": "VTI",
+          "price": 364.72,
+          "change": 0.7207754549722445,
+          "previous": 362.11,
+          "time": 1798070400,
+          "currency": "",
+          "source": "CNBC"
+        },
+        {
+          "id": "dia",
+          "name": "Dow Jones ETF",
+          "symbol": "DIA",
+          "price": 504.53,
+          "change": 0.8717036207689377,
+          "previous": 500.17,
+          "time": 1798070400,
+          "currency": "",
+          "source": "CNBC"
+        },
+        {
+          "id": "schd",
+          "name": "Dividend Equity",
+          "symbol": "SCHD",
+          "price": 34.82,
+          "change": 0.89829035062301,
+          "previous": 34.51,
+          "time": 1798070400,
+          "currency": "",
+          "source": "CNBC"
+        },
+        {
+          "id": "hyg",
+          "name": "High Yield ETF",
+          "symbol": "HYG",
+          "price": 76.37,
+          "change": 0.22309711286090383,
+          "previous": 76.2,
+          "time": 1798070400,
+          "currency": "",
+          "source": "CNBC"
+        },
+        {
+          "id": "iau",
+          "name": "Gold Trust",
+          "symbol": "IAU",
+          "price": 68.17,
+          "change": 0.3385340005887638,
+          "previous": 67.94,
+          "time": 1798070400,
+          "currency": "",
+          "source": "CNBC"
+        }
+      ],
+      "available": 14,
+      "fresh": 14,
+      "updatedAt": "2026-12-25T07:45:37.319Z",
       "source": "CNBC",
       "status": "complete"
     },
@@ -1037,10 +1341,10 @@
           "id": "eurusd",
           "name": "EUR / USD",
           "symbol": "EURUSD=X",
-          "price": 1.0699,
-          "change": -0.03737269924319886,
+          "price": 1.0698,
+          "change": -0.04671587405399302,
           "previous": 1.0703,
-          "time": 1798161480,
+          "time": 1798184700,
           "currency": "",
           "source": "CNBC"
         },
@@ -1048,10 +1352,10 @@
           "id": "gbpusd",
           "name": "GBP / USD",
           "symbol": "GBPUSD=X",
-          "price": 1.2779,
-          "change": -0.08600469116496479,
+          "price": 1.2794,
+          "change": 0.03127443315091849,
           "previous": 1.279,
-          "time": 1798161480,
+          "time": 1798184700,
           "currency": "",
           "source": "CNBC"
         },
@@ -1059,10 +1363,10 @@
           "id": "usdjpy",
           "name": "USD / JPY",
           "symbol": "JPY=X",
-          "price": 161.94,
-          "change": 0,
+          "price": 161.79,
+          "change": -0.09262689885143338,
           "previous": 161.94,
-          "time": 1798161480,
+          "time": 1798184700,
           "currency": "",
           "source": "CNBC"
         },
@@ -1070,10 +1374,10 @@
           "id": "usdchf",
           "name": "USD / CHF",
           "symbol": "CHF=X",
-          "price": 0.8617,
-          "change": -0.1159151501101241,
+          "price": 0.8626,
+          "change": -0.0115915150110113,
           "previous": 0.8627,
-          "time": 1798161420,
+          "time": 1798184640,
           "currency": "",
           "source": "CNBC"
         },
@@ -1081,10 +1385,10 @@
           "id": "audusd",
           "name": "AUD / USD",
           "symbol": "AUDUSD=X",
-          "price": 0.6514,
-          "change": 0,
+          "price": 0.6522,
+          "change": 0.1228124040528078,
           "previous": 0.6514,
-          "time": 1798161480,
+          "time": 1798184700,
           "currency": "",
           "source": "CNBC"
         },
@@ -1092,10 +1396,10 @@
           "id": "usdcny",
           "name": "USD / CNY",
           "symbol": "CNY=X",
-          "price": 6.6785,
-          "change": 0,
+          "price": 6.6832,
+          "change": 0.07037508422551575,
           "previous": 6.6785,
-          "time": 1798161000,
+          "time": 1798184700,
           "currency": "",
           "source": "CNBC"
         },
@@ -1114,10 +1418,10 @@
           "id": "eurgbp",
           "name": "EUR / GBP",
           "symbol": "EURGBP=X",
-          "price": 0.8367,
-          "change": 0.011953143676790567,
+          "price": 0.8358,
+          "change": -0.09562514941430234,
           "previous": 0.8366,
-          "time": 1798161480,
+          "time": 1798184700,
           "currency": "",
           "source": "CNBC"
         },
@@ -1125,10 +1429,10 @@
           "id": "eurjpy",
           "name": "EUR / JPY",
           "symbol": "EURJPY=X",
-          "price": 173.26,
-          "change": -0.034618047542123165,
+          "price": 173.08,
+          "change": -0.13847219016845935,
           "previous": 173.32,
-          "time": 1798161480,
+          "time": 1798184700,
           "currency": "",
           "source": "CNBC"
         },
@@ -1136,10 +1440,10 @@
           "id": "nzdusd",
           "name": "NZD / USD",
           "symbol": "NZDUSD=X",
-          "price": 0.5389,
-          "change": -0.05563798219584415,
+          "price": 0.5385,
+          "change": -0.12982195845697708,
           "previous": 0.5392,
-          "time": 1798161180,
+          "time": 1798182780,
           "currency": "",
           "source": "CNBC"
         },
@@ -1147,10 +1451,10 @@
           "id": "usdcad",
           "name": "USD / CAD",
           "symbol": "CAD=X",
-          "price": 1.4333,
-          "change": -0.05578411547311202,
+          "price": 1.4349,
+          "change": 0.05578411547313422,
           "previous": 1.4341,
-          "time": 1798161420,
+          "time": 1798183860,
           "currency": "",
           "source": "CNBC"
         },
@@ -1158,321 +1462,17 @@
           "id": "usdsek",
           "name": "USD / SEK",
           "symbol": "SEK=X",
-          "price": 10.4683,
-          "change": -0.04487730354245656,
+          "price": 10.4874,
+          "change": 0.1374964193640693,
           "previous": 10.473,
-          "time": 1798161420,
+          "time": 1798184640,
           "currency": "",
           "source": "CNBC"
         }
       ],
       "available": 12,
       "fresh": 12,
-      "updatedAt": "2026-12-25T01:18:28.123Z",
-      "source": "CNBC",
-      "status": "complete"
-    },
-    "commodities": {
-      "quotes": [
-        {
-          "id": "gold",
-          "name": "Oro",
-          "symbol": "GC=F",
-          "price": 3651.5,
-          "change": 0.9091913999889512,
-          "previous": 3618.6,
-          "time": 1798157207,
-          "currency": "",
-          "source": "CNBC"
-        },
-        {
-          "id": "silver",
-          "name": "Argento",
-          "symbol": "SI=F",
-          "price": 42.81,
-          "change": 2.399119764632718,
-          "previous": 41.807,
-          "time": 1798157217,
-          "currency": "",
-          "source": "CNBC"
-        },
-        {
-          "id": "wti",
-          "name": "Petrolio WTI",
-          "symbol": "CL=F",
-          "price": 80.63,
-          "change": -0.8119079837618504,
-          "previous": 81.29,
-          "time": 1798157194,
-          "currency": "",
-          "source": "CNBC"
-        },
-        {
-          "id": "brent",
-          "name": "Petrolio Brent",
-          "symbol": "BZ=F",
-          "price": 90.52,
-          "change": -0.1434087148373009,
-          "previous": 90.65,
-          "time": 1798157031,
-          "currency": "",
-          "source": "CNBC"
-        },
-        {
-          "id": "gas",
-          "name": "Gas naturale",
-          "symbol": "NG=F",
-          "price": 3.436,
-          "change": -3.0200395145357106,
-          "previous": 3.543,
-          "time": 1798157183,
-          "currency": "",
-          "source": "CNBC"
-        },
-        {
-          "id": "copper",
-          "name": "Rame",
-          "symbol": "HG=F",
-          "price": 5.5125,
-          "change": 0.7493374760120686,
-          "previous": 5.4715,
-          "time": 1798157073,
-          "currency": "",
-          "source": "CNBC"
-        },
-        {
-          "id": "corn",
-          "name": "Mais",
-          "symbol": "ZC=F",
-          "price": 446,
-          "change": -0.22371364653244186,
-          "previous": 447,
-          "time": 1798157194,
-          "currency": "",
-          "source": "CNBC"
-        },
-        {
-          "id": "platinum",
-          "name": "Platino",
-          "symbol": "PL=F",
-          "price": 1382.5,
-          "change": 2.9488420582321817,
-          "previous": 1342.9,
-          "time": 1798157200,
-          "currency": "",
-          "source": "CNBC"
-        },
-        {
-          "id": "palladium",
-          "name": "Palladio",
-          "symbol": "PA=F",
-          "price": 928,
-          "change": 1.1333914559720881,
-          "previous": 917.6,
-          "time": 1798157196,
-          "currency": "",
-          "source": "CNBC"
-        },
-        {
-          "id": "wheat",
-          "name": "Grano",
-          "symbol": "ZW=F",
-          "price": 549.75,
-          "change": -0.6326253953908734,
-          "previous": 553.25,
-          "time": 1798157217,
-          "currency": "",
-          "source": "CNBC"
-        },
-        {
-          "id": "soybeans",
-          "name": "Soia",
-          "symbol": "ZS=F",
-          "price": 1276,
-          "change": -0.6423982869379063,
-          "previous": 1284.25,
-          "time": 1798157194,
-          "currency": "",
-          "source": "CNBC"
-        },
-        {
-          "id": "sugar",
-          "name": "Zucchero",
-          "symbol": "SB=F",
-          "price": 17.48,
-          "change": -1.0752688172043112,
-          "previous": 17.67,
-          "time": 1798156505,
-          "currency": "",
-          "source": "CNBC"
-        }
-      ],
-      "available": 12,
-      "fresh": 12,
-      "updatedAt": "2026-12-25T01:18:28.140Z",
-      "source": "CNBC",
-      "status": "complete"
-    },
-    "etf": {
-      "quotes": [
-        {
-          "id": "spy",
-          "name": "S&P 500 ETF",
-          "symbol": "SPY",
-          "price": 740.23,
-          "change": 0.7883557540439012,
-          "previous": 734.44,
-          "time": 1798135800,
-          "currency": "",
-          "source": "CNBC"
-        },
-        {
-          "id": "qqq",
-          "name": "Nasdaq 100 ETF",
-          "symbol": "QQQ",
-          "price": 680.84,
-          "change": 0.528600537459778,
-          "previous": 677.26,
-          "time": 1798136100,
-          "currency": "",
-          "source": "CNBC"
-        },
-        {
-          "id": "iwm",
-          "name": "Small Caps ETF",
-          "symbol": "IWM",
-          "price": 268.07,
-          "change": 0.4873111669228214,
-          "previous": 266.77,
-          "time": 1798135800,
-          "currency": "",
-          "source": "CNBC"
-        },
-        {
-          "id": "efa",
-          "name": "Developed Markets",
-          "symbol": "EFA",
-          "price": 100.62,
-          "change": 0.8721804511278242,
-          "previous": 99.75,
-          "time": 1798135800,
-          "currency": "",
-          "source": "CNBC"
-        },
-        {
-          "id": "eem",
-          "name": "Emerging Markets",
-          "symbol": "EEM",
-          "price": 57.11,
-          "change": 0.29855988760099095,
-          "previous": 56.94,
-          "time": 1798135800,
-          "currency": "",
-          "source": "CNBC"
-        },
-        {
-          "id": "tlt",
-          "name": "Long Treasury",
-          "symbol": "TLT",
-          "price": 79.67,
-          "change": -0.27537864563774717,
-          "previous": 79.89,
-          "time": 1798136100,
-          "currency": "",
-          "source": "CNBC"
-        },
-        {
-          "id": "gld",
-          "name": "Gold ETF",
-          "symbol": "GLD",
-          "price": 332.44,
-          "change": 0.34107029670096267,
-          "previous": 331.31,
-          "time": 1798135800,
-          "currency": "",
-          "source": "CNBC"
-        },
-        {
-          "id": "vnq",
-          "name": "Real Estate ETF",
-          "symbol": "VNQ",
-          "price": 98.04,
-          "change": 1.1451562983596508,
-          "previous": 96.93,
-          "time": 1798135800,
-          "currency": "",
-          "source": "CNBC"
-        },
-        {
-          "id": "voo",
-          "name": "S&P 500 Vanguard",
-          "symbol": "VOO",
-          "price": 680.68,
-          "change": 0.7832511585898372,
-          "previous": 675.39,
-          "time": 1798135800,
-          "currency": "",
-          "source": "CNBC"
-        },
-        {
-          "id": "vti",
-          "name": "Total Stock Market",
-          "symbol": "VTI",
-          "price": 364.72,
-          "change": 0.7207754549722445,
-          "previous": 362.11,
-          "time": 1798135800,
-          "currency": "",
-          "source": "CNBC"
-        },
-        {
-          "id": "dia",
-          "name": "Dow Jones ETF",
-          "symbol": "DIA",
-          "price": 504.53,
-          "change": 0.8717036207689377,
-          "previous": 500.17,
-          "time": 1798135800,
-          "currency": "",
-          "source": "CNBC"
-        },
-        {
-          "id": "schd",
-          "name": "Dividend Equity",
-          "symbol": "SCHD",
-          "price": 34.82,
-          "change": 0.89829035062301,
-          "previous": 34.51,
-          "time": 1798135800,
-          "currency": "",
-          "source": "CNBC"
-        },
-        {
-          "id": "hyg",
-          "name": "High Yield ETF",
-          "symbol": "HYG",
-          "price": 76.37,
-          "change": 0.22309711286090383,
-          "previous": 76.2,
-          "time": 1798135800,
-          "currency": "",
-          "source": "CNBC"
-        },
-        {
-          "id": "iau",
-          "name": "Gold Trust",
-          "symbol": "IAU",
-          "price": 68.17,
-          "change": 0.3385340005887638,
-          "previous": 67.94,
-          "time": 1798135800,
-          "currency": "",
-          "source": "CNBC"
-        }
-      ],
-      "available": 14,
-      "fresh": 14,
-      "updatedAt": "2026-12-25T01:18:28.167Z",
+      "updatedAt": "2026-12-25T07:45:37.393Z",
       "source": "CNBC",
       "status": "complete"
     },
@@ -1507,7 +1507,7 @@
           "price": 70.76,
           "change": 0.014134275618382652,
           "previous": 70.75,
-          "time": 1798136100,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -1518,7 +1518,7 @@
           "price": 90.73,
           "change": -0.02203856749311006,
           "previous": 90.75,
-          "time": 1798136100,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -1529,7 +1529,7 @@
           "price": 81.13,
           "change": 0.061667488899841416,
           "previous": 81.08,
-          "time": 1798136100,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -1540,7 +1540,7 @@
           "price": 103.04,
           "change": 0.009705910899748815,
           "previous": 103.03,
-          "time": 1798135800,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -1551,7 +1551,7 @@
           "price": 76.37,
           "change": 0.22309711286090383,
           "previous": 76.2,
-          "time": 1798135800,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -1562,7 +1562,7 @@
           "price": 104.12,
           "change": -0.1151189562547894,
           "previous": 104.24,
-          "time": 1798135800,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -1595,7 +1595,7 @@
           "price": 95.39,
           "change": 0.010484378276376383,
           "previous": 95.38,
-          "time": 1798135800,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -1606,7 +1606,7 @@
           "price": 89.96,
           "change": 0.03335927943954875,
           "previous": 89.93,
-          "time": 1798136100,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         },
@@ -1617,14 +1617,14 @@
           "price": 101.76,
           "change": 0.2660360626662861,
           "previous": 101.49,
-          "time": 1798135800,
+          "time": 1798070400,
           "currency": "",
           "source": "CNBC"
         }
       ],
       "available": 13,
       "fresh": 13,
-      "updatedAt": "2026-12-25T01:18:28.402Z",
+      "updatedAt": "2026-12-25T07:45:37.478Z",
       "source": "CNBC",
       "status": "complete"
     }
