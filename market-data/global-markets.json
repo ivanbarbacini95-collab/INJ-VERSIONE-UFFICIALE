@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-27T15:10:07.813Z",
+  "generatedAt": "2026-12-27T19:49:22.325Z",
   "type": "static-snapshot",
   "groups": {
     "indices": {
@@ -206,7 +206,7 @@
       ],
       "available": 18,
       "fresh": 18,
-      "updatedAt": "2026-12-27T15:10:08.070Z",
+      "updatedAt": "2026-12-27T19:49:22.696Z",
       "source": "CNBC",
       "status": "complete"
     },
@@ -391,7 +391,7 @@
       ],
       "available": 16,
       "fresh": 16,
-      "updatedAt": "2026-12-27T15:10:08.072Z",
+      "updatedAt": "2026-12-27T19:49:22.732Z",
       "source": "CNBC",
       "status": "complete"
     },
@@ -1027,148 +1027,7 @@
       ],
       "available": 57,
       "fresh": 57,
-      "updatedAt": "2026-12-27T15:10:08.145Z",
-      "source": "CNBC",
-      "status": "complete"
-    },
-    "commodities": {
-      "quotes": [
-        {
-          "id": "gold",
-          "name": "Oro",
-          "symbol": "GC=F",
-          "price": 3651.5,
-          "change": 0.9091913999889512,
-          "previous": 3618.6,
-          "time": 1798156800,
-          "currency": "",
-          "source": "CNBC"
-        },
-        {
-          "id": "silver",
-          "name": "Argento",
-          "symbol": "SI=F",
-          "price": 42.81,
-          "change": 2.399119764632718,
-          "previous": 41.807,
-          "time": 1798156800,
-          "currency": "",
-          "source": "CNBC"
-        },
-        {
-          "id": "wti",
-          "name": "Petrolio WTI",
-          "symbol": "CL=F",
-          "price": 80.63,
-          "change": -0.8119079837618504,
-          "previous": 81.29,
-          "time": 1798156800,
-          "currency": "",
-          "source": "CNBC"
-        },
-        {
-          "id": "brent",
-          "name": "Petrolio Brent",
-          "symbol": "BZ=F",
-          "price": 90.52,
-          "change": -0.1434087148373009,
-          "previous": 90.65,
-          "time": 1798156800,
-          "currency": "",
-          "source": "CNBC"
-        },
-        {
-          "id": "gas",
-          "name": "Gas naturale",
-          "symbol": "NG=F",
-          "price": 3.436,
-          "change": -3.0200395145357106,
-          "previous": 3.543,
-          "time": 1798156800,
-          "currency": "",
-          "source": "CNBC"
-        },
-        {
-          "id": "copper",
-          "name": "Rame",
-          "symbol": "HG=F",
-          "price": 5.5125,
-          "change": 0.7493374760120686,
-          "previous": 5.4715,
-          "time": 1798156800,
-          "currency": "",
-          "source": "CNBC"
-        },
-        {
-          "id": "corn",
-          "name": "Mais",
-          "symbol": "ZC=F",
-          "price": 446,
-          "change": -0.22371364653244186,
-          "previous": 447,
-          "time": 1798156800,
-          "currency": "",
-          "source": "CNBC"
-        },
-        {
-          "id": "platinum",
-          "name": "Platino",
-          "symbol": "PL=F",
-          "price": 1382.5,
-          "change": 2.9488420582321817,
-          "previous": 1342.9,
-          "time": 1798156800,
-          "currency": "",
-          "source": "CNBC"
-        },
-        {
-          "id": "palladium",
-          "name": "Palladio",
-          "symbol": "PA=F",
-          "price": 928,
-          "change": 1.1333914559720881,
-          "previous": 917.6,
-          "time": 1798156800,
-          "currency": "",
-          "source": "CNBC"
-        },
-        {
-          "id": "wheat",
-          "name": "Grano",
-          "symbol": "ZW=F",
-          "price": 549.75,
-          "change": -0.6326253953908734,
-          "previous": 553.25,
-          "time": 1798156800,
-          "currency": "",
-          "source": "CNBC"
-        },
-        {
-          "id": "soybeans",
-          "name": "Soia",
-          "symbol": "ZS=F",
-          "price": 1276,
-          "change": -0.6423982869379063,
-          "previous": 1284.25,
-          "time": 1798156800,
-          "currency": "",
-          "source": "CNBC"
-        },
-        {
-          "id": "sugar",
-          "name": "Zucchero",
-          "symbol": "SB=F",
-          "price": 17.48,
-          "change": -1.0752688172043112,
-          "previous": 17.67,
-          "time": 1798156800,
-          "currency": "",
-          "source": "CNBC"
-        }
-      ],
-      "available": 12,
-      "fresh": 12,
-      "updatedAt": "2026-12-27T15:10:08.282Z",
+      "updatedAt": "2026-12-27T19:49:22.864Z",
       "source": "CNBC",
       "status": "complete"
     },
@@ -1331,7 +1190,7 @@
       ],
       "available": 14,
       "fresh": 14,
-      "updatedAt": "2026-12-27T15:10:08.285Z",
+      "updatedAt": "2026-12-27T19:49:22.934Z",
       "source": "CNBC",
       "status": "complete"
     },
@@ -1352,10 +1211,10 @@
           "id": "gbpusd",
           "name": "GBP / USD",
           "symbol": "GBPUSD=X",
-          "price": 1.2799,
-          "change": 0,
+          "price": 1.2789,
+          "change": -0.078131103992507,
           "previous": 1.2799,
-          "time": 1798232760,
+          "time": 1798398000,
           "currency": "",
           "source": "CNBC"
         },
@@ -1388,7 +1247,7 @@
           "price": 0.6523,
           "change": 0,
           "previous": 0.6523,
-          "time": 1798232760,
+          "time": 1798398000,
           "currency": "",
           "source": "CNBC"
         },
@@ -1418,10 +1277,10 @@
           "id": "eurgbp",
           "name": "EUR / GBP",
           "symbol": "EURGBP=X",
-          "price": 0.8356,
+          "price": 0.8362,
           "change": 0,
-          "previous": 0.8356,
-          "time": 1798232760,
+          "previous": 0.8362,
+          "time": 1798398000,
           "currency": "",
           "source": "CNBC"
         },
@@ -1440,10 +1299,10 @@
           "id": "nzdusd",
           "name": "NZD / USD",
           "symbol": "NZDUSD=X",
-          "price": 0.5397,
-          "change": 0,
+          "price": 0.5386,
+          "change": -0.20381693533444434,
           "previous": 0.5397,
-          "time": 1798232760,
+          "time": 1798399320,
           "currency": "",
           "source": "CNBC"
         },
@@ -1451,10 +1310,10 @@
           "id": "usdcad",
           "name": "USD / CAD",
           "symbol": "CAD=X",
-          "price": 1.4341,
-          "change": 0,
+          "price": 1.4342,
+          "change": 0.0069730144341306755,
           "previous": 1.4341,
-          "time": 1798232760,
+          "time": 1798398000,
           "currency": "",
           "source": "CNBC"
         },
@@ -1462,17 +1321,158 @@
           "id": "usdsek",
           "name": "USD / SEK",
           "symbol": "SEK=X",
-          "price": 10.4963,
-          "change": 0,
+          "price": 10.496,
+          "change": -0.002858150014761751,
           "previous": 10.4963,
-          "time": 1798232760,
+          "time": 1798400940,
           "currency": "",
           "source": "CNBC"
         }
       ],
       "available": 12,
       "fresh": 12,
-      "updatedAt": "2026-12-27T15:10:08.290Z",
+      "updatedAt": "2026-12-27T19:49:22.969Z",
+      "source": "CNBC",
+      "status": "complete"
+    },
+    "commodities": {
+      "quotes": [
+        {
+          "id": "gold",
+          "name": "Oro",
+          "symbol": "GC=F",
+          "price": 3646.7,
+          "change": 0,
+          "previous": 3646.7,
+          "time": 1798156800,
+          "currency": "",
+          "source": "CNBC"
+        },
+        {
+          "id": "silver",
+          "name": "Argento",
+          "symbol": "SI=F",
+          "price": 42.753,
+          "change": 0,
+          "previous": 42.753,
+          "time": 1798156800,
+          "currency": "",
+          "source": "CNBC"
+        },
+        {
+          "id": "wti",
+          "name": "Petrolio WTI",
+          "symbol": "CL=F",
+          "price": 80.93,
+          "change": 0,
+          "previous": 80.93,
+          "time": 1798156800,
+          "currency": "",
+          "source": "CNBC"
+        },
+        {
+          "id": "brent",
+          "name": "Petrolio Brent",
+          "symbol": "BZ=F",
+          "price": 90.8,
+          "change": 0,
+          "previous": 90.8,
+          "time": 1798156800,
+          "currency": "",
+          "source": "CNBC"
+        },
+        {
+          "id": "gas",
+          "name": "Gas naturale",
+          "symbol": "NG=F",
+          "price": 3.444,
+          "change": 0,
+          "previous": 3.444,
+          "time": 1798156800,
+          "currency": "",
+          "source": "CNBC"
+        },
+        {
+          "id": "copper",
+          "name": "Rame",
+          "symbol": "HG=F",
+          "price": 5.5135,
+          "change": 0,
+          "previous": 5.5135,
+          "time": 1798156800,
+          "currency": "",
+          "source": "CNBC"
+        },
+        {
+          "id": "corn",
+          "name": "Mais",
+          "symbol": "ZC=F",
+          "price": 445.75,
+          "change": 0,
+          "previous": 445.75,
+          "time": 1798156800,
+          "currency": "",
+          "source": "CNBC"
+        },
+        {
+          "id": "platinum",
+          "name": "Platino",
+          "symbol": "PL=F",
+          "price": 1383.3,
+          "change": 0,
+          "previous": 1383.3,
+          "time": 1798156800,
+          "currency": "",
+          "source": "CNBC"
+        },
+        {
+          "id": "palladium",
+          "name": "Palladio",
+          "symbol": "PA=F",
+          "price": 929.6,
+          "change": 0,
+          "previous": 929.6,
+          "time": 1798156800,
+          "currency": "",
+          "source": "CNBC"
+        },
+        {
+          "id": "wheat",
+          "name": "Grano",
+          "symbol": "ZW=F",
+          "price": 550.25,
+          "change": 0,
+          "previous": 550.25,
+          "time": 1798156800,
+          "currency": "",
+          "source": "CNBC"
+        },
+        {
+          "id": "soybeans",
+          "name": "Soia",
+          "symbol": "ZS=F",
+          "price": 1276.5,
+          "change": 0,
+          "previous": 1276.5,
+          "time": 1798156800,
+          "currency": "",
+          "source": "CNBC"
+        },
+        {
+          "id": "sugar",
+          "name": "Zucchero",
+          "symbol": "SB=F",
+          "price": 17.48,
+          "change": -1.0752688172043112,
+          "previous": 17.67,
+          "time": 1798156800,
+          "currency": "",
+          "source": "CNBC"
+        }
+      ],
+      "available": 12,
+      "fresh": 12,
+      "updatedAt": "2026-12-27T19:49:22.973Z",
       "source": "CNBC",
       "status": "complete"
     },
@@ -1624,7 +1624,7 @@
       ],
       "available": 13,
       "fresh": 13,
-      "updatedAt": "2026-12-27T15:10:08.407Z",
+      "updatedAt": "2026-12-27T19:49:23.062Z",
       "source": "CNBC",
       "status": "complete"
     }
