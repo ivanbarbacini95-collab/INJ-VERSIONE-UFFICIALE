@@ -1,60 +1,24 @@
 {
   "schemaVersion": 1,
   "ticker": "INJC",
-  "generatedAt": "2026-12-29T22:11:39.985Z",
-  "source": "Yahoo Finance · quotes may be delayed",
+  "generatedAt": "2026-12-30T15:43:14.494Z",
+  "source": "Nasdaq.com public last-sale · timestamped, may be delayed",
   "quote": {
-    "price": 15.871000289916992,
-    "quoteTime": "2026-12-29T16:46:00.000Z",
+    "price": 15.6687,
+    "quoteTime": "2026-12-30T15:43:00.000Z",
     "session": "regular",
-    "previous": 15.649999618530273,
-    "change": 1.4121448995119747,
-    "open": 16.0049991607666,
-    "high": 16.005,
-    "low": 15.669,
-    "volume": 1228
+    "previous": null,
+    "change": null,
+    "open": null,
+    "high": null,
+    "low": null,
+    "volume": null
   },
   "points": [
     {
-      "time": "2026-12-29T14:32:00.000Z",
-      "session": "regular",
-      "open": 16.0049991607666,
-      "high": 16.0049991607666,
-      "low": 16.0049991607666,
-      "close": 16.0049991607666,
-      "volume": 211
-    },
-    {
-      "time": "2026-12-29T14:32:32.000Z",
-      "session": "regular",
-      "open": 16.0049991607666,
-      "high": 16.0049991607666,
-      "low": 16.0049991607666,
-      "close": 16.0049991607666,
-      "volume": 0
-    },
-    {
-      "time": "2026-12-29T16:08:00.000Z",
-      "close": 16.005,
+      "time": "2026-12-30T15:43:00.000Z",
+      "close": 15.6687,
       "session": "regular"
-    },
-    {
-      "time": "2026-12-29T16:45:00.000Z",
-      "session": "regular",
-      "open": 15.904999732971191,
-      "high": 15.904999732971191,
-      "low": 15.904999732971191,
-      "close": 15.904999732971191,
-      "volume": 100
-    },
-    {
-      "time": "2026-12-29T16:46:00.000Z",
-      "session": "regular",
-      "open": 15.880000114440918,
-      "high": 15.880000114440918,
-      "low": 15.871000289916992,
-      "close": 15.871000289916992,
-      "volume": 916
     }
   ],
   "sessions": [
@@ -1386,6 +1350,16 @@
           "low": 15.871000289916992,
           "close": 15.871000289916992,
           "volume": 916
+        }
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "points": [
+        {
+          "time": "2026-12-30T15:43:00.000Z",
+          "close": 15.6687,
+          "session": "regular"
         }
       ]
     }
