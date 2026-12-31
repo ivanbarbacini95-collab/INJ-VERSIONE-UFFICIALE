@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "ticker": "INJC",
-  "generatedAt": "2026-12-30T15:43:14.494Z",
+  "generatedAt": "2026-12-31T15:55:23.098Z",
   "source": "Nasdaq.com public last-sale · timestamped, may be delayed",
   "quote": {
-    "price": 15.6687,
-    "quoteTime": "2026-12-30T15:43:00.000Z",
+    "price": 15.8126,
+    "quoteTime": "2026-12-31T15:55:00.000Z",
     "session": "regular",
     "previous": null,
     "change": null,
@@ -16,8 +16,8 @@
   },
   "points": [
     {
-      "time": "2026-12-30T15:43:00.000Z",
-      "close": 15.6687,
+      "time": "2026-12-31T15:55:00.000Z",
+      "close": 15.8126,
       "session": "regular"
     }
   ],
@@ -1172,7 +1172,7 @@
           "high": 15.800000190734863,
           "low": 15.800000190734863,
           "close": 15.800000190734863,
-          "volume": 293
+          "volume": 0
         },
         {
           "time": "2026-12-28T15:20:00.000Z",
@@ -1359,6 +1359,16 @@
         {
           "time": "2026-12-30T15:43:00.000Z",
           "close": 15.6687,
+          "session": "regular"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "points": [
+        {
+          "time": "2026-12-31T15:55:00.000Z",
+          "close": 15.8126,
           "session": "regular"
         }
       ]
